@@ -1,0 +1,379 @@
+/* DASHBOARD PAGE */
+
+QWidget {
+    font-family: "Segoe UI";
+    font-size: 14px;
+    color: #111111;
+}
+
+QWidget#dashboardPage,
+QWidget#dashboardContent {
+    background-color: #FFFCF3;
+}
+
+QLabel {
+    background-color: transparent;
+}
+
+QFrame#dashboardHeader {
+    background-color: #111111;
+    border-bottom: 1px solid #302A20;
+}
+
+QLabel#dashboardBrand {
+    color: #FFFFFF;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+QFrame#headerSeparator {
+    background-color: #494949;
+    border: none;
+}
+
+QPushButton#navigationButton,
+QPushButton#activeNavigation {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+QPushButton#activeNavigation {
+    background-color: #F5C518;
+    color: #111111;
+    font-weight: bold;
+}
+
+QPushButton#navigationButton:hover {
+    background-color: #292929;
+    color: #F5C518;
+}
+
+QPushButton#navigationButton:disabled {
+    color: #BDBDBD;
+}
+
+QFrame#profileContainer {
+    background-color: #202020;
+    border: 1px solid #383838;
+    border-radius: 10px;
+}
+
+QFrame#profileContainer:hover,
+QFrame#profileContainer:focus {
+    background-color: #2B2B2B;
+    border: 1px solid #B58B24;
+}
+
+QLabel#studentAvatar {
+    background-color: #F5C518;
+    color: #111111;
+    border: none;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QLabel#headerStudentName {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 0px;
+    margin: 0px;
+}
+
+QLabel#headerStudentProgram {
+    color: #B5B5B5;
+    font-size: 11px;
+    padding: 0px;
+    margin: 0px;
+}
+
+QLabel#profileChevron {
+    background-color: transparent;
+    border: none;
+}
+
+QMenu#studentProfileMenu {
+    background-color: #FFFFFF;
+    color: #111111;
+    border: 1px solid #D9D5C7;
+    border-radius: 8px;
+    padding: 6px;
+}
+
+QMenu#studentProfileMenu::item {
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+QMenu#studentProfileMenu::item:selected {
+    background-color: #FFF2C6;
+    color: #111111;
+}
+
+QMenu#studentProfileMenu::item:disabled {
+    color: #AAAAAA;
+    background-color: transparent;
+}
+
+QMenu#studentProfileMenu::separator {
+    height: 1px;
+    background-color: #E5E0D8;
+    margin: 5px 8px;
+}
+
+QFrame#heroAccent {
+    background-color: #F5C518;
+    border-radius: 2px;
+}
+
+QLabel#heroCollege {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+QLabel#heroTitle {
+    color: #FFFFFF;
+    font-size: 44px;
+    font-weight: 800;
+}
+
+QLabel#heroDescription {
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+QFrame#dashboardCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E1DCCD;
+    border-radius: 15px;
+}
+
+QLabel#sectionIcon {
+    background-color: #111111;
+    color: #F5C518;
+    border: 1px solid #303030;
+    border-radius: 11px;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+QLabel#sectionTitle {
+    color: #111111;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+QLabel#sectionDescription {
+    color: #666666;
+    font-size: 12px;
+}
+
+QFrame#totalPanel {
+    background-color: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 1, y2: 1,
+        stop: 0 #FFF8DC,
+        stop: 1 #FBE8A0
+    );
+    border: 1px solid #F0D875;
+    border-radius: 13px;
+}
+
+QLabel#totalHeading {
+    color: #111111;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QLabel#totalApplications {
+    color: #111111;
+    font-size: 65px;
+    font-weight: 800;
+}
+
+QFrame#statusPanel {
+    background-color: #FFFCF5;
+    border: 1px solid #E5E0D8;
+    border-radius: 10px;
+}
+
+QLabel#statusLabel {
+    color: #282828;
+    font-size: 12px;
+}
+
+QLabel#statusCount {
+    color: #111111;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QFrame#statusSeparator {
+    background-color: #E6E1D8;
+    border: none;
+}
+
+QFrame#interviewPanel {
+    background-color: #FFF8E3;
+    border: 1px solid #EDE3C5;
+    border-radius: 11px;
+}
+
+QFrame#calendarPanel {
+    background-color: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 0, y2: 1,
+        stop: 0 #F5D35C,
+        stop: 1 #FFF2C6
+    );
+    border: 1px solid #E5C459;
+    border-radius: 12px;
+}
+
+QLabel#calendarMonth {
+    color: #806000;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QLabel#calendarDay {
+    color: #111111;
+    font-size: 33px;
+    font-weight: bold;
+}
+
+QLabel#interviewTitle {
+    color: #111111;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+QLabel#interviewDescription {
+    color: #71695C;
+    font-size: 13px;
+}
+
+QPushButton#outlineButton {
+    background-color: #FFFCF3;
+    color: #806000;
+    border: 1px solid #B58B24;
+    border-radius: 7px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QPushButton#outlineButton:hover {
+    background-color: #F5C518;
+    color: #111111;
+}
+
+QPushButton#outlineButton:pressed {
+    background-color: #C9A010;
+}
+
+QPushButton#outlineButton:disabled {
+    background-color: #FFF9E8;
+    color: #9B8A69;
+    border-color: #D9C6A0;
+}
+
+QTableWidget#applicationsTable {
+    background-color: transparent;
+    border: none;
+    border-radius: 9px;
+    gridline-color: #E6E1D8;
+    selection-background-color: #FFF2C6;
+    selection-color: #111111;
+}
+
+QTableWidget#applicationsTable::item {
+    padding: 12px;
+    border-bottom: 1px solid #E6E1D8;
+}
+
+QHeaderView {
+    background-color: #FFF2C6;
+}
+
+QHeaderView::section {
+    background-color: #FFF2C6;
+    color: #111111;
+    border: none;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QHeaderView::section:first {
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 9px;
+}
+
+QHeaderView::section:last {
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+
+QWidget#emptyState {
+    background-color: transparent;
+}
+
+QLabel#emptyIcon {
+    color: #B58B24;
+    font-size: 35px;
+}
+
+QLabel#emptyTitle {
+    color: #444444;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+QLabel#emptyDescription {
+    color: #888888;
+    font-size: 12px;
+}
+
+QLabel#dashboardFooter {
+    color: #888888;
+    font-size: 11px;
+}
+
+QScrollArea#dashboardScroll {
+    background-color: #FFFCF3;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background-color: transparent;
+    width: 7px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #B58B24;
+    border-radius: 3px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #806000;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background-color: transparent;
+}

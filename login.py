@@ -2,7 +2,7 @@ import sys
 import sqlite3
 from pathlib import Path
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QPixmap, QPainter, QColor
 from PyQt6.QtWidgets import (
     QApplication,
@@ -16,7 +16,10 @@ from PyQt6.QtWidgets import (
     QCheckBox
 )
 
-from database import authenticate_student, initialize_database
+from database import (
+    authenticate_student,
+    initialize_database
+)
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -24,6 +27,8 @@ ASSETS_DIR = BASE_DIR / "assets"
 
 
 class LoginWindow(QWidget):
+    login_successful = pyqtSignal(dict)
+
     def __init__(self):
         super().__init__()
 
@@ -55,7 +60,10 @@ class LoginWindow(QWidget):
 
         logo = QLabel()
         logo.setFixedSize(125, 125)
-        logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        logo.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
 
         pixmap = self.load_logo("cce_logo")
 
@@ -78,16 +86,25 @@ class LoginWindow(QWidget):
                 "font-weight: bold;"
             )
 
-        university = QLabel("UNIVERSITY OF MINDANAO")
+        university = QLabel(
+            "UNIVERSITY OF MINDANAO"
+        )
+
         university.setObjectName("university")
 
-        college = QLabel("COLLEGE OF COMPUTING EDUCATION")
+        college = QLabel(
+            "COLLEGE OF COMPUTING EDUCATION"
+        )
+
         college.setObjectName("college")
 
         brand_title = QLabel("InternTrack.")
         brand_title.setObjectName("brandTitle")
 
-        brand_subtitle = QLabel("Your future starts here.")
+        brand_subtitle = QLabel(
+            "Your future starts here."
+        )
+
         brand_subtitle.setObjectName("brandSubtitle")
 
         brand_description = QLabel(
@@ -95,7 +112,9 @@ class LoginWindow(QWidget):
             "Track applications. Build your career."
         )
 
-        brand_description.setObjectName("brandDescription")
+        brand_description.setObjectName(
+            "brandDescription"
+        )
 
         branding_layout.addStretch()
 
@@ -107,7 +126,9 @@ class LoginWindow(QWidget):
             brand_subtitle,
             brand_description
         ]:
-            widget.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            widget.setAlignment(
+                Qt.AlignmentFlag.AlignCenter
+            )
 
             branding_layout.addWidget(
                 widget,
@@ -138,7 +159,10 @@ class LoginWindow(QWidget):
 
         spirit = QLabel("THE TROJAN SPIRIT")
         spirit.setObjectName("trojanSpirit")
-        spirit.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        spirit.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
 
         branding_layout.addWidget(spirit)
 
@@ -188,7 +212,9 @@ class LoginWindow(QWidget):
             QLineEdit.EchoMode.Password
         )
 
-        self.show_password = QCheckBox("Show password")
+        self.show_password = QCheckBox(
+            "Show password"
+        )
 
         self.show_password.toggled.connect(
             self.toggle_password
@@ -248,7 +274,10 @@ class LoginWindow(QWidget):
         )
 
         footer.setObjectName("footer")
-        footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        footer.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
 
         login_layout.addStretch()
 
@@ -278,8 +307,15 @@ class LoginWindow(QWidget):
         self.setStyleSheet(stylesheet)
 
     def load_logo(self, filename):
-        for extension in [".png", ".webp", ".jpg", ".jpeg"]:
-            path = ASSETS_DIR / (filename + extension)
+        for extension in [
+            ".png",
+            ".webp",
+            ".jpg",
+            ".jpeg"
+        ]:
+            path = ASSETS_DIR / (
+                filename + extension
+            )
 
             if path.exists():
                 pixmap = QPixmap(str(path))
@@ -377,11 +413,7 @@ class LoginWindow(QWidget):
         self.password_input.clear()
         self.show_password.setChecked(False)
 
-        QMessageBox.information(
-            self,
-            "Login Successful",
-            f"Welcome, {student['first_name']}!"
-        )
+        self.login_successful.emit(student)
 
 
 if __name__ == "__main__":
@@ -390,6 +422,16 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
 
     window = LoginWindow()
+
+    def show_result(student):
+        QMessageBox.information(
+            window,
+            "Login Successful",
+            f"Welcome, {student['first_name']}!"
+        )
+
+    window.login_successful.connect(show_result)
+
     window.show()
 
     sys.exit(app.exec())

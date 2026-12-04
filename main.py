@@ -1,9 +1,14 @@
 import sys
 
-from PyQt6.QtWidgets import QApplication, QStackedWidget
+from PyQt6.QtWidgets import (
+    QApplication,
+    QStackedWidget,
+    QMessageBox
+)
 
 from login import LoginWindow
 from register import RegisterWindow
+from dashboard import DashboardWindow
 from database import initialize_database
 
 
@@ -13,6 +18,9 @@ class InternTrack(QStackedWidget):
 
         self.resize(1280, 800)
         self.setMinimumSize(1100, 650)
+
+        self.current_student = None
+        self.dashboard_page = None
 
         self.login_page = LoginWindow()
         self.register_page = RegisterWindow()
@@ -28,15 +36,77 @@ class InternTrack(QStackedWidget):
             self.show_login
         )
 
+        self.login_page.login_successful.connect(
+            self.show_dashboard
+        )
+
         self.show_login()
 
     def show_login(self):
         self.setWindowTitle("InternTrack | Login")
+
         self.setCurrentWidget(self.login_page)
 
     def show_register(self):
-        self.setWindowTitle("InternTrack | Registration")
+        self.setWindowTitle(
+            "InternTrack | Registration"
+        )
+
         self.setCurrentWidget(self.register_page)
+
+    def show_dashboard(self, student):
+        self.current_student = student
+
+        if self.dashboard_page is not None:
+            self.removeWidget(self.dashboard_page)
+            self.dashboard_page.deleteLater()
+
+        self.dashboard_page = DashboardWindow(
+            student
+        )
+
+        self.dashboard_page.logout_requested.connect(
+            self.logout
+        )
+
+        self.addWidget(self.dashboard_page)
+
+        self.setWindowTitle(
+            "InternTrack | Overview"
+        )
+
+        self.setCurrentWidget(
+            self.dashboard_page
+        )
+
+    def logout(self):
+        reply = QMessageBox.question(
+            self,
+            "Logout",
+            "Are you sure you want to log out?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        self.current_student = None
+        self.login_page.current_student = None
+
+        self.login_page.email_input.clear()
+        self.login_page.password_input.clear()
+        self.login_page.show_password.setChecked(False)
+
+        self.register_page.clear_fields()
+
+        self.show_login()
+
+        if self.dashboard_page is not None:
+            self.removeWidget(self.dashboard_page)
+            self.dashboard_page.deleteLater()
+            self.dashboard_page = None
 
 
 if __name__ == "__main__":
