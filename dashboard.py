@@ -24,6 +24,7 @@ from PyQt6.QtWidgets import (
 )
 
 from internships_page import InternshipsPage
+from applications_page import ApplicationsPage
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -90,7 +91,6 @@ class HeroBanner(QWidget):
         accent = QFrame()
 
         accent.setObjectName("heroAccent")
-
         accent.setFixedSize(5, 24)
 
         college = QLabel(
@@ -160,7 +160,9 @@ class HeroBanner(QWidget):
                 Qt.TransformationMode.SmoothTransformation
             )
 
-            x = (self.width() - scaled.width()) // 2
+            x = (
+                self.width() - scaled.width()
+            ) // 2
 
             y = int(
                 (self.height() - scaled.height()) * 0.30
@@ -188,7 +190,9 @@ class HeroBanner(QWidget):
             1.0, QColor(0, 0, 0, 10)
         )
 
-        painter.fillRect(self.rect(), gradient)
+        painter.fillRect(
+            self.rect(), gradient
+        )
 
         painter.end()
 
@@ -201,7 +205,9 @@ class DashboardWindow(QWidget):
 
         self.student = student
 
-        self.setObjectName("dashboardPage")
+        self.setObjectName(
+            "dashboardPage"
+        )
 
         self.setWindowTitle(
             "InternTrack | Overview"
@@ -225,9 +231,17 @@ class DashboardWindow(QWidget):
             "dashboardPages"
         )
 
-        self.overview_page = self.create_overview_page()
+        self.overview_page = (
+            self.create_overview_page()
+        )
 
-        self.internships_page = InternshipsPage()
+        self.internships_page = (
+            InternshipsPage()
+        )
+
+        self.applications_page = (
+            ApplicationsPage(self.student)
+        )
 
         self.pages.addWidget(
             self.overview_page
@@ -235,6 +249,10 @@ class DashboardWindow(QWidget):
 
         self.pages.addWidget(
             self.internships_page
+        )
+
+        self.pages.addWidget(
+            self.applications_page
         )
 
         main_layout.addWidget(
@@ -249,7 +267,19 @@ class DashboardWindow(QWidget):
             self.show_internships
         )
 
+        self.applications_button.clicked.connect(
+            self.show_applications
+        )
+
         self.explore_button.clicked.connect(
+            self.show_internships
+        )
+
+        self.view_all_button.clicked.connect(
+            self.show_applications
+        )
+
+        self.applications_page.explore_requested.connect(
             self.show_internships
         )
 
@@ -300,7 +330,6 @@ class DashboardWindow(QWidget):
         )
 
         summary_layout = QHBoxLayout()
-
         summary_layout.setSpacing(20)
 
         summary_layout.addWidget(
@@ -397,6 +426,23 @@ class DashboardWindow(QWidget):
 
         self.internships_page.reset_scroll()
 
+    def show_applications(self):
+        self.pages.setCurrentWidget(
+            self.applications_page
+        )
+
+        self.set_active_navigation(
+            self.applications_button
+        )
+
+        self.window().setWindowTitle(
+            "InternTrack | Applications"
+        )
+
+        self.applications_page.refresh()
+
+        self.applications_page.reset_scroll()
+
     def create_header(self):
         header = QFrame()
 
@@ -458,8 +504,6 @@ class DashboardWindow(QWidget):
             "navigationButton"
         )
 
-        self.applications_button.setEnabled(False)
-
         for button in [
             self.overview_button,
             self.internships_button,
@@ -507,7 +551,6 @@ class DashboardWindow(QWidget):
         profile_layout.setSpacing(10)
 
         first_name = self.student["first_name"]
-
         last_name = self.student["last_name"]
 
         initials = (
@@ -588,19 +631,29 @@ class DashboardWindow(QWidget):
 
         chevron.setFixedSize(18, 18)
 
-        chevron.setPixmap(
-            QPixmap(
-                str(
-                    ASSETS_DIR /
-                    "profile_chevron.svg"
-                )
-            ).scaled(
-                16,
-                16,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation
+        pixmap = QPixmap(
+            str(
+                ASSETS_DIR /
+                "profile_chevron.svg"
             )
         )
+
+        if not pixmap.isNull():
+            chevron.setPixmap(
+                pixmap.scaled(
+                    16,
+                    16,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+            )
+
+        else:
+            chevron.setText("⌄")
+
+            chevron.setStyleSheet(
+                "color: #FFFFFF;"
+            )
 
         chevron.setAlignment(
             Qt.AlignmentFlag.AlignCenter
@@ -641,16 +694,22 @@ class DashboardWindow(QWidget):
 
         self.profile_menu.setMinimumWidth(215)
 
-        self.profile_action = self.profile_menu.addAction(
-            "My Profile"
+        self.profile_action = (
+            self.profile_menu.addAction(
+                "My Profile"
+            )
         )
 
-        self.edit_profile_action = self.profile_menu.addAction(
-            "Edit Profile"
+        self.edit_profile_action = (
+            self.profile_menu.addAction(
+                "Edit Profile"
+            )
         )
 
-        self.password_action = self.profile_menu.addAction(
-            "Change Password"
+        self.password_action = (
+            self.profile_menu.addAction(
+                "Change Password"
+            )
         )
 
         self.profile_action.setEnabled(False)
@@ -680,7 +739,9 @@ class DashboardWindow(QWidget):
             max(215, self.profile_button.width())
         )
 
-        position = self.profile_button.rect().bottomRight()
+        position = (
+            self.profile_button.rect().bottomRight()
+        )
 
         position.setX(
             position.x()
@@ -727,7 +788,6 @@ class DashboardWindow(QWidget):
         description
     ):
         layout = QHBoxLayout()
-
         layout.setSpacing(14)
 
         icon = QLabel(symbol)
@@ -760,13 +820,8 @@ class DashboardWindow(QWidget):
 
         subtitle.setWordWrap(True)
 
-        text_layout.addWidget(
-            heading
-        )
-
-        text_layout.addWidget(
-            subtitle
-        )
+        text_layout.addWidget(heading)
+        text_layout.addWidget(subtitle)
 
         layout.addWidget(icon)
 
@@ -800,7 +855,6 @@ class DashboardWindow(QWidget):
         layout.addLayout(heading)
 
         statistics_layout = QHBoxLayout()
-
         statistics_layout.setSpacing(15)
 
         total_panel = QFrame()
@@ -1110,7 +1164,9 @@ class DashboardWindow(QWidget):
             "outlineButton"
         )
 
-        self.view_all_button.setEnabled(False)
+        self.view_all_button.setCursor(
+            Qt.CursorShape.PointingHandCursor
+        )
 
         heading_layout.addLayout(
             heading, 1
@@ -1158,7 +1214,6 @@ class DashboardWindow(QWidget):
         )
 
         header.setHighlightSections(False)
-
         header.setFixedHeight(44)
 
         self.applications_table.setEditTriggers(
@@ -1212,7 +1267,7 @@ class DashboardWindow(QWidget):
         )
 
         empty_title = QLabel(
-            "No applications yet"
+            "Application records"
         )
 
         empty_title.setObjectName(
@@ -1224,8 +1279,7 @@ class DashboardWindow(QWidget):
         )
 
         empty_description = QLabel(
-            "Start exploring internships and keep track "
-            "of your first application."
+            "Visit My Applications to view your saved records."
         )
 
         empty_description.setObjectName(
