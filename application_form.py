@@ -1,4 +1,5 @@
 import sqlite3
+import re
 from pathlib import Path
 
 from PyQt6.QtCore import Qt, QDate
@@ -19,7 +20,10 @@ from PyQt6.QtWidgets import (
     QMessageBox
 )
 
-from database import get_connection
+from database import (
+    get_connection,
+    create_application
+)
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -33,7 +37,10 @@ class ApplicationForm(QDialog):
         self.student = None
 
         self.setObjectName("applicationForm")
-        self.setWindowTitle("InternTrack | Internship Application")
+
+        self.setWindowTitle(
+            "InternTrack | Internship Application"
+        )
 
         self.resize(850, 780)
         self.setMinimumSize(700, 550)
@@ -108,6 +115,10 @@ class ApplicationForm(QDialog):
         self.setStyleSheet(stylesheet)
 
         self.load_student_information()
+
+        self.save_button.setEnabled(
+            self.student is not None
+        )
 
     def get_current_student_id(self):
         widget = self.parentWidget()
@@ -236,7 +247,6 @@ class ApplicationForm(QDialog):
     def create_header(self):
         header = QFrame()
         header.setObjectName("applicationHeader")
-
         header.setFixedHeight(65)
 
         layout = QHBoxLayout(header)
@@ -392,6 +402,8 @@ class ApplicationForm(QDialog):
             "09XXXXXXXXX"
         )
 
+        self.contact_input.setMaxLength(25)
+
         grid = QGridLayout()
         grid.setHorizontalSpacing(18)
         grid.setVerticalSpacing(15)
@@ -465,6 +477,10 @@ class ApplicationForm(QDialog):
             QDate.currentDate()
         )
 
+        self.application_date_input.setMaximumDate(
+            QDate.currentDate()
+        )
+
         self.application_date_input.setDisplayFormat(
             "MMMM dd, yyyy"
         )
@@ -484,7 +500,6 @@ class ApplicationForm(QDialog):
         self.arrangement_input.setCurrentIndex(-1)
 
         grid = QGridLayout()
-
         grid.setHorizontalSpacing(18)
         grid.setVerticalSpacing(15)
 
@@ -498,7 +513,7 @@ class ApplicationForm(QDialog):
 
         grid.addWidget(
             self.create_field(
-                "Preferred Work Arrangement",
+                "Preferred Work Arrangement *",
                 self.arrangement_input
             ),
             0, 1
@@ -520,7 +535,7 @@ class ApplicationForm(QDialog):
 
         layout.addWidget(
             self.create_field(
-                "Technical Skills",
+                "Technical Skills (Optional)",
                 self.skills_input
             )
         )
@@ -586,8 +601,8 @@ class ApplicationForm(QDialog):
         browse_button.setEnabled(False)
 
         browse_button.setToolTip(
-            "File attachment functionality will be "
-            "implemented in Mini-progress 09.4."
+            "Document attachments will be available "
+            "in a future update."
         )
 
         information.addWidget(document_title)
@@ -603,7 +618,8 @@ class ApplicationForm(QDialog):
     def create_documents_section(self):
         panel, layout = self.create_section(
             "Supporting Documents",
-            "Attach documents relevant to your internship application."
+            "Document attachments will be available "
+            "in a future update."
         )
 
         (
@@ -638,7 +654,7 @@ class ApplicationForm(QDialog):
         layout.addWidget(other_row)
 
         optional = QLabel(
-            "Supporting documents are optional."
+            "You can save your application without attachments."
         )
 
         optional.setObjectName("optionalDocumentLabel")
@@ -680,7 +696,8 @@ class ApplicationForm(QDialog):
         layout.setContentsMargins(28, 14, 28, 14)
         layout.setSpacing(12)
 
-        status = QLabel("Application form")
+        status = QLabel("* Required fields")
+
         status.setObjectName("applicationFooterLabel")
 
         cancel_button = QPushButton("Cancel")
@@ -701,11 +718,14 @@ class ApplicationForm(QDialog):
             "applicationPrimaryButton"
         )
 
+        self.save_button.setCursor(
+            Qt.CursorShape.PointingHandCursor
+        )
+
         self.save_button.setEnabled(False)
 
-        self.save_button.setToolTip(
-            "Application saving will be implemented "
-            "in Mini-progress 09.5."
+        self.save_button.clicked.connect(
+            self.save_application
         )
 
         layout.addWidget(status)
@@ -714,3 +734,141 @@ class ApplicationForm(QDialog):
         layout.addWidget(self.save_button)
 
         return footer
+
+    def validate_application(self):
+        if self.student is None:
+            QMessageBox.warning(
+                self,
+                "Student Session Error",
+                "Please log in again before saving an application."
+            )
+
+            return False
+
+        if self.arrangement_input.currentIndex() == -1:
+            QMessageBox.warning(
+                self,
+                "Incomplete Application",
+                "Please select your preferred work arrangement."
+            )
+
+            self.arrangement_input.setFocus()
+
+            self.scroll_area.ensureWidgetVisible(
+                self.arrangement_input
+            )
+
+            return False
+
+        contact_number = self.contact_input.text().strip()
+
+        if contact_number:
+            normalized_number = re.sub(
+                r"[\s()-]",
+                "",
+                contact_number
+            )
+
+            if not re.fullmatch(
+                r"\+?[0-9]{7,15}",
+                normalized_number
+            ):
+                QMessageBox.warning(
+                    self,
+                    "Invalid Contact Number",
+                    "Please enter a valid contact number."
+                )
+
+                self.contact_input.setFocus()
+
+                self.scroll_area.ensureWidgetVisible(
+                    self.contact_input
+                )
+
+                return False
+
+        if self.application_date_input.date() > QDate.currentDate():
+            QMessageBox.warning(
+                self,
+                "Invalid Application Date",
+                "Application date cannot be in the future."
+            )
+
+            return False
+
+        return True
+
+    def save_application(self):
+        if not self.validate_application():
+            return
+
+        company = self.internship["company"]
+        position = self.internship["position"]
+        location = self.internship["location"]
+
+        application_date = (
+            self.application_date_input.date().toString(
+                "yyyy-MM-dd"
+            )
+        )
+
+        contact_number = self.contact_input.text().strip()
+
+        arrangement = self.arrangement_input.currentText()
+
+        technical_skills = (
+            self.skills_input.toPlainText().strip()
+        )
+
+        notes = self.notes_input.toPlainText().strip()
+
+        confirmation = QMessageBox.question(
+            self,
+            "Confirm Application",
+            f"Save your application record for\n\n"
+            f"{position}\n"
+            f"at {company}?\n\n"
+            f"This application will be recorded locally.",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if confirmation != QMessageBox.StandardButton.Yes:
+            return
+
+        self.save_button.setEnabled(False)
+
+        success, message = create_application(
+            student_id=self.student["id"],
+            internship_id=self.internship["id"],
+            company=company,
+            position=position,
+            location=location,
+            application_date=application_date,
+            contact_number=contact_number,
+            arrangement=arrangement,
+            technical_skills=technical_skills,
+            notes=notes
+        )
+
+        if success:
+            QMessageBox.information(
+                self,
+                "Application Saved",
+                f"{message}\n\n"
+                f"Company: {company}\n"
+                f"Position: {position}\n"
+                f"Status: Pending"
+            )
+
+            self.accept()
+
+        else:
+            QMessageBox.warning(
+                self,
+                "Unable to Save Application",
+                message
+            )
+
+            self.save_button.setEnabled(True)

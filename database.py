@@ -13,9 +13,7 @@ def get_connection():
 
     connection.row_factory = sqlite3.Row
 
-    connection.execute(
-        "PRAGMA foreign_keys = ON"
-    )
+    connection.execute("PRAGMA foreign_keys = ON")
 
     return connection
 
@@ -262,6 +260,87 @@ def authenticate_student(email, password):
 
     finally:
         connection.close()
+
+
+def create_application(
+    student_id,
+    internship_id,
+    company,
+    position,
+    location,
+    application_date,
+    contact_number,
+    arrangement,
+    technical_skills,
+    notes
+):
+    connection = None
+
+    try:
+        connection = get_connection()
+
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT id FROM students
+            WHERE id = ?
+        """, (student_id,))
+
+        if cursor.fetchone() is None:
+            return False, "Student account could not be found."
+
+        cursor.execute("""
+            INSERT INTO applications (
+                student_id,
+                internship_id,
+                company,
+                position,
+                location,
+                application_date,
+                contact_number,
+                arrangement,
+                technical_skills,
+                notes,
+                status
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            student_id,
+            internship_id,
+            company,
+            position,
+            location,
+            application_date,
+            contact_number,
+            arrangement,
+            technical_skills,
+            notes,
+            "Pending"
+        ))
+
+        connection.commit()
+
+        return True, "Application saved successfully!"
+
+    except sqlite3.IntegrityError:
+        if connection is not None:
+            connection.rollback()
+
+        return False, (
+            "The application contains invalid information."
+        )
+
+    except sqlite3.Error:
+        if connection is not None:
+            connection.rollback()
+
+        return False, (
+            "Unable to save application. Please try again."
+        )
+
+    finally:
+        if connection is not None:
+            connection.close()
 
 
 if __name__ == "__main__":
