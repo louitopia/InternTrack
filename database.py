@@ -58,6 +58,26 @@ def hash_password(password):
     return f"{salt}${password_hash}"
 
 
+def verify_password(password, stored_hash):
+    try:
+        salt, saved_hash = stored_hash.split("$", 1)
+
+        password_hash = hashlib.pbkdf2_hmac(
+            "sha256",
+            password.encode("utf-8"),
+            bytes.fromhex(salt),
+            600000
+        ).hex()
+
+        return secrets.compare_digest(
+            password_hash,
+            saved_hash
+        )
+
+    except ValueError:
+        return False
+
+
 def create_student(
     first_name,
     last_name,
@@ -122,6 +142,37 @@ def create_student(
     except sqlite3.Error:
         connection.rollback()
         return False, "Unable to create account. Please try again."
+
+    finally:
+        connection.close()
+
+
+def authenticate_student(email, password):
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT * FROM students
+            WHERE email = ?
+        """, (email.strip().lower(),))
+
+        student = cursor.fetchone()
+
+        if student is None:
+            return None
+
+        if not verify_password(
+            password,
+            student["password_hash"]
+        ):
+            return None
+
+        student_data = dict(student)
+        student_data.pop("password_hash")
+
+        return student_data
 
     finally:
         connection.close()

@@ -1,4 +1,5 @@
 import sys
+import sqlite3
 from pathlib import Path
 
 from PyQt6.QtCore import Qt
@@ -15,6 +16,8 @@ from PyQt6.QtWidgets import (
     QCheckBox
 )
 
+from database import authenticate_student, initialize_database
+
 
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
@@ -28,6 +31,8 @@ class LoginWindow(QWidget):
         self.resize(1280, 800)
         self.setMinimumSize(1100, 650)
 
+        self.current_student = None
+
         self.background = QPixmap(
             str(ASSETS_DIR / "um_logo.webp")
         )
@@ -38,8 +43,10 @@ class LoginWindow(QWidget):
 
         branding_panel = QWidget()
         branding_panel.setObjectName("brandingPanel")
+
         branding_panel.setAttribute(
-            Qt.WidgetAttribute.WA_StyledBackground, True
+            Qt.WidgetAttribute.WA_StyledBackground,
+            True
         )
 
         branding_layout = QVBoxLayout(branding_panel)
@@ -61,10 +68,13 @@ class LoginWindow(QWidget):
                     Qt.TransformationMode.SmoothTransformation
                 )
             )
+
         else:
             logo.setText("CCE")
+
             logo.setStyleSheet(
-                "color: #F5C518; font-size: 28px;"
+                "color: #F5C518;"
+                "font-size: 28px;"
                 "font-weight: bold;"
             )
 
@@ -84,6 +94,7 @@ class LoginWindow(QWidget):
             "Discover opportunities.\n"
             "Track applications. Build your career."
         )
+
         brand_description.setObjectName("brandDescription")
 
         branding_layout.addStretch()
@@ -96,9 +107,7 @@ class LoginWindow(QWidget):
             brand_subtitle,
             brand_description
         ]:
-            widget.setAlignment(
-                Qt.AlignmentFlag.AlignCenter
-            )
+            widget.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
             branding_layout.addWidget(
                 widget,
@@ -135,8 +144,10 @@ class LoginWindow(QWidget):
 
         login_panel = QWidget()
         login_panel.setObjectName("loginPanel")
+
         login_panel.setAttribute(
-            Qt.WidgetAttribute.WA_StyledBackground, True
+            Qt.WidgetAttribute.WA_StyledBackground,
+            True
         )
 
         login_layout = QVBoxLayout(login_panel)
@@ -159,6 +170,7 @@ class LoginWindow(QWidget):
         email_label.setObjectName("fieldLabel")
 
         self.email_input = QLineEdit()
+
         self.email_input.setPlaceholderText(
             "student@umindanao.edu.ph"
         )
@@ -167,6 +179,7 @@ class LoginWindow(QWidget):
         password_label.setObjectName("fieldLabel")
 
         self.password_input = QLineEdit()
+
         self.password_input.setPlaceholderText(
             "Enter your password"
         )
@@ -175,9 +188,9 @@ class LoginWindow(QWidget):
             QLineEdit.EchoMode.Password
         )
 
-        show_password = QCheckBox("Show password")
+        self.show_password = QCheckBox("Show password")
 
-        show_password.toggled.connect(
+        self.show_password.toggled.connect(
             self.toggle_password
         )
 
@@ -189,6 +202,10 @@ class LoginWindow(QWidget):
         )
 
         self.login_button.clicked.connect(self.login)
+
+        self.password_input.returnPressed.connect(
+            self.login
+        )
 
         self.register_button = QPushButton(
             "Create an account"
@@ -221,7 +238,7 @@ class LoginWindow(QWidget):
         form_layout.addWidget(self.email_input)
         form_layout.addWidget(password_label)
         form_layout.addWidget(self.password_input)
-        form_layout.addWidget(show_password)
+        form_layout.addWidget(self.show_password)
         form_layout.addSpacing(6)
         form_layout.addWidget(self.login_button)
         form_layout.addLayout(register_layout)
@@ -231,10 +248,7 @@ class LoginWindow(QWidget):
         )
 
         footer.setObjectName("footer")
-
-        footer.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
+        footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         login_layout.addStretch()
 
@@ -254,7 +268,14 @@ class LoginWindow(QWidget):
             "r",
             encoding="utf-8"
         ) as file:
-            self.setStyleSheet(file.read())
+            stylesheet = file.read()
+
+        stylesheet = stylesheet.replace(
+            "assets/chevron_down.svg",
+            (ASSETS_DIR / "chevron_down.svg").as_posix()
+        )
+
+        self.setStyleSheet(stylesheet)
 
     def load_logo(self, filename):
         for extension in [".png", ".webp", ".jpg", ".jpeg"]:
@@ -264,10 +285,8 @@ class LoginWindow(QWidget):
                 pixmap = QPixmap(str(path))
 
                 if not pixmap.isNull():
-                    print(f"Logo loaded: {path.name}")
                     return pixmap
 
-        print(f"Logo not found or unreadable: {filename}")
         return QPixmap()
 
     def paintEvent(self, event):
@@ -311,16 +330,19 @@ class LoginWindow(QWidget):
             self.password_input.setEchoMode(
                 QLineEdit.EchoMode.Normal
             )
+
         else:
             self.password_input.setEchoMode(
                 QLineEdit.EchoMode.Password
             )
 
     def login(self):
-        email = self.email_input.text().strip()
+        self.current_student = None
+
+        email = self.email_input.text().strip().lower()
         password = self.password_input.text()
 
-        if not email or not password:
+        if not email or not password.strip():
             QMessageBox.warning(
                 self,
                 "Login Failed",
@@ -328,15 +350,46 @@ class LoginWindow(QWidget):
             )
             return
 
+        try:
+            student = authenticate_student(
+                email,
+                password
+            )
+
+        except sqlite3.Error:
+            QMessageBox.warning(
+                self,
+                "Database Error",
+                "Unable to access the database."
+            )
+            return
+
+        if student is None:
+            QMessageBox.warning(
+                self,
+                "Login Failed",
+                "Invalid email or password."
+            )
+            return
+
+        self.current_student = student
+
+        self.password_input.clear()
+        self.show_password.setChecked(False)
+
         QMessageBox.information(
             self,
-            "Login",
-            "Authentication is not yet implemented."
+            "Login Successful",
+            f"Welcome, {student['first_name']}!"
         )
 
 
 if __name__ == "__main__":
+    initialize_database()
+
     app = QApplication(sys.argv)
+
     window = LoginWindow()
     window.show()
+
     sys.exit(app.exec())
