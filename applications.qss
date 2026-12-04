@@ -5,7 +5,7 @@ QWidget#applicationsPage {
 }
 
 QFrame#applicationsSummaryCard {
-    background-color: rgba(255, 255, 255, 248);
+    background-color: rgba(255, 255, 255, 250);
     border: 1px solid #D1D5DD;
     border-radius: 8px;
 }
@@ -25,33 +25,40 @@ QLabel#summaryCardValue {
 QLabel#summaryCardDescription {
     color: #676C76;
     font-size: 12px;
+    font-weight: 400;
 }
 
 QFrame#summaryAccent {
     background-color: #F5C518;
+    border: none;
     border-radius: 1px;
 }
 
 QFrame#summaryNeutralAccent {
     background-color: #E5E7EC;
+    border: none;
     border-radius: 1px;
 }
+
+
+/* APPLICATION RECORDS */
 
 QFrame#applicationRecordsPanel {
     background-color: #FFFFFF;
     border: 1px solid #D1D5DD;
-    border-radius: 9px;
+    border-radius: 8px;
 }
 
 QLabel#applicationRecordsTitle {
     color: #191B20;
-    font-size: 22px;
-    font-weight: bold;
+    font-size: 23px;
+    font-weight: 700;
 }
 
 QLabel#applicationRecordsDescription {
     color: #676C76;
     font-size: 12px;
+    font-weight: 400;
 }
 
 QLabel#applicationRecordsCount {
@@ -64,11 +71,149 @@ QLabel#applicationRecordsCount {
     font-weight: 600;
 }
 
+
+/* SEARCH AND STATUS FILTERS */
+
+QFrame#applicationFilterPanel {
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#filterFieldLabel {
+    color: #41454D;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLineEdit#applicationSearchInput {
+    background-color: #F7F8FA;
+    color: #191B20;
+    border: 1px solid #CDD1D8;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 400;
+    selection-background-color: #FFF0B3;
+    selection-color: #191B20;
+}
+
+QLineEdit#applicationSearchInput:hover {
+    border-color: #AFB5BF;
+}
+
+QLineEdit#applicationSearchInput:focus {
+    background-color: #FFFFFF;
+    border-color: #D8AD18;
+}
+
+QLineEdit#applicationSearchInput:disabled {
+    background-color: #F0F1F4;
+    color: #969AA3;
+    border-color: #DADDE3;
+}
+
+QComboBox#applicationStatusFilter {
+    background-color: #FFFFFF;
+    color: #191B20;
+    border: 1px solid #CDD1D8;
+    border-radius: 5px;
+    padding: 8px 30px 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QComboBox#applicationStatusFilter:hover {
+    border-color: #AFB5BF;
+}
+
+QComboBox#applicationStatusFilter:focus {
+    border-color: #D8AD18;
+}
+
+QComboBox#applicationStatusFilter:on {
+    border-color: #D8AD18;
+}
+
+QComboBox#applicationStatusFilter:disabled {
+    background-color: #F0F1F4;
+    color: #969AA3;
+    border-color: #DADDE3;
+}
+
+QComboBox#applicationStatusFilter::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border: none;
+}
+
+QComboBox#applicationStatusFilter::down-arrow {
+    image: url(assets/chevron_down.svg);
+    width: 13px;
+    height: 13px;
+}
+
+QComboBox#applicationStatusFilter QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #191B20;
+    border: 1px solid #DADDE3;
+    outline: none;
+    padding: 4px;
+    selection-background-color: #FFF4C8;
+    selection-color: #191B20;
+}
+
+QComboBox#applicationStatusFilter QAbstractItemView::item {
+    min-height: 30px;
+    padding: 5px 8px;
+}
+
+
+/* APPLICATION TABLE */
+
 QTableWidget#studentApplicationsTable {
     background-color: #FFFFFF;
     alternate-background-color: #F7F8FA;
     border: none;
     outline: none;
+}
+
+QTableWidget#studentApplicationsTable QHeaderView::section {
+    background-color: #E9EBEF;
+    color: #363A42;
+    border: none;
+    border-bottom: 1px solid #DADDE3;
+    padding: 9px 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QTableWidget#studentApplicationsTable QHeaderView::section:first {
+    border-top-left-radius: 4px;
+}
+
+QTableWidget#studentApplicationsTable QHeaderView::section:last {
+    border-top-right-radius: 4px;
+}
+
+
+/* EMPTY STATES */
+
+QWidget#applicationEmptyState {
+    background-color: transparent;
+    border: none;
+}
+
+QWidget#applicationEmptyState QLabel#emptyTitle {
+    color: #191B20;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+QWidget#applicationEmptyState QLabel#emptyDescription {
+    color: #676C76;
+    font-size: 13px;
+    font-weight: 400;
 }
 
 
@@ -87,18 +232,19 @@ QDialog#applicationDetailsDialog QScrollArea {
 QLabel#detailsEyebrow {
     color: #676C76;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 QLabel#detailsCompany {
     color: #191B20;
     font-size: 26px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 QLabel#detailsPosition {
     color: #626771;
     font-size: 14px;
+    font-weight: 400;
 }
 
 QFrame#detailsStatusPanel {
@@ -110,18 +256,19 @@ QFrame#detailsStatusPanel {
 QLabel#detailsSectionTitle {
     color: #191B20;
     font-size: 15px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 QLabel#detailsFieldLabel {
     color: #676C76;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 QLabel#detailsFieldValue {
     color: #191B20;
     font-size: 13px;
+    font-weight: 400;
 }
 
 QLabel#detailsNotice {

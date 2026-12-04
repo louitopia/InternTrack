@@ -5,6 +5,8 @@ from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
+    QLineEdit,
+    QComboBox,
     QVBoxLayout,
     QHBoxLayout,
     QGridLayout,
@@ -23,6 +25,7 @@ from internships_page import create_company_logo
 from ui_theme import (
     CampusBackground,
     PageHeading,
+    STATUS_COLORS,
     create_label,
     create_button,
     create_separator,
@@ -350,6 +353,9 @@ class ApplicationsPage(QWidget):
         self.student = student
 
         self.applications = []
+        self.filtered_applications = []
+
+        self.load_failed = False
 
         self.setObjectName(
             "applicationsPage"
@@ -416,6 +422,14 @@ class ApplicationsPage(QWidget):
         self.setStyleSheet(
             load_stylesheet("dashboard.qss")
             + load_stylesheet("applications.qss")
+        )
+
+        self.search_input.textChanged.connect(
+            self.apply_filters
+        )
+
+        self.status_filter.currentTextChanged.connect(
+            self.apply_filters
         )
 
     def create_summary_card(
@@ -511,6 +525,146 @@ class ApplicationsPage(QWidget):
 
         return layout
 
+    def create_filter_panel(self):
+        panel = QFrame()
+
+        panel.setObjectName(
+            "applicationFilterPanel"
+        )
+
+        layout = QHBoxLayout(panel)
+
+        layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        layout.setSpacing(12)
+
+        search_container = QWidget()
+
+        search_layout = QVBoxLayout(
+            search_container
+        )
+
+        search_layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        search_layout.setSpacing(6)
+
+        search_label = create_label(
+            "Search applications",
+            "filterFieldLabel"
+        )
+
+        self.search_input = QLineEdit()
+
+        self.search_input.setObjectName(
+            "applicationSearchInput"
+        )
+
+        self.search_input.setPlaceholderText(
+            "Search by company, position, or location..."
+        )
+
+        self.search_input.setClearButtonEnabled(
+            True
+        )
+
+        self.search_input.setMinimumHeight(40)
+
+        search_label.setBuddy(
+            self.search_input
+        )
+
+        search_layout.addWidget(
+            search_label
+        )
+
+        search_layout.addWidget(
+            self.search_input
+        )
+
+        status_container = QWidget()
+
+        status_layout = QVBoxLayout(
+            status_container
+        )
+
+        status_layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        status_layout.setSpacing(6)
+
+        status_label = create_label(
+            "Application status",
+            "filterFieldLabel"
+        )
+
+        self.status_filter = QComboBox()
+
+        self.status_filter.setObjectName(
+            "applicationStatusFilter"
+        )
+
+        self.status_filter.addItem(
+            "All statuses"
+        )
+
+        self.status_filter.addItems(
+            list(STATUS_COLORS.keys())
+        )
+
+        self.status_filter.setFixedWidth(200)
+
+        self.status_filter.setMinimumHeight(40)
+
+        status_label.setBuddy(
+            self.status_filter
+        )
+
+        status_layout.addWidget(
+            status_label
+        )
+
+        status_layout.addWidget(
+            self.status_filter
+        )
+
+        self.clear_filters_button = create_button(
+            "Clear Filters",
+            "outlineButton",
+            self.clear_filters
+        )
+
+        self.clear_filters_button.setMinimumHeight(
+            40
+        )
+
+        self.clear_filters_button.setMinimumWidth(
+            110
+        )
+
+        self.clear_filters_button.setEnabled(
+            False
+        )
+
+        layout.addWidget(
+            search_container, 1
+        )
+
+        layout.addWidget(
+            status_container
+        )
+
+        layout.addWidget(
+            self.clear_filters_button,
+            alignment=Qt.AlignmentFlag.AlignBottom
+        )
+
+        return panel
+
     def create_applications_table(self):
         panel = QFrame()
 
@@ -557,10 +711,15 @@ class ApplicationsPage(QWidget):
         )
 
         header.addWidget(
-            self.records_count
+            self.records_count,
+            alignment=Qt.AlignmentFlag.AlignVCenter
         )
 
         layout.addLayout(header)
+
+        layout.addWidget(
+            self.create_filter_panel()
+        )
 
         self.table = QTableWidget(0, 5)
 
@@ -590,6 +749,10 @@ class ApplicationsPage(QWidget):
 
         self.table.setAlternatingRowColors(True)
 
+        self.table.setFocusPolicy(
+            Qt.FocusPolicy.NoFocus
+        )
+
         self.table.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
@@ -606,7 +769,11 @@ class ApplicationsPage(QWidget):
             Qt.AlignmentFlag.AlignCenter
         )
 
-        table_header.setFixedHeight(38)
+        table_header.setHighlightSections(
+            False
+        )
+
+        table_header.setFixedHeight(40)
 
         table_header.setSectionResizeMode(
             0,
@@ -662,6 +829,10 @@ class ApplicationsPage(QWidget):
     def create_empty_state(self):
         panel = QWidget()
 
+        panel.setObjectName(
+            "applicationEmptyState"
+        )
+
         layout = QVBoxLayout(panel)
 
         layout.setContentsMargins(
@@ -689,6 +860,14 @@ class ApplicationsPage(QWidget):
             lambda: self.explore_requested.emit()
         )
 
+        self.empty_clear_button = create_button(
+            "Clear Filters",
+            "outlineButton",
+            self.clear_filters
+        )
+
+        self.empty_clear_button.hide()
+
         layout.addWidget(
             self.empty_title
         )
@@ -701,6 +880,11 @@ class ApplicationsPage(QWidget):
 
         layout.addWidget(
             self.empty_explore_button,
+            alignment=Qt.AlignmentFlag.AlignCenter
+        )
+
+        layout.addWidget(
+            self.empty_clear_button,
             alignment=Qt.AlignmentFlag.AlignCenter
         )
 
@@ -730,6 +914,7 @@ class ApplicationsPage(QWidget):
         )
 
         layout.addWidget(logo)
+
         layout.addWidget(name, 1)
 
         return container
@@ -780,10 +965,15 @@ class ApplicationsPage(QWidget):
             )
 
         except sqlite3.Error:
+            self.load_failed = True
+
             self.applications = []
+            self.filtered_applications = []
+
+            self.table.clearContents()
 
             self.table.setRowCount(0)
-            self.table.setFixedHeight(40)
+            self.table.setFixedHeight(42)
 
             self.total_count.setText("–")
             self.progress_count.setText("–")
@@ -805,7 +995,12 @@ class ApplicationsPage(QWidget):
                 "Return to this page to try again."
             )
 
+            self.search_input.setEnabled(False)
+            self.status_filter.setEnabled(False)
+            self.clear_filters_button.setEnabled(False)
+
             self.empty_explore_button.hide()
+            self.empty_clear_button.hide()
 
             self.empty_state.show()
 
@@ -817,8 +1012,14 @@ class ApplicationsPage(QWidget):
 
             return
 
+        self.load_failed = False
+
+        self.search_input.setEnabled(True)
+        self.status_filter.setEnabled(True)
+
         self.update_summary()
-        self.display_applications()
+
+        self.apply_filters()
 
     def update_summary(self):
         total = len(self.applications)
@@ -849,36 +1050,161 @@ class ApplicationsPage(QWidget):
             f"{accepted:02d}"
         )
 
-        self.records_count.setText(
-            f"{total} application"
-            if total == 1
-            else f"{total} applications"
+    def filters_active(self):
+        return bool(
+            self.search_input.text().strip()
+            or self.status_filter.currentIndex() != 0
         )
+
+    def apply_filters(self, _value=None):
+        if self.load_failed:
+            return
+
+        keyword = (
+            self.search_input.text()
+            .strip()
+            .casefold()
+        )
+
+        selected_status = (
+            self.status_filter.currentText()
+        )
+
+        matches = []
+
+        for application in self.applications:
+            searchable_text = " ".join([
+                str(application["company"] or ""),
+                str(application["position"] or ""),
+                str(application["location"] or "")
+            ]).casefold()
+
+            keyword_matches = (
+                keyword in searchable_text
+            )
+
+            status_matches = (
+                selected_status == "All statuses"
+                or application["status"] == selected_status
+            )
+
+            if keyword_matches and status_matches:
+                matches.append(application)
+
+        self.filtered_applications = matches
+
+        self.clear_filters_button.setEnabled(
+            self.filters_active()
+        )
+
+        self.display_applications()
+
+    def clear_filters(self):
+        self.search_input.blockSignals(True)
+
+        self.status_filter.blockSignals(True)
+
+        try:
+            self.search_input.clear()
+
+            self.status_filter.setCurrentIndex(0)
+
+        finally:
+            self.search_input.blockSignals(False)
+
+            self.status_filter.blockSignals(False)
+
+        self.apply_filters()
+
+    def update_results_count(self):
+        total = len(self.applications)
+
+        shown = len(
+            self.filtered_applications
+        )
+
+        if self.filters_active():
+            self.records_count.setText(
+                f"{shown} of {total} records"
+            )
+
+        else:
+            self.records_count.setText(
+                f"{total} application"
+                if total == 1
+                else f"{total} applications"
+            )
+
+        if total == 1 and shown == 1:
+            self.table_caption.setText(
+                "Showing 1 application"
+            )
+
+        else:
+            self.table_caption.setText(
+                f"Showing {shown} of {total} applications"
+            )
+
+    def update_empty_state(self):
+        total = len(self.applications)
+
+        shown = len(
+            self.filtered_applications
+        )
+
+        self.empty_state.setVisible(
+            shown == 0
+        )
+
+        if shown > 0:
+            return
+
+        if total == 0:
+            self.empty_title.setText(
+                "No applications yet"
+            )
+
+            self.empty_description.setText(
+                "Explore internship opportunities "
+                "and record your first application."
+            )
+
+            self.empty_explore_button.show()
+
+            self.empty_clear_button.hide()
+
+        else:
+            self.empty_title.setText(
+                "No matching applications"
+            )
+
+            self.empty_description.setText(
+                "No applications match your current search "
+                "or selected status. Try adjusting your filters."
+            )
+
+            self.empty_explore_button.hide()
+
+            self.empty_clear_button.show()
 
     def display_applications(self):
         self.table.clearContents()
 
-        total = len(self.applications)
+        total = len(
+            self.filtered_applications
+        )
 
         self.table.setRowCount(total)
 
-        self.empty_title.setText(
-            "No applications yet"
-        )
-
-        self.empty_description.setText(
-            "Explore internship opportunities and record your first application."
-        )
-
-        self.empty_explore_button.show()
-
         for row, application in enumerate(
-            self.applications
+            self.filtered_applications
         ):
             self.table.setCellWidget(
                 row,
                 0,
-                self.create_company_cell(application)
+                self.create_company_cell(
+                    application
+                )
             )
 
             self.table.setCellWidget(
@@ -920,25 +1246,23 @@ class ApplicationsPage(QWidget):
             )
 
         self.table.setFixedHeight(
-            40 + total * 64
+            42 + total * 64
         )
 
-        self.empty_state.setVisible(
-            total == 0
-        )
+        self.update_results_count()
 
-        self.table_caption.setText(
-            f"Showing {total} of {total} applications"
-        )
+        self.update_empty_state()
 
     def open_selected_application(
         self,
         row,
         column
     ):
-        if 0 <= row < len(self.applications):
+        if 0 <= row < len(
+            self.filtered_applications
+        ):
             self.show_application_details(
-                self.applications[row]
+                self.filtered_applications[row]
             )
 
     def show_application_details(self, application):
