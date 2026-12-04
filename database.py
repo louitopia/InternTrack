@@ -91,6 +91,54 @@ def initialize_database():
         """)
 
         cursor.execute("""
+            CREATE INDEX IF NOT EXISTS
+            idx_applications_internship
+            ON applications(student_id, internship_id)
+        """)
+
+        cursor.execute("""
+            CREATE TRIGGER IF NOT EXISTS
+            prevent_duplicate_application
+            BEFORE INSERT ON applications
+            FOR EACH ROW
+            WHEN NEW.internship_id IS NOT NULL
+            AND EXISTS (
+                SELECT 1
+                FROM applications
+                WHERE student_id = NEW.student_id
+                AND internship_id = NEW.internship_id
+            )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Duplicate internship application'
+                );
+            END
+        """)
+
+        cursor.execute("""
+            CREATE TRIGGER IF NOT EXISTS
+            prevent_duplicate_application_update
+            BEFORE UPDATE OF student_id, internship_id
+            ON applications
+            FOR EACH ROW
+            WHEN NEW.internship_id IS NOT NULL
+            AND EXISTS (
+                SELECT 1
+                FROM applications
+                WHERE student_id = NEW.student_id
+                AND internship_id = NEW.internship_id
+                AND id != OLD.id
+            )
+            BEGIN
+                SELECT RAISE(
+                    ABORT,
+                    'Duplicate internship application'
+                );
+            END
+        """)
+
+        cursor.execute("""
             CREATE TRIGGER IF NOT EXISTS
             update_application_timestamp
             AFTER UPDATE OF
@@ -262,6 +310,32 @@ def authenticate_student(email, password):
         connection.close()
 
 
+def application_exists(student_id, internship_id):
+    if internship_id is None:
+        return False
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT id
+            FROM applications
+            WHERE student_id = ?
+            AND internship_id = ?
+            LIMIT 1
+        """, (
+            student_id,
+            internship_id
+        ))
+
+        return cursor.fetchone() is not None
+
+    finally:
+        connection.close()
+
+
 def create_application(
     student_id,
     internship_id,
@@ -288,6 +362,24 @@ def create_application(
 
         if cursor.fetchone() is None:
             return False, "Student account could not be found."
+
+        if internship_id is not None:
+            cursor.execute("""
+                SELECT id
+                FROM applications
+                WHERE student_id = ?
+                AND internship_id = ?
+                LIMIT 1
+            """, (
+                student_id,
+                internship_id
+            ))
+
+            if cursor.fetchone() is not None:
+                return False, (
+                    "You have already recorded an application "
+                    "for this internship."
+                )
 
         cursor.execute("""
             INSERT INTO applications (
@@ -322,9 +414,15 @@ def create_application(
 
         return True, "Application saved successfully!"
 
-    except sqlite3.IntegrityError:
+    except sqlite3.IntegrityError as error:
         if connection is not None:
             connection.rollback()
+
+        if "Duplicate internship application" in str(error):
+            return False, (
+                "You have already recorded an application "
+                "for this internship."
+            )
 
         return False, (
             "The application contains invalid information."
