@@ -10,8 +10,12 @@ DB_PATH = BASE_DIR / "interntrack.db"
 
 def get_connection():
     connection = sqlite3.connect(DB_PATH)
+
     connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON")
+
+    connection.execute(
+        "PRAGMA foreign_keys = ON"
+    )
 
     return connection
 
@@ -39,7 +43,82 @@ def initialize_database():
             )
         """)
 
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS applications (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_id INTEGER NOT NULL,
+                internship_id INTEGER,
+                company TEXT NOT NULL,
+                position TEXT NOT NULL,
+                location TEXT NOT NULL,
+                application_date TEXT NOT NULL,
+                contact_number TEXT DEFAULT '',
+                arrangement TEXT NOT NULL CHECK (
+                    arrangement IN (
+                        'On-site',
+                        'Hybrid',
+                        'Remote'
+                    )
+                ),
+                technical_skills TEXT DEFAULT '',
+                notes TEXT DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'Pending'
+                    CHECK (
+                        status IN (
+                            'Pending',
+                            'Under Review',
+                            'Interview Scheduled',
+                            'Accepted',
+                            'Rejected'
+                        )
+                    ),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (student_id)
+                    REFERENCES students(id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS
+            idx_applications_student_id
+            ON applications(student_id)
+        """)
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS
+            idx_applications_status
+            ON applications(student_id, status)
+        """)
+
+        cursor.execute("""
+            CREATE TRIGGER IF NOT EXISTS
+            update_application_timestamp
+            AFTER UPDATE OF
+                company,
+                position,
+                location,
+                application_date,
+                contact_number,
+                arrangement,
+                technical_skills,
+                notes,
+                status
+            ON applications
+            FOR EACH ROW
+            BEGIN
+                UPDATE applications
+                SET updated_at = CURRENT_TIMESTAMP
+                WHERE id = NEW.id;
+            END
+        """)
+
         connection.commit()
+
+    except sqlite3.Error:
+        connection.rollback()
+        raise
 
     finally:
         connection.close()
@@ -92,18 +171,18 @@ def create_student(
     try:
         cursor = connection.cursor()
 
-        cursor.execute(
-            "SELECT id FROM students WHERE student_id = ?",
-            (student_id,)
-        )
+        cursor.execute("""
+            SELECT id FROM students
+            WHERE student_id = ?
+        """, (student_id,))
 
         if cursor.fetchone():
             return False, "Student ID is already registered."
 
-        cursor.execute(
-            "SELECT id FROM students WHERE email = ?",
-            (email,)
-        )
+        cursor.execute("""
+            SELECT id FROM students
+            WHERE email = ?
+        """, (email,))
 
         if cursor.fetchone():
             return False, "Email is already registered."
@@ -137,11 +216,17 @@ def create_student(
 
     except sqlite3.IntegrityError:
         connection.rollback()
-        return False, "Student ID or email is already registered."
+
+        return False, (
+            "Student ID or email is already registered."
+        )
 
     except sqlite3.Error:
         connection.rollback()
-        return False, "Unable to create account. Please try again."
+
+        return False, (
+            "Unable to create account. Please try again."
+        )
 
     finally:
         connection.close()
@@ -170,6 +255,7 @@ def authenticate_student(email, password):
             return None
 
         student_data = dict(student)
+
         student_data.pop("password_hash")
 
         return student_data
@@ -180,4 +266,5 @@ def authenticate_student(email, password):
 
 if __name__ == "__main__":
     initialize_database()
+
     print("Database initialized successfully.")
