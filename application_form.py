@@ -1,3 +1,4 @@
+import sqlite3
 from pathlib import Path
 
 from PyQt6.QtCore import Qt, QDate
@@ -14,8 +15,11 @@ from PyQt6.QtWidgets import (
     QGridLayout,
     QFrame,
     QScrollArea,
-    QDialog
+    QDialog,
+    QMessageBox
 )
+
+from database import get_connection
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -26,6 +30,7 @@ class ApplicationForm(QDialog):
         super().__init__(parent)
 
         self.internship = internship
+        self.student = None
 
         self.setObjectName("applicationForm")
         self.setWindowTitle("InternTrack | Internship Application")
@@ -102,6 +107,132 @@ class ApplicationForm(QDialog):
 
         self.setStyleSheet(stylesheet)
 
+        self.load_student_information()
+
+    def get_current_student_id(self):
+        widget = self.parentWidget()
+
+        while widget is not None:
+            student = getattr(widget, "student", None)
+
+            if isinstance(student, dict):
+                if student.get("id") is not None:
+                    return student["id"]
+
+            widget = widget.parentWidget()
+
+        return None
+
+    def load_student_information(self):
+        student_id = self.get_current_student_id()
+
+        if student_id is None:
+            QMessageBox.warning(
+                self,
+                "Student Session Error",
+                "Unable to identify the logged-in student. "
+                "Please log in again."
+            )
+            return
+
+        connection = None
+
+        try:
+            connection = get_connection()
+
+            cursor = connection.cursor()
+
+            cursor.execute("""
+                SELECT
+                    id,
+                    first_name,
+                    last_name,
+                    student_id,
+                    email,
+                    program,
+                    year_level,
+                    contact_number,
+                    technical_skills
+                FROM students
+                WHERE id = ?
+            """, (student_id,))
+
+            student = cursor.fetchone()
+
+            if student is None:
+                QMessageBox.warning(
+                    self,
+                    "Student Not Found",
+                    "The registered student account "
+                    "could not be found."
+                )
+                return
+
+            self.student = dict(student)
+
+            self.populate_student_fields()
+
+        except sqlite3.Error:
+            QMessageBox.warning(
+                self,
+                "Database Error",
+                "Unable to retrieve student information."
+            )
+
+        finally:
+            if connection is not None:
+                connection.close()
+
+    def populate_student_fields(self):
+        full_name = (
+            f'{self.student["first_name"]} '
+            f'{self.student["last_name"]}'
+        )
+
+        self.full_name_input.setText(full_name)
+
+        self.student_id_input.setText(
+            self.student["student_id"]
+        )
+
+        self.email_input.setText(
+            self.student["email"]
+        )
+
+        self.program_input.setText(
+            self.student["program"]
+        )
+
+        self.year_level_input.setText(
+            self.student["year_level"]
+        )
+
+        self.contact_input.setText(
+            self.student["contact_number"] or ""
+        )
+
+        self.skills_input.setPlainText(
+            self.student["technical_skills"] or ""
+        )
+
+        self.full_name_input.setToolTip(full_name)
+
+        self.email_input.setToolTip(
+            self.student["email"]
+        )
+
+        self.program_input.setToolTip(
+            self.student["program"]
+        )
+
+        self.student_id_input.setCursorPosition(0)
+        self.full_name_input.setCursorPosition(0)
+        self.email_input.setCursorPosition(0)
+        self.program_input.setCursorPosition(0)
+        self.year_level_input.setCursorPosition(0)
+
+        self.contact_input.setFocus()
+
     def create_header(self):
         header = QFrame()
         header.setObjectName("applicationHeader")
@@ -118,7 +249,10 @@ class ApplicationForm(QDialog):
         brand.setObjectName("applicationBrand")
 
         page_label = QLabel("INTERNSHIP APPLICATION")
-        page_label.setObjectName("applicationHeaderLabel")
+
+        page_label.setObjectName(
+            "applicationHeaderLabel"
+        )
 
         layout.addWidget(brand)
         layout.addStretch()
@@ -178,7 +312,11 @@ class ApplicationForm(QDialog):
         heading.setObjectName("applicationSectionTitle")
 
         description = QLabel(subtitle)
-        description.setObjectName("applicationSectionDescription")
+
+        description.setObjectName(
+            "applicationSectionDescription"
+        )
+
         description.setWordWrap(True)
 
         layout.addWidget(heading)
@@ -215,13 +353,17 @@ class ApplicationForm(QDialog):
         field.setReadOnly(True)
         field.setObjectName("readonlyField")
 
+        field.setCursor(
+            Qt.CursorShape.ArrowCursor
+        )
+
         return field
 
     def create_student_information(self):
         panel, layout = self.create_section(
             "Student Information",
-            "Your registered student information will "
-            "automatically appear in these fields."
+            "Your personal and academic information is "
+            "automatically retrieved from your registered account."
         )
 
         self.full_name_input = self.create_readonly_input(
@@ -245,6 +387,7 @@ class ApplicationForm(QDialog):
         )
 
         self.contact_input = QLineEdit()
+
         self.contact_input.setPlaceholderText(
             "09XXXXXXXXX"
         )
@@ -424,14 +567,22 @@ class ApplicationForm(QDialog):
         document_title.setObjectName("documentTitle")
 
         document_description = QLabel(description)
-        document_description.setObjectName("documentDescription")
+
+        document_description.setObjectName(
+            "documentDescription"
+        )
+
         document_description.setWordWrap(True)
 
         file_name = QLabel("No file selected")
         file_name.setObjectName("documentFilename")
 
         browse_button = QPushButton("Browse Files")
-        browse_button.setObjectName("documentBrowseButton")
+
+        browse_button.setObjectName(
+            "documentBrowseButton"
+        )
+
         browse_button.setEnabled(False)
 
         browse_button.setToolTip(
@@ -533,7 +684,10 @@ class ApplicationForm(QDialog):
         status.setObjectName("applicationFooterLabel")
 
         cancel_button = QPushButton("Cancel")
-        cancel_button.setObjectName("applicationSecondaryButton")
+
+        cancel_button.setObjectName(
+            "applicationSecondaryButton"
+        )
 
         cancel_button.setCursor(
             Qt.CursorShape.PointingHandCursor
