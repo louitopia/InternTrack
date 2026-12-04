@@ -1,291 +1,142 @@
 /* INTERNSHIPS PAGE */
 
-QWidget {
-    font-family: "Segoe UI";
-    font-size: 14px;
-    color: #111111;
-}
-
-QWidget#internshipsPage,
-QWidget#internshipsContent {
-    background-color: #FFFCF3;
-}
-
-QLabel {
-    background-color: transparent;
-}
-
-QFrame#internshipsHero {
-    background-color: #111111;
-    border: 1px solid #292929;
-    border-left: 5px solid #F5C518;
-    border-radius: 12px;
-}
-
-QLabel#internshipsEyebrow {
-    color: #F5C518;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-QLabel#internshipsTitle {
-    color: #FFFFFF;
-    font-size: 36px;
-    font-weight: bold;
-}
-
-QLabel#internshipsSubtitle {
-    color: #CCCCCC;
-    font-size: 14px;
+QWidget#internshipsPage {
+    background-color: #F4F5F7;
 }
 
 QFrame#internshipsSearchPanel {
     background-color: #FFFFFF;
-    border: 1px solid #E1DCCD;
-    border-radius: 12px;
-}
-
-QLabel#internshipsSearchHeading {
-    color: #111111;
-    font-size: 15px;
-    font-weight: bold;
+    border: 1px solid #D1D5DD;
+    border-radius: 8px;
 }
 
 QLineEdit#internshipsSearchInput {
-    background-color: #FFFCF5;
-    color: #111111;
-    border: 1px solid #DCD7CA;
-    border-radius: 7px;
-    padding: 0px 15px;
-    font-size: 14px;
-    selection-background-color: #F5C518;
-    selection-color: #111111;
+    background-color: #F7F8FA;
+    border: 1px solid #DADDE3;
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-size: 13px;
 }
 
 QLineEdit#internshipsSearchInput:focus {
     background-color: #FFFFFF;
-    border: 2px solid #F5C518;
+    border-color: #D4A900;
 }
 
 QLabel#internshipsResultsHeading {
-    color: #111111;
-    font-size: 22px;
+    color: #191B20;
+    font-size: 19px;
     font-weight: bold;
 }
 
 QLabel#internshipsResultsCount {
-    background-color: #FFF2C6;
-    color: #806000;
-    border: 1px solid #EAD98F;
-    border-radius: 6px;
-    padding: 7px 12px;
+    color: #41454D;
+    background-color: rgba(255, 255, 255, 230);
+    border: 1px solid #DADDE3;
+    border-radius: 4px;
+    padding: 6px 10px;
     font-size: 12px;
-    font-weight: bold;
-}
-
-QWidget#internshipCardsContainer {
-    background-color: transparent;
 }
 
 QFrame#internshipCard {
     background-color: #FFFFFF;
-    border: 1px solid #E1DCCD;
-    border-radius: 12px;
+    border: 1px solid #D1D5DD;
+    border-radius: 8px;
 }
 
 QFrame#internshipCard:hover {
-    border: 1px solid #D2B13B;
-    background-color: #FFFFFC;
-}
-
-QLabel#companyLogo {
-    background-color: #FFFFFF;
-    color: #806000;
-    border: 1px solid #E5E0D5;
-    border-radius: 9px;
-    font-size: 20px;
-    font-weight: bold;
+    border-color: #C4A746;
 }
 
 QLabel#internshipCompany {
-    color: #111111;
+    color: #191B20;
     font-size: 15px;
     font-weight: bold;
 }
 
 QLabel#internshipLocation {
-    color: #888888;
-    font-size: 12px;
+    color: #676C76;
+    font-size: 11px;
 }
 
 QLabel#internshipPosition {
-    color: #111111;
-    font-size: 20px;
+    color: #191B20;
+    font-size: 17px;
     font-weight: bold;
 }
 
 QLabel#internshipDescription {
-    color: #666666;
-    font-size: 13px;
+    color: #626771;
+    font-size: 12px;
 }
 
 QLabel#internshipTag {
-    background-color: #FFF2C6;
-    color: #806000;
-    border-radius: 5px;
-    padding: 5px 10px;
-    font-size: 11px;
+    color: #676C76;
+    font-size: 10px;
     font-weight: bold;
-}
-
-QFrame#internshipSeparator {
-    background-color: #E9E4D9;
-    border: none;
-}
-
-QPushButton#internshipPrimaryButton {
-    background-color: #F5C518;
-    color: #111111;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 18px;
-    min-height: 22px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-QPushButton#internshipPrimaryButton:hover {
-    background-color: #E5B514;
-}
-
-QPushButton#internshipPrimaryButton:pressed {
-    background-color: #C9A010;
-}
-
-QPushButton#internshipPrimaryButton:disabled {
-    background-color: #F1E7C2;
-    color: #9B8A69;
-}
-
-QPushButton#internshipSecondaryButton {
-    background-color: #FFFCF3;
-    color: #806000;
-    border: 1px solid #B58B24;
-    border-radius: 7px;
-    padding: 10px 18px;
-    min-height: 22px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-QPushButton#internshipSecondaryButton:hover {
-    background-color: #FFF2C6;
-}
-
-QPushButton#internshipSecondaryButton:pressed {
-    background-color: #FBE8A0;
+    background-color: #EEF0F4;
+    border-radius: 4px;
+    padding: 5px 8px;
 }
 
 QFrame#internshipsEmptyState {
     background-color: #FFFFFF;
-    border: 1px solid #E1DCCD;
-    border-radius: 12px;
-}
-
-QLabel#internshipsEmptyTitle {
-    color: #111111;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-QLabel#internshipsEmptyDescription {
-    color: #888888;
-    font-size: 13px;
-}
-
-QLabel#internshipsFooter {
-    color: #888888;
-    font-size: 11px;
-}
-
-QScrollArea#internshipsScroll {
-    background-color: #FFFCF3;
-    border: none;
-}
-
-QScrollBar:vertical {
-    background-color: transparent;
-    width: 7px;
-    margin: 0px;
-}
-
-QScrollBar::handle:vertical {
-    background-color: #B58B24;
-    border-radius: 3px;
-    min-height: 30px;
-}
-
-QScrollBar::handle:vertical:hover {
-    background-color: #806000;
-}
-
-QScrollBar::add-line:vertical,
-QScrollBar::sub-line:vertical {
-    height: 0px;
-}
-
-QScrollBar::add-page:vertical,
-QScrollBar::sub-page:vertical {
-    background-color: transparent;
+    border: 1px solid #D1D5DD;
+    border-radius: 8px;
 }
 
 
 /* INTERNSHIP DETAILS DIALOG */
 
-QDialog#internshipDialog {
-    background-color: #FFFCF3;
+QDialog#internshipDialog,
+QWidget#internshipDialogContent {
+    background-color: #FFFFFF;
 }
 
-QLabel#dialogCompany {
-    color: #111111;
-    font-size: 23px;
-    font-weight: bold;
-}
-
-QLabel#dialogLocation {
-    color: #888888;
-    font-size: 13px;
+QDialog#internshipDialog QScrollArea {
+    background-color: #FFFFFF;
+    border: none;
 }
 
 QLabel#dialogEyebrow {
-    color: #806000;
-    font-size: 11px;
+    color: #676C76;
+    font-size: 10px;
     font-weight: bold;
 }
 
-QLabel#dialogPosition {
-    color: #111111;
+QLabel#dialogCompany {
+    color: #191B20;
     font-size: 25px;
     font-weight: bold;
 }
 
+QLabel#dialogLocation {
+    color: #676C76;
+    font-size: 13px;
+}
+
+QLabel#dialogPosition {
+    color: #191B20;
+    font-size: 22px;
+    font-weight: bold;
+}
+
 QLabel#dialogSectionTitle {
-    color: #111111;
-    font-size: 15px;
+    color: #191B20;
+    font-size: 14px;
     font-weight: bold;
 }
 
 QLabel#dialogDescription {
-    color: #666666;
-    font-size: 14px;
+    color: #41454D;
+    font-size: 13px;
 }
 
 QLabel#internshipNotice {
-    background-color: #FFF2C6;
-    color: #806000;
-    border: 1px solid #EAD98F;
-    border-radius: 7px;
+    background-color: #FFF8DC;
+    color: #695724;
+    border: 1px solid #E7DCA9;
+    border-radius: 5px;
     padding: 12px;
     font-size: 12px;
 }

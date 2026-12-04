@@ -1,331 +1,134 @@
 /* APPLICATIONS PAGE */
 
-QWidget {
-    font-family: "Segoe UI";
-    font-size: 14px;
-    color: #111111;
-}
-
-QWidget#applicationsPage,
-QWidget#applicationsContent {
-    background-color: #FFFCF3;
-}
-
-QLabel {
-    background-color: transparent;
-}
-
-QFrame#applicationsHero {
-    background-color: #111111;
-    border: 1px solid #292929;
-    border-left: 5px solid #F5C518;
-    border-radius: 12px;
-}
-
-QLabel#applicationsEyebrow {
-    color: #F5C518;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-QLabel#applicationsTitle {
-    color: #FFFFFF;
-    font-size: 36px;
-    font-weight: bold;
-}
-
-QLabel#applicationsSubtitle {
-    color: #CCCCCC;
-    font-size: 14px;
-}
-
-QFrame#applicationsSummaryGold {
-    background-color: qlineargradient(
-        x1: 0, y1: 0,
-        x2: 1, y2: 1,
-        stop: 0 #FFF8DC,
-        stop: 1 #FBE8A0
-    );
-    border: 1px solid #E8D37E;
-    border-radius: 12px;
+QWidget#applicationsPage {
+    background-color: #F4F5F7;
 }
 
 QFrame#applicationsSummaryCard {
-    background-color: #FFFFFF;
-    border: 1px solid #E1DCCD;
-    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 248);
+    border: 1px solid #D1D5DD;
+    border-radius: 8px;
 }
 
 QLabel#summaryCardTitle {
-    color: #444444;
+    color: #41454D;
     font-size: 14px;
-    font-weight: bold;
-}
-
-QLabel#summaryCardIcon {
-    color: #806000;
-    font-size: 25px;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 QLabel#summaryCardValue {
-    color: #111111;
-    font-size: 44px;
-    font-weight: bold;
+    color: #191B20;
+    font-size: 42px;
+    font-weight: 800;
 }
 
 QLabel#summaryCardDescription {
-    color: #777777;
+    color: #676C76;
     font-size: 12px;
+}
+
+QFrame#summaryAccent {
+    background-color: #F5C518;
+    border-radius: 1px;
+}
+
+QFrame#summaryNeutralAccent {
+    background-color: #E5E7EC;
+    border-radius: 1px;
 }
 
 QFrame#applicationRecordsPanel {
     background-color: #FFFFFF;
-    border: 1px solid #E1DCCD;
-    border-radius: 12px;
+    border: 1px solid #D1D5DD;
+    border-radius: 9px;
 }
 
 QLabel#applicationRecordsTitle {
-    color: #111111;
+    color: #191B20;
     font-size: 22px;
     font-weight: bold;
 }
 
 QLabel#applicationRecordsDescription {
-    color: #777777;
+    color: #676C76;
     font-size: 12px;
 }
 
 QLabel#applicationRecordsCount {
-    background-color: #FFF2C6;
-    color: #806000;
-    border: 1px solid #EAD98F;
-    border-radius: 6px;
+    color: #41454D;
+    background-color: #F0F1F4;
+    border: 1px solid #DADDE3;
+    border-radius: 5px;
     padding: 7px 12px;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 QTableWidget#studentApplicationsTable {
     background-color: #FFFFFF;
-    alternate-background-color: #FFFCF3;
-    color: #111111;
+    alternate-background-color: #F7F8FA;
     border: none;
-    border-radius: 7px;
-    gridline-color: #E6E1D8;
-    selection-background-color: #FFF2C6;
-    selection-color: #111111;
     outline: none;
 }
 
-QHeaderView {
-    background-color: #FFF2C6;
-}
 
-QHeaderView::section {
-    background-color: #FFF2C6;
-    color: #111111;
-    border: none;
-    padding: 12px 10px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-QHeaderView::section:first {
-    border-top-left-radius: 7px;
-    border-bottom-left-radius: 7px;
-}
-
-QHeaderView::section:last {
-    border-top-right-radius: 7px;
-    border-bottom-right-radius: 7px;
-}
-
-QLabel#companyLogo {
-    background-color: #FFFFFF;
-    color: #806000;
-    border: 1px solid #E5E0D5;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-QLabel#tableCompanyName {
-    color: #111111;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-QLabel#tableCellText {
-    color: #444444;
-    font-size: 12px;
-}
-
-QPushButton#applicationsViewButton {
-    background-color: #FFFCF3;
-    color: #806000;
-    border: 1px solid #B58B24;
-    border-radius: 6px;
-    padding: 7px 12px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-QPushButton#applicationsViewButton:hover {
-    background-color: #F5C518;
-    color: #111111;
-}
-
-QPushButton#applicationsPrimaryButton {
-    background-color: #F5C518;
-    color: #111111;
-    border: none;
-    border-radius: 7px;
-    padding: 11px 18px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-QPushButton#applicationsPrimaryButton:hover {
-    background-color: #E5B514;
-}
-
-QPushButton#applicationsPrimaryButton:pressed,
-QPushButton#applicationsViewButton:pressed {
-    background-color: #C9A010;
-}
-
-QFrame#applicationsEmptyState {
-    background-color: #FFFFFF;
-    border: none;
-}
-
-QLabel#applicationsEmptyIcon {
-    color: #B58B24;
-    font-size: 40px;
-}
-
-QLabel#applicationsEmptyTitle {
-    color: #111111;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-QLabel#applicationsEmptyDescription {
-    color: #888888;
-    font-size: 13px;
-}
-
-QLabel#applicationsFooter {
-    color: #888888;
-    font-size: 11px;
-}
-
-QScrollArea#applicationsScroll {
-    background-color: #FFFCF3;
-    border: none;
-}
-
-QScrollBar:vertical {
-    background-color: transparent;
-    width: 7px;
-    margin: 0px;
-}
-
-QScrollBar::handle:vertical {
-    background-color: #B58B24;
-    border-radius: 3px;
-    min-height: 30px;
-}
-
-QScrollBar::handle:vertical:hover {
-    background-color: #806000;
-}
-
-QScrollBar::add-line:vertical,
-QScrollBar::sub-line:vertical {
-    height: 0px;
-}
-
-QScrollBar::add-page:vertical,
-QScrollBar::sub-page:vertical {
-    background-color: transparent;
-}
-
-QScrollBar:horizontal {
-    background-color: #FFFCF3;
-    height: 7px;
-}
-
-QScrollBar::handle:horizontal {
-    background-color: #B58B24;
-    border-radius: 3px;
-    min-width: 30px;
-}
-
-QScrollBar::add-line:horizontal,
-QScrollBar::sub-line:horizontal {
-    width: 0px;
-}
-
-
-/* APPLICATION DETAILS DIALOG */
+/* APPLICATION DETAILS */
 
 QDialog#applicationDetailsDialog,
 QWidget#applicationDetailsContent {
-    background-color: #FFFCF3;
+    background-color: #FFFFFF;
+}
+
+QDialog#applicationDetailsDialog QScrollArea {
+    background-color: #FFFFFF;
+    border: none;
 }
 
 QLabel#detailsEyebrow {
-    color: #806000;
+    color: #676C76;
     font-size: 11px;
     font-weight: bold;
 }
 
 QLabel#detailsCompany {
-    color: #111111;
-    font-size: 25px;
+    color: #191B20;
+    font-size: 26px;
     font-weight: bold;
 }
 
 QLabel#detailsPosition {
-    color: #666666;
-    font-size: 15px;
+    color: #626771;
+    font-size: 14px;
 }
 
-QFrame#detailsSection {
-    background-color: #FFFFFF;
-    border: 1px solid #E1DCCD;
-    border-radius: 10px;
+QFrame#detailsStatusPanel {
+    background-color: #F4F5F7;
+    border: 1px solid #DADDE3;
+    border-radius: 6px;
 }
 
 QLabel#detailsSectionTitle {
-    color: #111111;
-    font-size: 16px;
+    color: #191B20;
+    font-size: 15px;
     font-weight: bold;
 }
 
 QLabel#detailsFieldLabel {
-    color: #888888;
+    color: #676C76;
     font-size: 11px;
     font-weight: bold;
 }
 
 QLabel#detailsFieldValue {
-    color: #111111;
+    color: #191B20;
     font-size: 13px;
 }
 
 QLabel#detailsNotice {
-    background-color: #FFF2C6;
-    color: #806000;
-    border: 1px solid #EAD98F;
-    border-radius: 7px;
+    background-color: #FFF8DC;
+    color: #695724;
+    border: 1px solid #E7DCA9;
+    border-radius: 5px;
     padding: 12px;
     font-size: 12px;
-}
-
-QDialog#applicationDetailsDialog QScrollArea {
-    background-color: #FFFCF3;
-    border: none;
 }

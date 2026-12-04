@@ -1,12 +1,10 @@
-import sqlite3
-from pathlib import Path
 from datetime import date
+import sqlite3
 
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
-    QPushButton,
     QVBoxLayout,
     QHBoxLayout,
     QGridLayout,
@@ -22,16 +20,17 @@ from PyQt6.QtWidgets import (
 from database import get_connection
 from internships_page import create_company_logo
 
-
-BASE_DIR = Path(__file__).resolve().parent
-
-STATUS_COLORS = {
-    "Pending": ("#FFF2C6", "#806000"),
-    "Under Review": ("#FCE8CE", "#975C12"),
-    "Interview Scheduled": ("#DFECFC", "#245E9E"),
-    "Accepted": ("#DDF3E4", "#287A42"),
-    "Rejected": ("#FCE1E1", "#A83A3A")
-}
+from ui_theme import (
+    CampusBackground,
+    PageHeading,
+    create_label,
+    create_button,
+    create_separator,
+    create_status_label,
+    create_footer,
+    load_stylesheet,
+    set_window_icon
+)
 
 
 def format_date(value):
@@ -44,28 +43,24 @@ def format_date(value):
         return str(value or "")
 
 
-def create_status_label(status):
-    label = QLabel(status)
+def get_student_applications(student_id):
+    connection = get_connection()
 
-    label.setAlignment(
-        Qt.AlignmentFlag.AlignCenter
-    )
+    try:
+        cursor = connection.execute("""
+            SELECT *
+            FROM applications
+            WHERE student_id = ?
+            ORDER BY application_date DESC, id DESC
+        """, (student_id,))
 
-    background, foreground = STATUS_COLORS.get(
-        status,
-        ("#EEEEEE", "#555555")
-    )
+        return [
+            dict(row)
+            for row in cursor.fetchall()
+        ]
 
-    label.setStyleSheet(
-        f"background-color: {background};"
-        f"color: {foreground};"
-        "border-radius: 5px;"
-        "padding: 7px 9px;"
-        "font-size: 11px;"
-        "font-weight: bold;"
-    )
-
-    return label
+    finally:
+        connection.close()
 
 
 class ApplicationDetailsDialog(QDialog):
@@ -82,68 +77,68 @@ class ApplicationDetailsDialog(QDialog):
             "InternTrack | Application Details"
         )
 
-        self.resize(650, 680)
+        self.resize(650, 620)
         self.setMinimumSize(520, 450)
+
+        set_window_icon(self)
 
         main_layout = QVBoxLayout(self)
 
         main_layout.setContentsMargins(
-            25, 25, 25, 20
+            26, 24, 26, 20
         )
 
         main_layout.setSpacing(18)
 
-        header_layout = QHBoxLayout()
-        header_layout.setSpacing(15)
+        header = QHBoxLayout()
+
+        header.setSpacing(16)
 
         logo = create_company_logo(
-            application["company"], 75
+            application["company"], 72
         )
 
         information = QVBoxLayout()
+
         information.setSpacing(5)
 
-        eyebrow = QLabel("APPLICATION DETAILS")
-
-        eyebrow.setObjectName(
-            "detailsEyebrow"
+        information.addWidget(
+            create_label(
+                f'APPLICATION / APP-{application["id"]:04d}',
+                "detailsEyebrow"
+            )
         )
 
-        company = QLabel(
-            application["company"]
+        information.addWidget(
+            create_label(
+                application["company"],
+                "detailsCompany",
+                word_wrap=True
+            )
         )
 
-        company.setObjectName(
-            "detailsCompany"
+        information.addWidget(
+            create_label(
+                application["position"],
+                "detailsPosition",
+                word_wrap=True
+            )
         )
 
-        company.setWordWrap(True)
+        header.addWidget(logo)
 
-        position = QLabel(
-            application["position"]
-        )
-
-        position.setObjectName(
-            "detailsPosition"
-        )
-
-        position.setWordWrap(True)
-
-        information.addWidget(eyebrow)
-        information.addWidget(company)
-        information.addWidget(position)
-
-        header_layout.addWidget(logo)
-
-        header_layout.addLayout(
+        header.addLayout(
             information, 1
         )
 
-        main_layout.addLayout(
-            header_layout
+        main_layout.addLayout(header)
+
+        main_layout.addWidget(
+            create_separator()
         )
 
         scroll_area = QScrollArea()
+
         scroll_area.setWidgetResizable(True)
 
         scroll_area.setFrameShape(
@@ -160,18 +155,18 @@ class ApplicationDetailsDialog(QDialog):
             "applicationDetailsContent"
         )
 
-        content_layout = QVBoxLayout(content)
+        layout = QVBoxLayout(content)
 
-        content_layout.setContentsMargins(
-            0, 0, 5, 0
+        layout.setContentsMargins(
+            0, 0, 6, 0
         )
 
-        content_layout.setSpacing(16)
+        layout.setSpacing(16)
 
         status_panel = QFrame()
 
         status_panel.setObjectName(
-            "detailsSection"
+            "detailsStatusPanel"
         )
 
         status_layout = QHBoxLayout(
@@ -179,18 +174,16 @@ class ApplicationDetailsDialog(QDialog):
         )
 
         status_layout.setContentsMargins(
-            18, 15, 18, 15
+            14, 12, 14, 12
         )
 
-        status_title = QLabel(
-            "Application Status"
+        status_layout.addWidget(
+            create_label(
+                "Application Status",
+                "detailsSectionTitle"
+            )
         )
 
-        status_title.setObjectName(
-            "detailsSectionTitle"
-        )
-
-        status_layout.addWidget(status_title)
         status_layout.addStretch()
 
         status_layout.addWidget(
@@ -199,35 +192,17 @@ class ApplicationDetailsDialog(QDialog):
             )
         )
 
-        content_layout.addWidget(
-            status_panel
+        layout.addWidget(status_panel)
+
+        layout.addWidget(
+            create_label(
+                "Application Information",
+                "detailsSectionTitle"
+            )
         )
-
-        panel = QFrame()
-
-        panel.setObjectName(
-            "detailsSection"
-        )
-
-        panel_layout = QVBoxLayout(panel)
-
-        panel_layout.setContentsMargins(
-            18, 18, 18, 18
-        )
-
-        panel_layout.setSpacing(16)
-
-        heading = QLabel(
-            "Application Information"
-        )
-
-        heading.setObjectName(
-            "detailsSectionTitle"
-        )
-
-        panel_layout.addWidget(heading)
 
         grid = QGridLayout()
+
         grid.setHorizontalSpacing(20)
         grid.setVerticalSpacing(18)
 
@@ -257,10 +232,10 @@ class ApplicationDetailsDialog(QDialog):
             )
         ]
 
-        for index, (label, value) in enumerate(fields):
+        for index, (name, value) in enumerate(fields):
             grid.addWidget(
                 self.create_detail_field(
-                    label, value
+                    name, value
                 ),
                 index // 2,
                 index % 2
@@ -269,9 +244,13 @@ class ApplicationDetailsDialog(QDialog):
         grid.setColumnStretch(0, 1)
         grid.setColumnStretch(1, 1)
 
-        panel_layout.addLayout(grid)
+        layout.addLayout(grid)
 
-        panel_layout.addWidget(
+        layout.addWidget(
+            create_separator()
+        )
+
+        layout.addWidget(
             self.create_detail_field(
                 "Technical Skills",
                 application["technical_skills"]
@@ -279,7 +258,7 @@ class ApplicationDetailsDialog(QDialog):
             )
         )
 
-        panel_layout.addWidget(
+        layout.addWidget(
             self.create_detail_field(
                 "Additional Notes",
                 application["notes"]
@@ -287,21 +266,16 @@ class ApplicationDetailsDialog(QDialog):
             )
         )
 
-        content_layout.addWidget(panel)
-
-        notice = QLabel(
-            "This application is recorded locally "
-            "in InternTrack for tracking purposes."
+        layout.addWidget(
+            create_label(
+                "This application is recorded locally in InternTrack. "
+                "It is not submitted directly to the company.",
+                "detailsNotice",
+                word_wrap=True
+            )
         )
 
-        notice.setObjectName(
-            "detailsNotice"
-        )
-
-        notice.setWordWrap(True)
-
-        content_layout.addWidget(notice)
-        content_layout.addStretch()
+        layout.addStretch()
 
         scroll_area.setWidget(content)
 
@@ -309,40 +283,32 @@ class ApplicationDetailsDialog(QDialog):
             scroll_area, 1
         )
 
-        footer_layout = QHBoxLayout()
-        footer_layout.addStretch()
-
-        close_button = QPushButton("Close")
-
-        close_button.setObjectName(
-            "applicationsPrimaryButton"
+        main_layout.addWidget(
+            create_separator()
         )
 
-        close_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
+        footer = QHBoxLayout()
+
+        footer.addStretch()
+
+        close_button = create_button(
+            "Close",
+            "primaryButton",
+            self.accept
         )
 
         close_button.setFixedWidth(110)
 
-        close_button.clicked.connect(
-            self.accept
-        )
+        footer.addWidget(close_button)
 
-        footer_layout.addWidget(
-            close_button
-        )
-
-        main_layout.addLayout(
-            footer_layout
-        )
+        main_layout.addLayout(footer)
 
         self.setStyleSheet(
-            (BASE_DIR / "applications.qss").read_text(
-                encoding="utf-8"
-            )
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("applications.qss")
         )
 
-    def create_detail_field(self, label_text, value):
+    def create_detail_field(self, name, value):
         container = QWidget()
 
         layout = QVBoxLayout(container)
@@ -351,31 +317,25 @@ class ApplicationDetailsDialog(QDialog):
             0, 0, 0, 0
         )
 
-        layout.setSpacing(5)
+        layout.setSpacing(6)
 
-        label = QLabel(label_text)
-
-        label.setObjectName(
-            "detailsFieldLabel"
+        layout.addWidget(
+            create_label(
+                name,
+                "detailsFieldLabel"
+            )
         )
 
-        value_label = QLabel(str(value))
-
-        value_label.setObjectName(
-            "detailsFieldValue"
+        value_label = create_label(
+            value,
+            "detailsFieldValue",
+            word_wrap=True
         )
-
-        value_label.setTextFormat(
-            Qt.TextFormat.PlainText
-        )
-
-        value_label.setWordWrap(True)
 
         value_label.setTextInteractionFlags(
             Qt.TextInteractionFlag.TextSelectableByMouse
         )
 
-        layout.addWidget(label)
         layout.addWidget(value_label)
 
         return container
@@ -388,6 +348,7 @@ class ApplicationsPage(QWidget):
         super().__init__()
 
         self.student = student
+
         self.applications = []
 
         self.setObjectName(
@@ -404,10 +365,6 @@ class ApplicationsPage(QWidget):
 
         self.scroll_area = QScrollArea()
 
-        self.scroll_area.setObjectName(
-            "applicationsScroll"
-        )
-
         self.scroll_area.setWidgetResizable(True)
 
         self.scroll_area.setFrameShape(
@@ -418,47 +375,37 @@ class ApplicationsPage(QWidget):
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
-        content = QWidget()
+        content = CampusBackground()
 
-        content.setObjectName(
-            "applicationsContent"
+        layout = QVBoxLayout(content)
+
+        layout.setContentsMargins(
+            36, 22, 36, 12
         )
 
-        content_layout = QVBoxLayout(content)
+        layout.setSpacing(20)
 
-        content_layout.setContentsMargins(
-            35, 30, 35, 25
+        layout.addWidget(
+            PageHeading(
+                "INTERNSHIP MANAGEMENT",
+                "My applications.",
+                "Manage your internship records and monitor your progress."
+            )
         )
 
-        content_layout.setSpacing(22)
-
-        content_layout.addWidget(
-            self.create_page_heading()
-        )
-
-        content_layout.addLayout(
+        layout.addLayout(
             self.create_summary_cards()
         )
 
-        content_layout.addWidget(
+        layout.addWidget(
             self.create_applications_table()
         )
 
-        content_layout.addStretch()
+        layout.addStretch()
 
-        footer = QLabel(
-            "InternTrack © 2026 · Bingil's CS26 Project"
+        layout.addWidget(
+            create_footer()
         )
-
-        footer.setObjectName(
-            "applicationsFooter"
-        )
-
-        footer.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
-
-        content_layout.addWidget(footer)
 
         self.scroll_area.setWidget(content)
 
@@ -467,62 +414,12 @@ class ApplicationsPage(QWidget):
         )
 
         self.setStyleSheet(
-            (BASE_DIR / "applications.qss").read_text(
-                encoding="utf-8"
-            )
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("applications.qss")
         )
-
-    def create_page_heading(self):
-        panel = QFrame()
-
-        panel.setObjectName(
-            "applicationsHero"
-        )
-
-        layout = QVBoxLayout(panel)
-
-        layout.setContentsMargins(
-            30, 28, 30, 28
-        )
-
-        layout.setSpacing(8)
-
-        eyebrow = QLabel(
-            "YOUR INTERNSHIP JOURNEY"
-        )
-
-        eyebrow.setObjectName(
-            "applicationsEyebrow"
-        )
-
-        title = QLabel(
-            "My applications."
-        )
-
-        title.setObjectName(
-            "applicationsTitle"
-        )
-
-        description = QLabel(
-            "Manage your internship applications "
-            "and keep track of your progress."
-        )
-
-        description.setObjectName(
-            "applicationsSubtitle"
-        )
-
-        description.setWordWrap(True)
-
-        layout.addWidget(eyebrow)
-        layout.addWidget(title)
-        layout.addWidget(description)
-
-        return panel
 
     def create_summary_card(
         self,
-        symbol,
         title,
         description,
         highlighted=False
@@ -530,66 +427,64 @@ class ApplicationsPage(QWidget):
         panel = QFrame()
 
         panel.setObjectName(
-            "applicationsSummaryGold"
-            if highlighted
-            else "applicationsSummaryCard"
+            "applicationsSummaryCard"
         )
 
-        panel.setMinimumHeight(140)
+        panel.setMinimumHeight(130)
 
         layout = QVBoxLayout(panel)
 
         layout.setContentsMargins(
-            22, 18, 22, 18
+            20, 16, 20, 16
         )
 
-        layout.setSpacing(7)
+        layout.setSpacing(6)
 
-        heading_layout = QHBoxLayout()
-
-        heading = QLabel(title)
-
-        heading.setObjectName(
-            "summaryCardTitle"
+        layout.addWidget(
+            create_label(
+                title,
+                "summaryCardTitle"
+            )
         )
 
-        icon = QLabel(symbol)
-
-        icon.setObjectName(
-            "summaryCardIcon"
-        )
-
-        heading_layout.addWidget(heading)
-        heading_layout.addStretch()
-        heading_layout.addWidget(icon)
-
-        value = QLabel("0")
-
-        value.setObjectName(
+        value = create_label(
+            "00",
             "summaryCardValue"
         )
 
-        subtitle = QLabel(description)
+        layout.addWidget(value)
 
-        subtitle.setObjectName(
-            "summaryCardDescription"
+        layout.addWidget(
+            create_label(
+                description,
+                "summaryCardDescription",
+                word_wrap=True
+            )
         )
 
-        subtitle.setWordWrap(True)
+        accent = QFrame()
 
-        layout.addLayout(heading_layout)
-        layout.addWidget(value)
-        layout.addWidget(subtitle)
+        accent.setFixedHeight(3)
+
+        accent.setObjectName(
+            "summaryAccent"
+            if highlighted
+            else "summaryNeutralAccent"
+        )
+
+        layout.addStretch()
+
+        layout.addWidget(accent)
 
         return panel, value
 
     def create_summary_cards(self):
         layout = QHBoxLayout()
-        layout.setSpacing(18)
+
+        layout.setSpacing(16)
 
         total_card, self.total_count = (
             self.create_summary_card(
-                "▤",
                 "Total Applications",
                 "All recorded applications",
                 True
@@ -598,7 +493,6 @@ class ApplicationsPage(QWidget):
 
         progress_card, self.progress_count = (
             self.create_summary_card(
-                "◷",
                 "In Progress",
                 "Pending, review, and interviews"
             )
@@ -606,7 +500,6 @@ class ApplicationsPage(QWidget):
 
         accepted_card, self.accepted_count = (
             self.create_summary_card(
-                "✓",
                 "Accepted",
                 "Successful applications"
             )
@@ -628,57 +521,46 @@ class ApplicationsPage(QWidget):
         layout = QVBoxLayout(panel)
 
         layout.setContentsMargins(
-            22, 20, 22, 22
+            22, 20, 22, 18
         )
 
-        layout.setSpacing(18)
+        layout.setSpacing(15)
 
-        heading_layout = QHBoxLayout()
+        header = QHBoxLayout()
 
         information = QVBoxLayout()
-        information.setSpacing(4)
 
-        heading = QLabel(
-            "Application Records"
+        information.setSpacing(5)
+
+        information.addWidget(
+            create_label(
+                "Application Records",
+                "applicationRecordsTitle"
+            )
         )
 
-        heading.setObjectName(
-            "applicationRecordsTitle"
+        information.addWidget(
+            create_label(
+                "All internship applications recorded under your student account.",
+                "applicationRecordsDescription",
+                word_wrap=True
+            )
         )
 
-        description = QLabel(
-            "All internship applications recorded "
-            "under your student account."
-        )
-
-        description.setObjectName(
-            "applicationRecordsDescription"
-        )
-
-        description.setWordWrap(True)
-
-        information.addWidget(heading)
-        information.addWidget(description)
-
-        self.records_count = QLabel(
-            "0 applications"
-        )
-
-        self.records_count.setObjectName(
-            "applicationRecordsCount"
-        )
-
-        heading_layout.addLayout(
+        header.addLayout(
             information, 1
         )
 
-        heading_layout.addWidget(
+        self.records_count = create_label(
+            "0 applications",
+            "applicationRecordsCount"
+        )
+
+        header.addWidget(
             self.records_count
         )
 
-        layout.addLayout(
-            heading_layout
-        )
+        layout.addLayout(header)
 
         self.table = QTableWidget(0, 5)
 
@@ -700,55 +582,48 @@ class ApplicationsPage(QWidget):
             QAbstractItemView.EditTrigger.NoEditTriggers
         )
 
-        self.table.setSelectionBehavior(
-            QAbstractItemView.SelectionBehavior.SelectRows
-        )
-
         self.table.setSelectionMode(
-            QAbstractItemView.SelectionMode.SingleSelection
+            QAbstractItemView.SelectionMode.NoSelection
         )
 
         self.table.setShowGrid(False)
 
         self.table.setAlternatingRowColors(True)
 
-        self.table.setFocusPolicy(
-            Qt.FocusPolicy.NoFocus
-        )
-
         self.table.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
         self.table.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
-        header = self.table.horizontalHeader()
+        table_header = (
+            self.table.horizontalHeader()
+        )
 
-        header.setHighlightSections(False)
-        header.setFixedHeight(44)
-
-        header.setDefaultAlignment(
+        table_header.setDefaultAlignment(
             Qt.AlignmentFlag.AlignCenter
         )
 
-        header.setSectionResizeMode(
+        table_header.setFixedHeight(38)
+
+        table_header.setSectionResizeMode(
             0,
             QHeaderView.ResizeMode.Stretch
         )
 
-        header.setSectionResizeMode(
+        table_header.setSectionResizeMode(
             1,
             QHeaderView.ResizeMode.Stretch
         )
 
         for column, width in [
-            (2, 125),
-            (3, 170),
-            (4, 95)
+            (2, 135),
+            (3, 175),
+            (4, 100)
         ]:
-            header.setSectionResizeMode(
+            table_header.setSectionResizeMode(
                 column,
                 QHeaderView.ResizeMode.Fixed
             )
@@ -763,136 +638,152 @@ class ApplicationsPage(QWidget):
 
         layout.addWidget(self.table)
 
-        self.empty_state = self.create_empty_state()
+        self.empty_state = (
+            self.create_empty_state()
+        )
 
         layout.addWidget(self.empty_state)
+
+        layout.addWidget(
+            create_separator()
+        )
+
+        self.table_caption = create_label(
+            "Showing 0 applications",
+            "recordsCaption"
+        )
+
+        layout.addWidget(
+            self.table_caption
+        )
 
         return panel
 
     def create_empty_state(self):
-        panel = QFrame()
-
-        panel.setObjectName(
-            "applicationsEmptyState"
-        )
+        panel = QWidget()
 
         layout = QVBoxLayout(panel)
 
         layout.setContentsMargins(
-            25, 35, 25, 35
+            25, 30, 25, 30
         )
 
         layout.setSpacing(10)
 
-        icon = QLabel("▱")
-
-        icon.setObjectName(
-            "applicationsEmptyIcon"
-        )
-
-        icon.setAlignment(
+        self.empty_title = create_label(
+            "No applications yet",
+            "emptyTitle",
             Qt.AlignmentFlag.AlignCenter
         )
 
-        title = QLabel(
-            "No applications yet"
+        self.empty_description = create_label(
+            "Explore internship opportunities and record your first application.",
+            "emptyDescription",
+            Qt.AlignmentFlag.AlignCenter,
+            True
         )
 
-        title.setObjectName(
-            "applicationsEmptyTitle"
-        )
-
-        title.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
-
-        description = QLabel(
-            "Explore internship opportunities "
-            "and record your first application."
-        )
-
-        description.setObjectName(
-            "applicationsEmptyDescription"
-        )
-
-        description.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
-
-        description.setWordWrap(True)
-
-        explore_button = QPushButton(
-            "Explore Internships  ›"
-        )
-
-        explore_button.setObjectName(
-            "applicationsPrimaryButton"
-        )
-
-        explore_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
-        )
-
-        explore_button.clicked.connect(
+        self.empty_explore_button = create_button(
+            "Explore Internships",
+            "primaryButton",
             lambda: self.explore_requested.emit()
         )
 
-        layout.addWidget(icon)
-        layout.addWidget(title)
-        layout.addWidget(description)
-        layout.addSpacing(8)
+        layout.addWidget(
+            self.empty_title
+        )
 
         layout.addWidget(
-            explore_button,
+            self.empty_description
+        )
+
+        layout.addSpacing(5)
+
+        layout.addWidget(
+            self.empty_explore_button,
             alignment=Qt.AlignmentFlag.AlignCenter
         )
 
-        self.empty_title = title
-        self.empty_description = description
-        self.empty_explore_button = explore_button
-
         return panel
 
+    def create_company_cell(self, application):
+        container = QWidget()
+
+        layout = QHBoxLayout(container)
+
+        layout.setContentsMargins(
+            10, 6, 10, 6
+        )
+
+        layout.setSpacing(10)
+
+        logo = create_company_logo(
+            application["company"], 42
+        )
+
+        name = create_label(
+            application["company"],
+            "tableCompanyName",
+            Qt.AlignmentFlag.AlignLeft
+            | Qt.AlignmentFlag.AlignVCenter,
+            True
+        )
+
+        layout.addWidget(logo)
+        layout.addWidget(name, 1)
+
+        return container
+
+    def create_text_cell(self, value):
+        label = create_label(
+            value,
+            "tableCellText",
+            Qt.AlignmentFlag.AlignCenter,
+            True
+        )
+
+        label.setContentsMargins(
+            8, 5, 8, 5
+        )
+
+        return label
+
+    def create_action_cell(self, application):
+        container = QWidget()
+
+        layout = QHBoxLayout(container)
+
+        layout.setContentsMargins(
+            8, 6, 8, 6
+        )
+
+        button = create_button(
+            "View",
+            "outlineButton"
+        )
+
+        button.clicked.connect(
+            lambda checked=False, record=application:
+                self.show_application_details(record)
+        )
+
+        layout.addWidget(button)
+
+        return container
+
     def load_applications(self):
-        connection = None
-
         try:
-            connection = get_connection()
-
-            cursor = connection.cursor()
-
-            cursor.execute("""
-                SELECT
-                    id,
-                    student_id,
-                    internship_id,
-                    company,
-                    position,
-                    location,
-                    application_date,
-                    contact_number,
-                    arrangement,
-                    technical_skills,
-                    notes,
-                    status,
-                    created_at,
-                    updated_at
-                FROM applications
-                WHERE student_id = ?
-                ORDER BY application_date DESC,
-                         id DESC
-            """, (self.student["id"],))
-
-            self.applications = [
-                dict(row)
-                for row in cursor.fetchall()
-            ]
+            self.applications = (
+                get_student_applications(
+                    self.student["id"]
+                )
+            )
 
         except sqlite3.Error:
             self.applications = []
 
             self.table.setRowCount(0)
-            self.table.setFixedHeight(45)
+            self.table.setFixedHeight(40)
 
             self.total_count.setText("–")
             self.progress_count.setText("–")
@@ -900,6 +791,10 @@ class ApplicationsPage(QWidget):
 
             self.records_count.setText(
                 "Unable to load"
+            )
+
+            self.table_caption.setText(
+                "Unable to retrieve records."
             )
 
             self.empty_title.setText(
@@ -911,6 +806,7 @@ class ApplicationsPage(QWidget):
             )
 
             self.empty_explore_button.hide()
+
             self.empty_state.show()
 
             QMessageBox.warning(
@@ -921,12 +817,7 @@ class ApplicationsPage(QWidget):
 
             return
 
-        finally:
-            if connection is not None:
-                connection.close()
-
         self.update_summary()
-
         self.display_applications()
 
     def update_summary(self):
@@ -946,14 +837,16 @@ class ApplicationsPage(QWidget):
             for application in self.applications
         )
 
-        self.total_count.setText(str(total))
+        self.total_count.setText(
+            f"{total:02d}"
+        )
 
         self.progress_count.setText(
-            str(in_progress)
+            f"{in_progress:02d}"
         )
 
         self.accepted_count.setText(
-            str(accepted)
+            f"{accepted:02d}"
         )
 
         self.records_count.setText(
@@ -961,114 +854,6 @@ class ApplicationsPage(QWidget):
             if total == 1
             else f"{total} applications"
         )
-
-    def create_company_cell(self, application):
-        container = QWidget()
-
-        layout = QHBoxLayout(container)
-
-        layout.setContentsMargins(
-            8, 6, 8, 6
-        )
-
-        layout.setSpacing(10)
-
-        logo = create_company_logo(
-            application["company"], 42
-        )
-
-        company = QLabel(
-            application["company"]
-        )
-
-        company.setObjectName(
-            "tableCompanyName"
-        )
-
-        company.setTextFormat(
-            Qt.TextFormat.PlainText
-        )
-
-        company.setAlignment(
-            Qt.AlignmentFlag.AlignLeft
-            | Qt.AlignmentFlag.AlignVCenter
-        )
-
-        company.setWordWrap(True)
-
-        layout.addWidget(logo)
-
-        layout.addWidget(
-            company, 1
-        )
-
-        return container
-
-    def create_text_cell(self, value):
-        label = QLabel(str(value))
-
-        label.setObjectName(
-            "tableCellText"
-        )
-
-        label.setTextFormat(
-            Qt.TextFormat.PlainText
-        )
-
-        label.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
-
-        label.setWordWrap(True)
-
-        label.setContentsMargins(
-            8, 5, 8, 5
-        )
-
-        return label
-
-    def create_status_cell(self, status):
-        container = QWidget()
-
-        layout = QHBoxLayout(container)
-
-        layout.setContentsMargins(
-            8, 6, 8, 6
-        )
-
-        layout.addWidget(
-            create_status_label(status)
-        )
-
-        return container
-
-    def create_action_cell(self, application):
-        container = QWidget()
-
-        layout = QHBoxLayout(container)
-
-        layout.setContentsMargins(
-            8, 6, 8, 6
-        )
-
-        button = QPushButton("View")
-
-        button.setObjectName(
-            "applicationsViewButton"
-        )
-
-        button.setCursor(
-            Qt.CursorShape.PointingHandCursor
-        )
-
-        button.clicked.connect(
-            lambda checked=False, record=application:
-                self.show_application_details(record)
-        )
-
-        layout.addWidget(button)
-
-        return container
 
     def display_applications(self):
         self.table.clearContents()
@@ -1082,8 +867,7 @@ class ApplicationsPage(QWidget):
         )
 
         self.empty_description.setText(
-            "Explore internship opportunities "
-            "and record your first application."
+            "Explore internship opportunities and record your first application."
         )
 
         self.empty_explore_button.show()
@@ -1094,9 +878,7 @@ class ApplicationsPage(QWidget):
             self.table.setCellWidget(
                 row,
                 0,
-                self.create_company_cell(
-                    application
-                )
+                self.create_company_cell(application)
             )
 
             self.table.setCellWidget(
@@ -1120,7 +902,7 @@ class ApplicationsPage(QWidget):
             self.table.setCellWidget(
                 row,
                 3,
-                self.create_status_cell(
+                create_status_label(
                     application["status"]
                 )
             )
@@ -1134,18 +916,26 @@ class ApplicationsPage(QWidget):
             )
 
             self.table.setRowHeight(
-                row, 75
+                row, 64
             )
 
         self.table.setFixedHeight(
-            45 + total * 75
+            40 + total * 64
         )
 
         self.empty_state.setVisible(
             total == 0
         )
 
-    def open_selected_application(self, row, column):
+        self.table_caption.setText(
+            f"Showing {total} of {total} applications"
+        )
+
+    def open_selected_application(
+        self,
+        row,
+        column
+    ):
         if 0 <= row < len(self.applications):
             self.show_application_details(
                 self.applications[row]

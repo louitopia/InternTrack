@@ -1,11 +1,8 @@
-from pathlib import Path
-
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
-    QPushButton,
     QLineEdit,
     QVBoxLayout,
     QHBoxLayout,
@@ -18,9 +15,20 @@ from PyQt6.QtWidgets import (
 from internships import internships
 from application_form import ApplicationForm
 
+from ui_theme import (
+    ASSETS_DIR,
+    CampusBackground,
+    PageHeading,
+    create_label,
+    create_button,
+    create_separator,
+    create_footer,
+    load_stylesheet,
+    set_window_icon
+)
 
-BASE_DIR = Path(__file__).resolve().parent
-LOGO_DIR = BASE_DIR / "assets" / "company_logo"
+
+LOGO_DIR = ASSETS_DIR / "company_logo"
 
 COMPANY_LOGOS = {
     "Inventiv": "inventiv.jpg",
@@ -38,6 +46,7 @@ COMPANY_LOGOS = {
 
 def create_company_logo(company, size=60):
     logo = QLabel()
+
     logo.setObjectName("companyLogo")
     logo.setFixedSize(size, size)
 
@@ -55,8 +64,8 @@ def create_company_logo(company, size=60):
         if not pixmap.isNull():
             logo.setPixmap(
                 pixmap.scaled(
-                    size - 12,
-                    size - 12,
+                    size - 10,
+                    size - 10,
                     Qt.AspectRatioMode.KeepAspectRatio,
                     Qt.TransformationMode.SmoothTransformation
                 )
@@ -86,153 +95,198 @@ class InternshipDetailsDialog(QDialog):
             "InternTrack | Internship Details"
         )
 
-        self.setFixedSize(560, 490)
+        self.resize(620, 500)
+
+        self.setMinimumSize(500, 400)
+
+        set_window_icon(self)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(30, 28, 30, 28)
-        layout.setSpacing(20)
 
-        company_layout = QHBoxLayout()
-        company_layout.setSpacing(16)
+        layout.setContentsMargins(
+            26, 24, 26, 24
+        )
+
+        layout.setSpacing(18)
+
+        header = QHBoxLayout()
+
+        header.setSpacing(15)
 
         logo = create_company_logo(
             internship["company"], 76
         )
 
-        company_information = QVBoxLayout()
-        company_information.setSpacing(5)
+        information = QVBoxLayout()
 
-        company_name = QLabel(
-            internship["company"]
+        information.setSpacing(5)
+
+        information.addWidget(
+            create_label(
+                "INTERNSHIP DETAILS",
+                "dialogEyebrow"
+            )
         )
 
-        company_name.setObjectName("dialogCompany")
-        company_name.setWordWrap(True)
-
-        location = QLabel(
-            internship["location"]
+        information.addWidget(
+            create_label(
+                internship["company"],
+                "dialogCompany",
+                word_wrap=True
+            )
         )
 
-        location.setObjectName("dialogLocation")
-
-        company_information.addWidget(company_name)
-        company_information.addWidget(location)
-
-        company_layout.addWidget(logo)
-        company_layout.addLayout(company_information, 1)
-
-        layout.addLayout(company_layout)
-
-        separator = QFrame()
-        separator.setObjectName("internshipSeparator")
-        separator.setFixedHeight(1)
-
-        layout.addWidget(separator)
-
-        position_label = QLabel("INTERNSHIP POSITION")
-        position_label.setObjectName("dialogEyebrow")
-
-        position = QLabel(
-            internship["position"]
+        information.addWidget(
+            create_label(
+                internship["location"],
+                "dialogLocation",
+                word_wrap=True
+            )
         )
 
-        position.setObjectName("dialogPosition")
-        position.setWordWrap(True)
+        header.addWidget(logo)
+        header.addLayout(information, 1)
 
-        description_label = QLabel(
-            "About the internship"
+        layout.addLayout(header)
+
+        layout.addWidget(
+            create_separator()
         )
 
-        description_label.setObjectName("dialogSectionTitle")
+        scroll_area = QScrollArea()
 
-        description = QLabel(
-            internship["description"]
+        scroll_area.setWidgetResizable(True)
+
+        scroll_area.setFrameShape(
+            QFrame.Shape.NoFrame
         )
 
-        description.setObjectName("dialogDescription")
-        description.setWordWrap(True)
-
-        location_label = QLabel("Location")
-        location_label.setObjectName("dialogSectionTitle")
-
-        location_value = QLabel(
-            internship["location"]
+        scroll_area.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
-        location_value.setObjectName("dialogDescription")
+        content = QWidget()
 
-        notice = QLabel(
-            "This is a preset internship listing. "
-            "Contact the company directly to confirm "
-            "availability and requirements."
+        content.setObjectName(
+            "internshipDialogContent"
         )
 
-        notice.setObjectName("internshipNotice")
-        notice.setWordWrap(True)
+        body = QVBoxLayout(content)
 
-        layout.addWidget(position_label)
-        layout.addWidget(position)
-        layout.addWidget(description_label)
-        layout.addWidget(description)
-        layout.addWidget(location_label)
-        layout.addWidget(location_value)
-        layout.addWidget(notice)
+        body.setContentsMargins(0, 0, 8, 0)
+        body.setSpacing(12)
 
-        layout.addStretch()
-
-        button_layout = QHBoxLayout()
-        button_layout.setSpacing(12)
-
-        close_button = QPushButton("Close")
-
-        close_button.setObjectName(
-            "internshipSecondaryButton"
+        body.addWidget(
+            create_label(
+                "INTERNSHIP POSITION",
+                "dialogEyebrow"
+            )
         )
 
-        close_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
+        body.addWidget(
+            create_label(
+                internship["position"],
+                "dialogPosition",
+                word_wrap=True
+            )
         )
 
-        close_button.clicked.connect(self.reject)
+        body.addSpacing(5)
 
-        self.apply_button = QPushButton("Apply Now")
-
-        self.apply_button.setObjectName(
-            "internshipPrimaryButton"
+        body.addWidget(
+            create_label(
+                "About the internship",
+                "dialogSectionTitle"
+            )
         )
 
-        self.apply_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
+        body.addWidget(
+            create_label(
+                internship["description"],
+                "dialogDescription",
+                word_wrap=True
+            )
         )
 
-        self.apply_button.clicked.connect(
+        body.addWidget(
+            create_label(
+                "Location",
+                "dialogSectionTitle"
+            )
+        )
+
+        body.addWidget(
+            create_label(
+                internship["location"],
+                "dialogDescription",
+                word_wrap=True
+            )
+        )
+
+        body.addSpacing(5)
+
+        body.addWidget(
+            create_label(
+                "This is a preset internship listing. "
+                "Contact the company directly to confirm "
+                "availability and requirements.",
+                "internshipNotice",
+                word_wrap=True
+            )
+        )
+
+        body.addStretch()
+
+        scroll_area.setWidget(content)
+
+        layout.addWidget(scroll_area, 1)
+
+        layout.addWidget(
+            create_separator()
+        )
+
+        buttons = QHBoxLayout()
+
+        buttons.addStretch()
+
+        close_button = create_button(
+            "Close",
+            "outlineButton",
+            self.reject
+        )
+
+        self.apply_button = create_button(
+            "Apply Now",
+            "primaryButton",
             self.open_application_form
         )
 
-        button_layout.addWidget(close_button)
-        button_layout.addWidget(self.apply_button)
+        close_button.setMinimumWidth(100)
+        self.apply_button.setMinimumWidth(130)
 
-        layout.addLayout(button_layout)
+        buttons.addWidget(close_button)
+        buttons.addWidget(self.apply_button)
 
-        with open(
-            BASE_DIR / "internships.qss",
-            "r",
-            encoding="utf-8"
-        ) as file:
-            self.setStyleSheet(file.read())
+        layout.addLayout(buttons)
+
+        self.setStyleSheet(
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("internships.qss")
+        )
 
     def open_application_form(self):
         logo = create_company_logo(
-            self.internship["company"], 78
+            self.internship["company"], 72
         )
 
-        application_form = ApplicationForm(
+        form = ApplicationForm(
             self.internship,
             logo,
             self
         )
 
-        application_form.exec()
+        if form.exec() == QDialog.DialogCode.Accepted:
+            self.accept()
 
 
 class InternshipCard(QFrame):
@@ -242,91 +296,91 @@ class InternshipCard(QFrame):
         self.internship = internship
 
         self.setObjectName("internshipCard")
-        self.setMinimumHeight(250)
+
+        self.setMinimumHeight(235)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(20, 20, 20, 20)
-        layout.setSpacing(14)
+
+        layout.setContentsMargins(
+            18, 17, 18, 16
+        )
+
+        layout.setSpacing(12)
 
         company_layout = QHBoxLayout()
+
         company_layout.setSpacing(12)
 
         logo = create_company_logo(
-            internship["company"]
+            internship["company"], 52
         )
 
-        company_information = QVBoxLayout()
-        company_information.setSpacing(4)
+        information = QVBoxLayout()
 
-        company_name = QLabel(
-            internship["company"]
+        information.setSpacing(4)
+
+        information.addWidget(
+            create_label(
+                internship["company"],
+                "internshipCompany",
+                word_wrap=True
+            )
         )
 
-        company_name.setObjectName("internshipCompany")
-        company_name.setWordWrap(True)
-
-        location = QLabel(
-            internship["location"]
+        information.addWidget(
+            create_label(
+                internship["location"],
+                "internshipLocation",
+                word_wrap=True
+            )
         )
-
-        location.setObjectName("internshipLocation")
-
-        company_information.addWidget(company_name)
-        company_information.addWidget(location)
 
         company_layout.addWidget(logo)
-        company_layout.addLayout(company_information, 1)
+        company_layout.addLayout(information, 1)
 
         layout.addLayout(company_layout)
 
-        position = QLabel(
-            internship["position"]
+        layout.addWidget(
+            create_separator()
         )
 
-        position.setObjectName("internshipPosition")
-        position.setWordWrap(True)
-
-        description = QLabel(
-            internship["description"]
+        layout.addWidget(
+            create_label(
+                internship["position"],
+                "internshipPosition",
+                word_wrap=True
+            )
         )
 
-        description.setObjectName("internshipDescription")
-        description.setWordWrap(True)
+        description = create_label(
+            internship["description"],
+            "internshipDescription",
+            word_wrap=True
+        )
 
-        category_layout = QHBoxLayout()
-
-        category = QLabel("Internship")
-        category.setObjectName("internshipTag")
-
-        category_layout.addWidget(category)
-        category_layout.addStretch()
-
-        layout.addSpacing(4)
-        layout.addWidget(position)
         layout.addWidget(description)
-        layout.addLayout(category_layout)
 
         layout.addStretch()
 
-        separator = QFrame()
-        separator.setObjectName("internshipSeparator")
-        separator.setFixedHeight(1)
+        footer = QHBoxLayout()
 
-        layout.addWidget(separator)
-
-        details_button = QPushButton("View Details  ›")
-
-        details_button.setObjectName(
-            "internshipPrimaryButton"
+        category = create_label(
+            "INTERNSHIP",
+            "internshipTag"
         )
 
-        details_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
+        footer.addWidget(category)
+        footer.addStretch()
+
+        details_button = create_button(
+            "View Details ↗",
+            "outlineButton",
+            self.show_details
         )
 
-        details_button.clicked.connect(self.show_details)
+        footer.addWidget(details_button)
 
-        layout.addWidget(details_button)
+        layout.addLayout(footer)
 
     def show_details(self):
         dialog = InternshipDetailsDialog(
@@ -346,11 +400,12 @@ class InternshipsPage(QWidget):
         self.internships = internships
 
         main_layout = QVBoxLayout(self)
+
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
         self.scroll_area = QScrollArea()
-        self.scroll_area.setObjectName("internshipsScroll")
+
         self.scroll_area.setWidgetResizable(True)
 
         self.scroll_area.setFrameShape(
@@ -361,93 +416,98 @@ class InternshipsPage(QWidget):
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
-        content = QWidget()
-        content.setObjectName("internshipsContent")
+        content = CampusBackground()
 
-        content_layout = QVBoxLayout(content)
-        content_layout.setContentsMargins(35, 30, 35, 25)
-        content_layout.setSpacing(24)
+        layout = QVBoxLayout(content)
 
-        content_layout.addWidget(
-            self.create_page_heading()
+        layout.setContentsMargins(
+            36, 22, 36, 12
         )
 
-        content_layout.addWidget(
+        layout.setSpacing(20)
+
+        layout.addWidget(
+            PageHeading(
+                "INTERNSHIP DIRECTORY",
+                "Explore internships.",
+                "Discover opportunities aligned with your skills and career interests."
+            )
+        )
+
+        layout.addWidget(
             self.create_search_panel()
         )
 
-        results_layout = QHBoxLayout()
+        heading = QHBoxLayout()
 
-        results_heading = QLabel(
-            "Internship Opportunities"
+        heading.addWidget(
+            create_label(
+                "Internship Opportunities",
+                "internshipsResultsHeading"
+            )
         )
 
-        results_heading.setObjectName(
-            "internshipsResultsHeading"
-        )
+        heading.addStretch()
 
-        self.results_count = QLabel()
-
-        self.results_count.setObjectName(
+        self.results_count = create_label(
+            "",
             "internshipsResultsCount"
         )
 
-        results_layout.addWidget(results_heading)
-        results_layout.addStretch()
-        results_layout.addWidget(self.results_count)
+        heading.addWidget(
+            self.results_count
+        )
 
-        content_layout.addLayout(results_layout)
+        layout.addLayout(heading)
 
         self.cards_container = QWidget()
-
-        self.cards_container.setObjectName(
-            "internshipCardsContainer"
-        )
 
         self.cards_layout = QGridLayout(
             self.cards_container
         )
 
-        self.cards_layout.setContentsMargins(0, 0, 0, 0)
-        self.cards_layout.setHorizontalSpacing(18)
-        self.cards_layout.setVerticalSpacing(18)
+        self.cards_layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        self.cards_layout.setHorizontalSpacing(16)
+        self.cards_layout.setVerticalSpacing(16)
 
         self.cards_layout.setAlignment(
             Qt.AlignmentFlag.AlignTop
         )
 
         for column in range(3):
-            self.cards_layout.setColumnStretch(column, 1)
+            self.cards_layout.setColumnStretch(
+                column, 1
+            )
 
-        content_layout.addWidget(self.cards_container)
-
-        self.empty_state = self.create_empty_state()
-
-        content_layout.addWidget(self.empty_state)
-        content_layout.addStretch()
-
-        footer = QLabel(
-            "InternTrack © 2026 · Bingil's CS26 Project"
+        layout.addWidget(
+            self.cards_container
         )
 
-        footer.setObjectName("internshipsFooter")
-
-        footer.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
+        self.empty_state = (
+            self.create_empty_state()
         )
 
-        content_layout.addWidget(footer)
+        layout.addWidget(self.empty_state)
+
+        layout.addStretch()
+
+        layout.addWidget(
+            create_footer()
+        )
 
         self.scroll_area.setWidget(content)
 
-        main_layout.addWidget(self.scroll_area)
+        main_layout.addWidget(
+            self.scroll_area
+        )
 
-        with open(
-            BASE_DIR / "internships.qss",
-            "r",
-            encoding="utf-8"
-        ) as file:
-            self.setStyleSheet(file.read())
+        self.setStyleSheet(
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("internships.qss")
+        )
 
         self.search_input.textChanged.connect(
             self.search_internships
@@ -457,50 +517,20 @@ class InternshipsPage(QWidget):
             self.internships
         )
 
-    def create_page_heading(self):
-        panel = QFrame()
-        panel.setObjectName("internshipsHero")
-
-        layout = QVBoxLayout(panel)
-        layout.setContentsMargins(30, 28, 30, 28)
-        layout.setSpacing(8)
-
-        eyebrow = QLabel(
-            "DISCOVER OPPORTUNITIES"
-        )
-
-        eyebrow.setObjectName("internshipsEyebrow")
-
-        title = QLabel("Explore internships.")
-        title.setObjectName("internshipsTitle")
-
-        description = QLabel(
-            "Find opportunities that align with "
-            "your skills and career interests."
-        )
-
-        description.setObjectName("internshipsSubtitle")
-        description.setWordWrap(True)
-
-        layout.addWidget(eyebrow)
-        layout.addWidget(title)
-        layout.addWidget(description)
-
-        return panel
-
     def create_search_panel(self):
         panel = QFrame()
-        panel.setObjectName("internshipsSearchPanel")
 
-        layout = QVBoxLayout(panel)
-        layout.setContentsMargins(20, 18, 20, 18)
-        layout.setSpacing(10)
+        panel.setObjectName(
+            "internshipsSearchPanel"
+        )
 
-        heading = QLabel("Find an internship")
-        heading.setObjectName("internshipsSearchHeading")
+        layout = QHBoxLayout(panel)
 
-        search_layout = QHBoxLayout()
-        search_layout.setSpacing(10)
+        layout.setContentsMargins(
+            16, 14, 16, 14
+        )
+
+        layout.setSpacing(12)
 
         self.search_input = QLineEdit()
 
@@ -512,81 +542,61 @@ class InternshipsPage(QWidget):
             "Search by company, position, or location..."
         )
 
-        self.search_input.setMinimumHeight(44)
+        self.search_input.setClearButtonEnabled(True)
 
-        self.clear_button = QPushButton("Clear")
-
-        self.clear_button.setObjectName(
-            "internshipSecondaryButton"
-        )
-
-        self.clear_button.setFixedWidth(90)
-
-        self.clear_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
-        )
-
-        self.clear_button.clicked.connect(
+        clear_button = create_button(
+            "Clear",
+            "outlineButton",
             self.clear_search
         )
 
-        search_layout.addWidget(self.search_input, 1)
-        search_layout.addWidget(self.clear_button)
+        clear_button.setFixedWidth(90)
 
-        layout.addWidget(heading)
-        layout.addLayout(search_layout)
+        layout.addWidget(
+            self.search_input, 1
+        )
+
+        layout.addWidget(clear_button)
 
         return panel
 
     def create_empty_state(self):
         panel = QFrame()
-        panel.setObjectName("internshipsEmptyState")
+
+        panel.setObjectName(
+            "internshipsEmptyState"
+        )
 
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(30, 45, 30, 45)
+
+        layout.setContentsMargins(
+            30, 35, 30, 35
+        )
+
         layout.setSpacing(12)
 
-        title = QLabel("No matching internships")
-        title.setObjectName("internshipsEmptyTitle")
-
-        title.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
+        layout.addWidget(
+            create_label(
+                "No matching internships",
+                "emptyTitle",
+                Qt.AlignmentFlag.AlignCenter
+            )
         )
 
-        description = QLabel(
-            "Try searching for another company, "
-            "position, or location."
+        layout.addWidget(
+            create_label(
+                "Try searching for another company, position, or location.",
+                "emptyDescription",
+                Qt.AlignmentFlag.AlignCenter,
+                True
+            )
         )
 
-        description.setObjectName(
-            "internshipsEmptyDescription"
-        )
-
-        description.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
-
-        description.setWordWrap(True)
-
-        reset_button = QPushButton(
-            "Show All Internships"
-        )
-
-        reset_button.setObjectName(
-            "internshipPrimaryButton"
-        )
-
-        reset_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
-        )
-
-        reset_button.clicked.connect(
+        reset_button = create_button(
+            "Show All Internships",
+            "primaryButton",
             self.clear_search
         )
-
-        layout.addWidget(title)
-        layout.addWidget(description)
-        layout.addSpacing(8)
 
         layout.addWidget(
             reset_button,
@@ -612,9 +622,13 @@ class InternshipsPage(QWidget):
             f"{len(self.internships)} internships"
         )
 
-        self.cards_container.setVisible(total > 0)
+        self.cards_container.setVisible(
+            total > 0
+        )
 
-        self.empty_state.setVisible(total == 0)
+        self.empty_state.setVisible(
+            total == 0
+        )
 
         for index, internship in enumerate(records):
             card = InternshipCard(
@@ -622,19 +636,16 @@ class InternshipsPage(QWidget):
                 self.cards_container
             )
 
-            row = index // 3
-            column = index % 3
-
             self.cards_layout.addWidget(
                 card,
-                row,
-                column
+                index // 3,
+                index % 3
             )
 
     def search_internships(self, text):
-        search_text = text.strip().casefold()
+        keyword = text.strip().casefold()
 
-        matching_internships = []
+        matches = []
 
         for internship in self.internships:
             searchable_text = " ".join([
@@ -643,14 +654,10 @@ class InternshipsPage(QWidget):
                 internship["location"]
             ]).casefold()
 
-            if search_text in searchable_text:
-                matching_internships.append(
-                    internship
-                )
+            if keyword in searchable_text:
+                matches.append(internship)
 
-        self.display_internships(
-            matching_internships
-        )
+        self.display_internships(matches)
 
     def clear_search(self):
         self.search_input.clear()

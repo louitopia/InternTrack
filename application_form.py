@@ -1,13 +1,12 @@
 import sqlite3
 import re
-from pathlib import Path
 
 from PyQt6.QtCore import Qt, QDate
+from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
     QLineEdit,
-    QPushButton,
     QComboBox,
     QTextEdit,
     QDateEdit,
@@ -25,34 +24,61 @@ from database import (
     create_application
 )
 
-
-BASE_DIR = Path(__file__).resolve().parent
+from ui_theme import (
+    LOGO_PATH,
+    create_label,
+    create_button,
+    create_separator,
+    load_stylesheet,
+    set_window_icon
+)
 
 
 class ApplicationForm(QDialog):
-    def __init__(self, internship, company_logo=None, parent=None):
+    def __init__(
+        self,
+        internship,
+        company_logo=None,
+        parent=None
+    ):
         super().__init__(parent)
 
         self.internship = internship
+
         self.student = None
 
-        self.setObjectName("applicationForm")
+        self.setObjectName(
+            "applicationForm"
+        )
 
         self.setWindowTitle(
             "InternTrack | Internship Application"
         )
 
-        self.resize(850, 780)
-        self.setMinimumSize(700, 550)
+        self.resize(870, 760)
+
+        self.setMinimumSize(680, 520)
+
+        set_window_icon(self)
 
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(0, 0, 0, 0)
+
+        main_layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
         main_layout.setSpacing(0)
 
-        main_layout.addWidget(self.create_header())
+        main_layout.addWidget(
+            self.create_header()
+        )
 
         self.scroll_area = QScrollArea()
-        self.scroll_area.setObjectName("applicationScroll")
+
+        self.scroll_area.setObjectName(
+            "applicationScroll"
+        )
+
         self.scroll_area.setWidgetResizable(True)
 
         self.scroll_area.setFrameShape(
@@ -64,55 +90,57 @@ class ApplicationForm(QDialog):
         )
 
         content = QWidget()
-        content.setObjectName("applicationContent")
 
-        content_layout = QVBoxLayout(content)
-        content_layout.setContentsMargins(28, 25, 28, 25)
-        content_layout.setSpacing(20)
-
-        content_layout.addWidget(
-            self.create_internship_information(company_logo)
+        content.setObjectName(
+            "applicationContent"
         )
 
-        content_layout.addWidget(
+        layout = QVBoxLayout(content)
+
+        layout.setContentsMargins(
+            26, 22, 26, 22
+        )
+
+        layout.setSpacing(18)
+
+        layout.addWidget(
+            self.create_internship_information(
+                company_logo
+            )
+        )
+
+        layout.addWidget(
             self.create_student_information()
         )
 
-        content_layout.addWidget(
+        layout.addWidget(
             self.create_application_information()
         )
 
-        content_layout.addWidget(
+        layout.addWidget(
             self.create_documents_section()
         )
 
-        content_layout.addWidget(
+        layout.addWidget(
             self.create_notice()
         )
 
-        content_layout.addStretch()
+        layout.addStretch()
 
         self.scroll_area.setWidget(content)
 
-        main_layout.addWidget(self.scroll_area, 1)
+        main_layout.addWidget(
+            self.scroll_area, 1
+        )
 
         main_layout.addWidget(
             self.create_footer()
         )
 
-        with open(
-            BASE_DIR / "application_form.qss",
-            "r",
-            encoding="utf-8"
-        ) as file:
-            stylesheet = file.read()
-
-        stylesheet = stylesheet.replace(
-            "assets/chevron_down.svg",
-            (BASE_DIR / "assets" / "chevron_down.svg").as_posix()
+        self.setStyleSheet(
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("application_form.qss")
         )
-
-        self.setStyleSheet(stylesheet)
 
         self.load_student_information()
 
@@ -124,18 +152,28 @@ class ApplicationForm(QDialog):
         widget = self.parentWidget()
 
         while widget is not None:
-            student = getattr(widget, "student", None)
+            for attribute in (
+                "student",
+                "current_student"
+            ):
+                student = getattr(
+                    widget,
+                    attribute,
+                    None
+                )
 
-            if isinstance(student, dict):
-                if student.get("id") is not None:
-                    return student["id"]
+                if isinstance(student, dict):
+                    if student.get("id") is not None:
+                        return student["id"]
 
             widget = widget.parentWidget()
 
         return None
 
     def load_student_information(self):
-        student_id = self.get_current_student_id()
+        student_id = (
+            self.get_current_student_id()
+        )
 
         if student_id is None:
             QMessageBox.warning(
@@ -144,6 +182,7 @@ class ApplicationForm(QDialog):
                 "Unable to identify the logged-in student. "
                 "Please log in again."
             )
+
             return
 
         connection = None
@@ -151,9 +190,7 @@ class ApplicationForm(QDialog):
         try:
             connection = get_connection()
 
-            cursor = connection.cursor()
-
-            cursor.execute("""
+            cursor = connection.execute("""
                 SELECT
                     id,
                     first_name,
@@ -174,9 +211,9 @@ class ApplicationForm(QDialog):
                 QMessageBox.warning(
                     self,
                     "Student Not Found",
-                    "The registered student account "
-                    "could not be found."
+                    "The registered student account could not be found."
                 )
+
                 return
 
             self.student = dict(student)
@@ -200,23 +237,33 @@ class ApplicationForm(QDialog):
             f'{self.student["last_name"]}'
         )
 
-        self.full_name_input.setText(full_name)
+        fields = [
+            (
+                self.full_name_input,
+                full_name
+            ),
+            (
+                self.student_id_input,
+                self.student["student_id"]
+            ),
+            (
+                self.email_input,
+                self.student["email"]
+            ),
+            (
+                self.program_input,
+                self.student["program"]
+            ),
+            (
+                self.year_level_input,
+                self.student["year_level"]
+            )
+        ]
 
-        self.student_id_input.setText(
-            self.student["student_id"]
-        )
-
-        self.email_input.setText(
-            self.student["email"]
-        )
-
-        self.program_input.setText(
-            self.student["program"]
-        )
-
-        self.year_level_input.setText(
-            self.student["year_level"]
-        )
+        for field, value in fields:
+            field.setText(str(value))
+            field.setToolTip(str(value))
+            field.setCursorPosition(0)
 
         self.contact_input.setText(
             self.student["contact_number"] or ""
@@ -226,129 +273,181 @@ class ApplicationForm(QDialog):
             self.student["technical_skills"] or ""
         )
 
-        self.full_name_input.setToolTip(full_name)
-
-        self.email_input.setToolTip(
-            self.student["email"]
-        )
-
-        self.program_input.setToolTip(
-            self.student["program"]
-        )
-
-        self.student_id_input.setCursorPosition(0)
-        self.full_name_input.setCursorPosition(0)
-        self.email_input.setCursorPosition(0)
-        self.program_input.setCursorPosition(0)
-        self.year_level_input.setCursorPosition(0)
-
-        self.contact_input.setFocus()
-
     def create_header(self):
         header = QFrame()
-        header.setObjectName("applicationHeader")
-        header.setFixedHeight(65)
 
-        layout = QHBoxLayout(header)
-        layout.setContentsMargins(25, 10, 25, 10)
-
-        brand = QLabel(
-            'Intern<span style="color: #F5C518;">Track.</span>'
+        header.setObjectName(
+            "applicationHeader"
         )
 
-        brand.setObjectName("applicationBrand")
+        header.setFixedHeight(68)
 
-        page_label = QLabel("INTERNSHIP APPLICATION")
+        layout = QHBoxLayout(header)
 
-        page_label.setObjectName(
+        layout.setContentsMargins(
+            24, 6, 24, 6
+        )
+
+        layout.setSpacing(9)
+
+        logo = QLabel()
+
+        logo.setFixedSize(43, 43)
+
+        logo.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
+
+        pixmap = QPixmap(str(LOGO_PATH))
+
+        if not pixmap.isNull():
+            logo.setPixmap(
+                pixmap.scaled(
+                    43,
+                    43,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+            )
+
+        brand = QLabel(
+            'Intern<span style="color: #D8A900;">'
+            'Track</span>'
+        )
+
+        brand.setObjectName(
+            "applicationBrand"
+        )
+
+        label = create_label(
+            "INTERNSHIP APPLICATION",
             "applicationHeaderLabel"
         )
 
+        layout.addWidget(logo)
         layout.addWidget(brand)
         layout.addStretch()
-        layout.addWidget(page_label)
+        layout.addWidget(label)
 
         return header
 
-    def create_internship_information(self, company_logo):
+    def create_internship_information(
+        self,
+        company_logo
+    ):
         panel = QFrame()
-        panel.setObjectName("selectedInternship")
+
+        panel.setObjectName(
+            "selectedInternship"
+        )
 
         layout = QHBoxLayout(panel)
-        layout.setContentsMargins(20, 20, 20, 20)
-        layout.setSpacing(18)
+
+        layout.setContentsMargins(
+            18, 18, 18, 18
+        )
+
+        layout.setSpacing(16)
 
         if company_logo is not None:
             layout.addWidget(company_logo)
 
         information = QVBoxLayout()
+
         information.setSpacing(5)
 
-        eyebrow = QLabel("APPLYING FOR")
-        eyebrow.setObjectName("applicationEyebrow")
-
-        position = QLabel(
-            self.internship["position"]
+        information.addWidget(
+            create_label(
+                "APPLYING FOR",
+                "applicationEyebrow"
+            )
         )
 
-        position.setObjectName("selectedPosition")
-        position.setWordWrap(True)
-
-        company = QLabel(
-            f'{self.internship["company"]} · '
-            f'{self.internship["location"]}'
+        information.addWidget(
+            create_label(
+                self.internship["position"],
+                "selectedPosition",
+                word_wrap=True
+            )
         )
 
-        company.setObjectName("selectedCompany")
-        company.setWordWrap(True)
-
-        information.addWidget(eyebrow)
-        information.addWidget(position)
-        information.addWidget(company)
+        information.addWidget(
+            create_label(
+                f'{self.internship["company"]} · '
+                f'{self.internship["location"]}',
+                "selectedCompany",
+                word_wrap=True
+            )
+        )
 
         layout.addLayout(information, 1)
 
         return panel
 
-    def create_section(self, title, subtitle):
+    def create_section(
+        self,
+        number,
+        title,
+        subtitle
+    ):
         panel = QFrame()
-        panel.setObjectName("applicationSection")
 
-        layout = QVBoxLayout(panel)
-        layout.setContentsMargins(22, 20, 22, 22)
-        layout.setSpacing(15)
-
-        heading = QLabel(title)
-        heading.setObjectName("applicationSectionTitle")
-
-        description = QLabel(subtitle)
-
-        description.setObjectName(
-            "applicationSectionDescription"
+        panel.setObjectName(
+            "applicationSection"
         )
 
-        description.setWordWrap(True)
+        layout = QVBoxLayout(panel)
 
-        layout.addWidget(heading)
-        layout.addWidget(description)
+        layout.setContentsMargins(
+            20, 18, 20, 18
+        )
 
-        separator = QFrame()
-        separator.setObjectName("applicationSeparator")
-        separator.setFixedHeight(1)
+        layout.setSpacing(12)
 
-        layout.addWidget(separator)
+        layout.addWidget(
+            create_label(
+                number,
+                "formSectionNumber"
+            )
+        )
+
+        layout.addWidget(
+            create_label(
+                title,
+                "applicationSectionTitle"
+            )
+        )
+
+        layout.addWidget(
+            create_label(
+                subtitle,
+                "applicationSectionDescription",
+                word_wrap=True
+            )
+        )
+
+        layout.addWidget(
+            create_separator()
+        )
 
         return panel, layout
 
-    def create_field(self, label_text, widget):
+    def create_field(self, name, widget):
         container = QWidget()
 
         layout = QVBoxLayout(container)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(7)
 
-        label = QLabel(label_text)
-        label.setObjectName("applicationFieldLabel")
+        layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        layout.setSpacing(6)
+
+        label = create_label(
+            name,
+            "applicationFieldLabel"
+        )
+
         label.setBuddy(widget)
 
         layout.addWidget(label)
@@ -360,40 +459,50 @@ class ApplicationForm(QDialog):
         field = QLineEdit()
 
         field.setPlaceholderText(placeholder)
-        field.setReadOnly(True)
-        field.setObjectName("readonlyField")
 
-        field.setCursor(
-            Qt.CursorShape.ArrowCursor
+        field.setReadOnly(True)
+
+        field.setObjectName(
+            "readonlyField"
         )
 
         return field
 
     def create_student_information(self):
         panel, layout = self.create_section(
+            "01 / STUDENT",
             "Student Information",
-            "Your personal and academic information is "
-            "automatically retrieved from your registered account."
+            "Personal and academic details from your registered account."
         )
 
-        self.full_name_input = self.create_readonly_input(
-            "Full name"
+        self.full_name_input = (
+            self.create_readonly_input(
+                "Full name"
+            )
         )
 
-        self.student_id_input = self.create_readonly_input(
-            "Student ID"
+        self.student_id_input = (
+            self.create_readonly_input(
+                "Student ID"
+            )
         )
 
-        self.email_input = self.create_readonly_input(
-            "University email"
+        self.email_input = (
+            self.create_readonly_input(
+                "University email"
+            )
         )
 
-        self.program_input = self.create_readonly_input(
-            "Academic program"
+        self.program_input = (
+            self.create_readonly_input(
+                "Academic program"
+            )
         )
 
-        self.year_level_input = self.create_readonly_input(
-            "Year level"
+        self.year_level_input = (
+            self.create_readonly_input(
+                "Year level"
+            )
         )
 
         self.contact_input = QLineEdit()
@@ -404,57 +513,46 @@ class ApplicationForm(QDialog):
 
         self.contact_input.setMaxLength(25)
 
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(18)
-        grid.setVerticalSpacing(15)
-
-        grid.addWidget(
-            self.create_field(
+        fields = [
+            (
                 "Full Name",
                 self.full_name_input
             ),
-            0, 0
-        )
-
-        grid.addWidget(
-            self.create_field(
+            (
                 "Student ID",
                 self.student_id_input
             ),
-            0, 1
-        )
-
-        grid.addWidget(
-            self.create_field(
+            (
                 "University Email",
                 self.email_input
             ),
-            1, 0
-        )
-
-        grid.addWidget(
-            self.create_field(
+            (
                 "Academic Program",
                 self.program_input
             ),
-            1, 1
-        )
-
-        grid.addWidget(
-            self.create_field(
+            (
                 "Year Level",
                 self.year_level_input
             ),
-            2, 0
-        )
-
-        grid.addWidget(
-            self.create_field(
+            (
                 "Contact Number (Optional)",
                 self.contact_input
-            ),
-            2, 1
-        )
+            )
+        ]
+
+        grid = QGridLayout()
+
+        grid.setHorizontalSpacing(16)
+        grid.setVerticalSpacing(12)
+
+        for index, (name, widget) in enumerate(fields):
+            grid.addWidget(
+                self.create_field(
+                    name, widget
+                ),
+                index // 2,
+                index % 2
+            )
 
         grid.setColumnStretch(0, 1)
         grid.setColumnStretch(1, 1)
@@ -465,13 +563,16 @@ class ApplicationForm(QDialog):
 
     def create_application_information(self):
         panel, layout = self.create_section(
+            "02 / APPLICATION",
             "Application Information",
-            "Provide relevant details about your internship application."
+            "Record the relevant details of your internship application."
         )
 
         self.application_date_input = QDateEdit()
 
-        self.application_date_input.setCalendarPopup(True)
+        self.application_date_input.setCalendarPopup(
+            True
+        )
 
         self.application_date_input.setDate(
             QDate.currentDate()
@@ -500,8 +601,8 @@ class ApplicationForm(QDialog):
         self.arrangement_input.setCurrentIndex(-1)
 
         grid = QGridLayout()
-        grid.setHorizontalSpacing(18)
-        grid.setVerticalSpacing(15)
+
+        grid.setHorizontalSpacing(16)
 
         grid.addWidget(
             self.create_field(
@@ -526,12 +627,13 @@ class ApplicationForm(QDialog):
 
         self.skills_input = QTextEdit()
 
+        self.skills_input.setAcceptRichText(False)
+
+        self.skills_input.setFixedHeight(82)
+
         self.skills_input.setPlaceholderText(
             "Example: Python, Java, HTML, CSS, SQLite"
         )
-
-        self.skills_input.setAcceptRichText(False)
-        self.skills_input.setFixedHeight(95)
 
         layout.addWidget(
             self.create_field(
@@ -542,13 +644,13 @@ class ApplicationForm(QDialog):
 
         self.notes_input = QTextEdit()
 
-        self.notes_input.setPlaceholderText(
-            "Enter additional information about "
-            "your internship application..."
-        )
-
         self.notes_input.setAcceptRichText(False)
-        self.notes_input.setFixedHeight(95)
+
+        self.notes_input.setFixedHeight(82)
+
+        self.notes_input.setPlaceholderText(
+            "Enter additional information..."
+        )
 
         layout.addWidget(
             self.create_field(
@@ -559,179 +661,164 @@ class ApplicationForm(QDialog):
 
         return panel
 
-    def create_document_row(self, title, description):
+    def create_document_row(
+        self,
+        title,
+        description
+    ):
         panel = QFrame()
-        panel.setObjectName("documentRow")
+
+        panel.setObjectName(
+            "documentRow"
+        )
 
         layout = QHBoxLayout(panel)
-        layout.setContentsMargins(15, 12, 15, 12)
+
+        layout.setContentsMargins(
+            12, 10, 12, 10
+        )
+
         layout.setSpacing(12)
 
-        icon = QLabel("▤")
-        icon.setObjectName("documentIcon")
-        icon.setFixedSize(42, 42)
-
-        icon.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
-
         information = QVBoxLayout()
+
         information.setSpacing(4)
 
-        document_title = QLabel(title)
-        document_title.setObjectName("documentTitle")
-
-        document_description = QLabel(description)
-
-        document_description.setObjectName(
-            "documentDescription"
+        information.addWidget(
+            create_label(
+                title,
+                "documentTitle"
+            )
         )
 
-        document_description.setWordWrap(True)
+        information.addWidget(
+            create_label(
+                description,
+                "documentDescription",
+                word_wrap=True
+            )
+        )
 
-        file_name = QLabel("No file selected")
-        file_name.setObjectName("documentFilename")
+        filename = create_label(
+            "No file selected",
+            "documentFilename"
+        )
 
-        browse_button = QPushButton("Browse Files")
+        information.addWidget(filename)
 
-        browse_button.setObjectName(
-            "documentBrowseButton"
+        browse_button = create_button(
+            "Browse Files",
+            "outlineButton"
         )
 
         browse_button.setEnabled(False)
 
         browse_button.setToolTip(
-            "Document attachments will be available "
-            "in a future update."
+            "Document attachments will be available in a future update."
         )
 
-        information.addWidget(document_title)
-        information.addWidget(document_description)
-        information.addWidget(file_name)
-
-        layout.addWidget(icon)
         layout.addLayout(information, 1)
+
         layout.addWidget(browse_button)
 
-        return panel, file_name, browse_button
+        return panel, filename, browse_button
 
     def create_documents_section(self):
         panel, layout = self.create_section(
+            "03 / DOCUMENTS",
             "Supporting Documents",
-            "Document attachments will be available "
-            "in a future update."
+            "Optional attachments. This feature will be available in a future update."
         )
 
         (
-            resume_row,
+            resume,
             self.resume_filename,
             self.resume_button
         ) = self.create_document_row(
             "Resume / Curriculum Vitae",
-            "Your academic background, experience, and skills."
+            "Academic background, experience, and technical skills."
         )
 
         (
-            letter_row,
+            letter,
             self.letter_filename,
             self.letter_button
         ) = self.create_document_row(
             "Application Letter",
-            "Your formal letter expressing interest in the internship."
+            "A formal expression of interest in the internship."
         )
 
         (
-            other_row,
+            other,
             self.other_filename,
             self.other_button
         ) = self.create_document_row(
             "Other Supporting Documents",
-            "Certificates, endorsements, or additional requirements."
+            "Certificates, endorsements, and other requirements."
         )
 
-        layout.addWidget(resume_row)
-        layout.addWidget(letter_row)
-        layout.addWidget(other_row)
-
-        optional = QLabel(
-            "You can save your application without attachments."
-        )
-
-        optional.setObjectName("optionalDocumentLabel")
-
-        layout.addWidget(optional)
+        layout.addWidget(resume)
+        layout.addWidget(letter)
+        layout.addWidget(other)
 
         return panel
 
     def create_notice(self):
-        panel = QFrame()
-        panel.setObjectName("applicationNotice")
-
-        layout = QHBoxLayout(panel)
-        layout.setContentsMargins(15, 12, 15, 12)
-        layout.setSpacing(10)
-
-        icon = QLabel("ⓘ")
-        icon.setObjectName("noticeIcon")
-
-        notice = QLabel(
+        return create_label(
             "Applications are recorded locally in InternTrack "
             "for tracking purposes. They are not submitted "
-            "directly to the company."
+            "directly to the company.",
+            "applicationNotice",
+            word_wrap=True
         )
-
-        notice.setObjectName("noticeText")
-        notice.setWordWrap(True)
-
-        layout.addWidget(icon)
-        layout.addWidget(notice, 1)
-
-        return panel
 
     def create_footer(self):
         footer = QFrame()
-        footer.setObjectName("applicationFooter")
+
+        footer.setObjectName(
+            "applicationFooter"
+        )
 
         layout = QHBoxLayout(footer)
-        layout.setContentsMargins(28, 14, 28, 14)
-        layout.setSpacing(12)
 
-        status = QLabel("* Required fields")
-
-        status.setObjectName("applicationFooterLabel")
-
-        cancel_button = QPushButton("Cancel")
-
-        cancel_button.setObjectName(
-            "applicationSecondaryButton"
+        layout.setContentsMargins(
+            26, 12, 26, 12
         )
 
-        cancel_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
+        layout.setSpacing(10)
+
+        layout.addWidget(
+            create_label(
+                "* Required fields",
+                "applicationFooterLabel"
+            )
         )
 
-        cancel_button.clicked.connect(self.reject)
+        layout.addStretch()
 
-        self.save_button = QPushButton("Save Application")
-
-        self.save_button.setObjectName(
-            "applicationPrimaryButton"
+        cancel_button = create_button(
+            "Cancel",
+            "outlineButton",
+            self.reject
         )
 
-        self.save_button.setCursor(
-            Qt.CursorShape.PointingHandCursor
-        )
+        cancel_button.setMinimumWidth(100)
 
-        self.save_button.setEnabled(False)
-
-        self.save_button.clicked.connect(
+        self.save_button = create_button(
+            "Save Application",
+            "primaryButton",
             self.save_application
         )
 
-        layout.addWidget(status)
-        layout.addStretch()
+        self.save_button.setMinimumWidth(150)
+
+        self.save_button.setEnabled(False)
+
         layout.addWidget(cancel_button)
-        layout.addWidget(self.save_button)
+
+        layout.addWidget(
+            self.save_button
+        )
 
         return footer
 
@@ -760,18 +847,20 @@ class ApplicationForm(QDialog):
 
             return False
 
-        contact_number = self.contact_input.text().strip()
+        contact = (
+            self.contact_input.text().strip()
+        )
 
-        if contact_number:
-            normalized_number = re.sub(
+        if contact:
+            normalized = re.sub(
                 r"[\s()-]",
                 "",
-                contact_number
+                contact
             )
 
             if not re.fullmatch(
                 r"\+?[0-9]{7,15}",
-                normalized_number
+                normalized
             ):
                 QMessageBox.warning(
                     self,
@@ -803,7 +892,9 @@ class ApplicationForm(QDialog):
             return
 
         company = self.internship["company"]
+
         position = self.internship["position"]
+
         location = self.internship["location"]
 
         application_date = (
@@ -812,15 +903,21 @@ class ApplicationForm(QDialog):
             )
         )
 
-        contact_number = self.contact_input.text().strip()
+        contact_number = (
+            self.contact_input.text().strip()
+        )
 
-        arrangement = self.arrangement_input.currentText()
+        arrangement = (
+            self.arrangement_input.currentText()
+        )
 
         technical_skills = (
             self.skills_input.toPlainText().strip()
         )
 
-        notes = self.notes_input.toPlainText().strip()
+        notes = (
+            self.notes_input.toPlainText().strip()
+        )
 
         confirmation = QMessageBox.question(
             self,

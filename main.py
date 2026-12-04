@@ -11,22 +11,34 @@ from register import RegisterWindow
 from dashboard import DashboardWindow
 from database import initialize_database
 
+from ui_theme import set_window_icon
+
 
 class InternTrack(QStackedWidget):
     def __init__(self):
         super().__init__()
 
         self.resize(1280, 800)
+
         self.setMinimumSize(1100, 650)
 
+        set_window_icon(self)
+
         self.current_student = None
+
         self.dashboard_page = None
 
         self.login_page = LoginWindow()
+
         self.register_page = RegisterWindow()
 
-        self.addWidget(self.login_page)
-        self.addWidget(self.register_page)
+        self.addWidget(
+            self.login_page
+        )
+
+        self.addWidget(
+            self.register_page
+        )
 
         self.login_page.register_button.clicked.connect(
             self.show_register
@@ -43,41 +55,86 @@ class InternTrack(QStackedWidget):
         self.show_login()
 
     def show_login(self):
-        self.setWindowTitle("InternTrack | Login")
+        self.setWindowTitle(
+            "InternTrack | Login"
+        )
 
-        self.setCurrentWidget(self.login_page)
+        self.setCurrentWidget(
+            self.login_page
+        )
 
     def show_register(self):
         self.setWindowTitle(
             "InternTrack | Registration"
         )
 
-        self.setCurrentWidget(self.register_page)
+        self.setCurrentWidget(
+            self.register_page
+        )
 
     def show_dashboard(self, student):
         self.current_student = student
 
         if self.dashboard_page is not None:
-            self.removeWidget(self.dashboard_page)
+            self.removeWidget(
+                self.dashboard_page
+            )
+
             self.dashboard_page.deleteLater()
 
-        self.dashboard_page = DashboardWindow(
-            student
+        self.dashboard_page = (
+            DashboardWindow(student)
         )
 
         self.dashboard_page.logout_requested.connect(
             self.logout
         )
 
-        self.addWidget(self.dashboard_page)
-
-        self.setWindowTitle(
-            "InternTrack | Overview"
+        self.addWidget(
+            self.dashboard_page
         )
 
         self.setCurrentWidget(
             self.dashboard_page
         )
+
+        self.setWindowTitle(
+            "InternTrack | Overview"
+        )
+
+        if not self.isMaximized():
+            screen = self.screen()
+
+            available = (
+                screen.availableGeometry()
+            )
+
+            width = min(
+                1440,
+                available.width() - 30
+            )
+
+            height = min(
+                900,
+                available.height() - 50
+            )
+
+            self.resize(
+                max(1100, width),
+                max(650, height)
+            )
+
+            frame = self.frameGeometry()
+
+            frame.moveCenter(
+                available.center()
+            )
+
+            self.move(
+                frame.topLeft()
+            )
+
+        set_window_icon(self)
 
     def logout(self):
         reply = QMessageBox.question(
@@ -93,19 +150,28 @@ class InternTrack(QStackedWidget):
             return
 
         self.current_student = None
+
         self.login_page.current_student = None
 
         self.login_page.email_input.clear()
+
         self.login_page.password_input.clear()
-        self.login_page.show_password.setChecked(False)
+
+        self.login_page.show_password.setChecked(
+            False
+        )
 
         self.register_page.clear_fields()
 
         self.show_login()
 
         if self.dashboard_page is not None:
-            self.removeWidget(self.dashboard_page)
+            self.removeWidget(
+                self.dashboard_page
+            )
+
             self.dashboard_page.deleteLater()
+
             self.dashboard_page = None
 
 
@@ -114,7 +180,10 @@ if __name__ == "__main__":
 
     app = QApplication(sys.argv)
 
+    set_window_icon(app)
+
     window = InternTrack()
+
     window.show()
 
     sys.exit(app.exec())
