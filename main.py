@@ -4,6 +4,7 @@ from PyQt6.QtWidgets import QApplication, QStackedWidget
 
 from login import LoginWindow
 from register import RegisterWindow
+from database import initialize_database
 
 
 class InternTrack(QStackedWidget):
@@ -39,6 +40,8 @@ class InternTrack(QStackedWidget):
 
 
 if __name__ == "__main__":
+    initialize_database()
+
     app = QApplication(sys.argv)
 
     window = InternTrack()

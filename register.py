@@ -1,5 +1,6 @@
 import sys
 import re
+import sqlite3
 from pathlib import Path
 
 from PyQt6.QtCore import Qt
@@ -12,11 +13,13 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QVBoxLayout,
     QHBoxLayout,
-    QComboBox,
-    QCheckBox,
     QMessageBox,
+    QCheckBox,
+    QComboBox,
     QScrollArea
 )
+
+from database import create_student, initialize_database
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -41,9 +44,9 @@ class RegisterWindow(QWidget):
 
         branding_panel = QWidget()
         branding_panel.setObjectName("brandingPanel")
-
         branding_panel.setAttribute(
-            Qt.WidgetAttribute.WA_StyledBackground, True
+            Qt.WidgetAttribute.WA_StyledBackground,
+            True
         )
 
         branding_layout = QVBoxLayout(branding_panel)
@@ -68,7 +71,8 @@ class RegisterWindow(QWidget):
         else:
             logo.setText("CCE")
             logo.setStyleSheet(
-                "color: #F5C518; font-size: 28px;"
+                "color: #F5C518;"
+                "font-size: 28px;"
                 "font-weight: bold;"
             )
 
@@ -88,7 +92,6 @@ class RegisterWindow(QWidget):
             "Your next opportunity awaits.\n"
             "Take the first step today."
         )
-
         brand_description.setObjectName("brandDescription")
 
         branding_layout.addStretch()
@@ -101,9 +104,7 @@ class RegisterWindow(QWidget):
             brand_subtitle,
             brand_description
         ]:
-            widget.setAlignment(
-                Qt.AlignmentFlag.AlignCenter
-            )
+            widget.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
             branding_layout.addWidget(
                 widget,
@@ -120,9 +121,9 @@ class RegisterWindow(QWidget):
 
         register_panel = QWidget()
         register_panel.setObjectName("loginPanel")
-
         register_panel.setAttribute(
-            Qt.WidgetAttribute.WA_StyledBackground, True
+            Qt.WidgetAttribute.WA_StyledBackground,
+            True
         )
 
         register_layout = QVBoxLayout(register_panel)
@@ -152,22 +153,21 @@ class RegisterWindow(QWidget):
         subtitle = QLabel(
             "Register using your umindanao email."
         )
-
         subtitle.setObjectName("registerSubtitle")
 
         first_name_label = QLabel("First Name")
         first_name_label.setObjectName("fieldLabel")
 
         self.first_name_input = QLineEdit()
-        self.first_name_input.setPlaceholderText("First name")
         self.first_name_input.setObjectName("registerInput")
+        self.first_name_input.setPlaceholderText("First name")
 
         last_name_label = QLabel("Last Name")
         last_name_label.setObjectName("fieldLabel")
 
         self.last_name_input = QLineEdit()
-        self.last_name_input.setPlaceholderText("Last name")
         self.last_name_input.setObjectName("registerInput")
+        self.last_name_input.setPlaceholderText("Last name")
 
         first_name_layout = QVBoxLayout()
         first_name_layout.setSpacing(5)
@@ -188,29 +188,24 @@ class RegisterWindow(QWidget):
         student_id_label.setObjectName("fieldLabel")
 
         self.student_id_input = QLineEdit()
-
+        self.student_id_input.setObjectName("registerInput")
         self.student_id_input.setPlaceholderText(
             "Enter your student ID"
         )
-
-        self.student_id_input.setObjectName("registerInput")
 
         email_label = QLabel("University Email")
         email_label.setObjectName("fieldLabel")
 
         self.email_input = QLineEdit()
-
+        self.email_input.setObjectName("registerInput")
         self.email_input.setPlaceholderText(
             "student@umindanao.edu.ph"
         )
-
-        self.email_input.setObjectName("registerInput")
 
         program_label = QLabel("Program")
         program_label.setObjectName("fieldLabel")
 
         self.program_input = QComboBox()
-
         self.program_input.setPlaceholderText(
             "Select your program"
         )
@@ -239,16 +234,18 @@ class RegisterWindow(QWidget):
             Qt.TextElideMode.ElideNone
         )
 
+        longest_program = max(
+            [
+                self.program_input.itemText(i)
+                for i in range(self.program_input.count())
+            ],
+            key=lambda text: self.program_input.fontMetrics()
+            .horizontalAdvance(text)
+        )
+
         self.program_input.view().setMinimumWidth(
-            self.program_input.fontMetrics().horizontalAdvance(
-                max(
-                    [
-                        self.program_input.itemText(i)
-                        for i in range(self.program_input.count())
-                    ],
-                    key=lambda text: self.program_input.fontMetrics().horizontalAdvance(text)
-                )
-            ) + 60
+            self.program_input.fontMetrics()
+            .horizontalAdvance(longest_program) + 60
         )
 
         self.program_input.currentTextChanged.connect(
@@ -259,10 +256,7 @@ class RegisterWindow(QWidget):
         year_label.setObjectName("fieldLabel")
 
         self.year_input = QComboBox()
-
-        self.year_input.setPlaceholderText(
-            "Select year"
-        )
+        self.year_input.setPlaceholderText("Select year")
 
         self.year_input.addItems([
             "First Year",
@@ -298,12 +292,10 @@ class RegisterWindow(QWidget):
         password_label.setObjectName("fieldLabel")
 
         self.password_input = QLineEdit()
-
+        self.password_input.setObjectName("registerInput")
         self.password_input.setPlaceholderText(
             "Create password"
         )
-
-        self.password_input.setObjectName("registerInput")
 
         self.password_input.setEchoMode(
             QLineEdit.EchoMode.Password
@@ -313,12 +305,10 @@ class RegisterWindow(QWidget):
         confirm_label.setObjectName("fieldLabel")
 
         self.confirm_input = QLineEdit()
-
+        self.confirm_input.setObjectName("registerInput")
         self.confirm_input.setPlaceholderText(
             "Confirm password"
         )
-
-        self.confirm_input.setObjectName("registerInput")
 
         self.confirm_input.setEchoMode(
             QLineEdit.EchoMode.Password
@@ -339,9 +329,9 @@ class RegisterWindow(QWidget):
         passwords_layout.addLayout(password_layout)
         passwords_layout.addLayout(confirm_layout)
 
-        show_password = QCheckBox("Show passwords")
+        self.show_password = QCheckBox("Show passwords")
 
-        show_password.toggled.connect(
+        self.show_password.toggled.connect(
             self.toggle_password
         )
 
@@ -352,9 +342,7 @@ class RegisterWindow(QWidget):
             Qt.CursorShape.PointingHandCursor
         )
 
-        self.create_button.clicked.connect(
-            self.register
-        )
+        self.create_button.clicked.connect(self.register)
 
         self.login_button = QPushButton("Login")
         self.login_button.setObjectName("linkButton")
@@ -373,9 +361,7 @@ class RegisterWindow(QWidget):
             QLabel("Already have an account?")
         )
 
-        login_link_layout.addWidget(
-            self.login_button
-        )
+        login_link_layout.addWidget(self.login_button)
 
         form_layout.addWidget(portal_label)
         form_layout.addWidget(title)
@@ -388,23 +374,19 @@ class RegisterWindow(QWidget):
         form_layout.addWidget(self.email_input)
         form_layout.addLayout(academic_layout)
         form_layout.addLayout(passwords_layout)
-        form_layout.addWidget(show_password)
+        form_layout.addWidget(self.show_password)
         form_layout.addSpacing(6)
         form_layout.addWidget(self.create_button)
         form_layout.addLayout(login_link_layout)
         form_layout.addStretch()
 
+        scroll_area.setWidget(form_container)
+
         footer = QLabel(
             "InternTrack © 2026 · Bingil's CS26 Project"
         )
-
         footer.setObjectName("footer")
-
-        footer.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
-
-        scroll_area.setWidget(form_container)
+        footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         register_layout.addWidget(scroll_area)
         register_layout.addWidget(footer)
@@ -419,13 +401,9 @@ class RegisterWindow(QWidget):
         ) as file:
             stylesheet = file.read()
 
-        arrow_path = (
-            ASSETS_DIR / "chevron_down.svg"
-        ).as_posix()
-
         stylesheet = stylesheet.replace(
             "assets/chevron_down.svg",
-            arrow_path
+            (ASSETS_DIR / "chevron_down.svg").as_posix()
         )
 
         self.setStyleSheet(stylesheet)
@@ -479,14 +457,23 @@ class RegisterWindow(QWidget):
         painter.end()
 
     def toggle_password(self, checked):
-        mode = (
-            QLineEdit.EchoMode.Normal
-            if checked
-            else QLineEdit.EchoMode.Password
-        )
+        if checked:
+            self.password_input.setEchoMode(
+                QLineEdit.EchoMode.Normal
+            )
 
-        self.password_input.setEchoMode(mode)
-        self.confirm_input.setEchoMode(mode)
+            self.confirm_input.setEchoMode(
+                QLineEdit.EchoMode.Normal
+            )
+
+        else:
+            self.password_input.setEchoMode(
+                QLineEdit.EchoMode.Password
+            )
+
+            self.confirm_input.setEchoMode(
+                QLineEdit.EchoMode.Password
+            )
 
     def register(self):
         first_name = self.first_name_input.text().strip()
@@ -494,8 +481,8 @@ class RegisterWindow(QWidget):
         student_id = self.student_id_input.text().strip()
         email = self.email_input.text().strip().lower()
 
-        program = self.program_input.currentIndex()
-        year = self.year_input.currentIndex()
+        program = self.program_input.currentText()
+        year_level = self.year_input.currentText()
 
         password = self.password_input.text()
         confirm_password = self.confirm_input.text()
@@ -505,8 +492,8 @@ class RegisterWindow(QWidget):
             or not last_name
             or not student_id
             or not email
-            or program == -1
-            or year == -1
+            or self.program_input.currentIndex() == -1
+            or self.year_input.currentIndex() == -1
             or not password.strip()
             or not confirm_password.strip()
         ):
@@ -544,16 +531,60 @@ class RegisterWindow(QWidget):
             )
             return
 
-        QMessageBox.information(
-            self,
-            "Validation Successful",
-            "All fields are valid. Database integration "
-            "is not yet implemented."
-        )
+        try:
+            success, message = create_student(
+                first_name,
+                last_name,
+                student_id,
+                email,
+                program,
+                year_level,
+                password
+            )
+
+        except sqlite3.Error:
+            QMessageBox.warning(
+                self,
+                "Database Error",
+                "Unable to access the database."
+            )
+            return
+
+        if success:
+            QMessageBox.information(
+                self,
+                "Registration Successful",
+                message
+            )
+
+            self.clear_fields()
+            self.login_button.click()
+
+        else:
+            QMessageBox.warning(
+                self,
+                "Registration Failed",
+                message
+            )
+
+    def clear_fields(self):
+        self.first_name_input.clear()
+        self.last_name_input.clear()
+        self.student_id_input.clear()
+        self.email_input.clear()
+        self.program_input.setCurrentIndex(-1)
+        self.year_input.setCurrentIndex(-1)
+        self.password_input.clear()
+        self.confirm_input.clear()
+        self.show_password.setChecked(False)
 
 
 if __name__ == "__main__":
+    initialize_database()
+
     app = QApplication(sys.argv)
+
     window = RegisterWindow()
     window.show()
+
     sys.exit(app.exec())
