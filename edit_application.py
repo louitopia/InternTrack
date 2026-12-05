@@ -1,0 +1,472 @@
+from PyQt6.QtCore import Qt, QDate
+
+from PyQt6.QtWidgets import (
+    QWidget,
+    QDialog,
+    QFrame,
+    QLineEdit,
+    QComboBox,
+    QDateEdit,
+    QTextEdit,
+    QVBoxLayout,
+    QHBoxLayout,
+    QGridLayout,
+    QScrollArea,
+    QMessageBox
+)
+
+from application_updates import update_application
+
+from internships_page import create_company_logo
+
+from ui_theme import (
+    create_label,
+    create_button,
+    create_separator,
+    load_stylesheet,
+    set_window_icon
+)
+
+
+class EditApplicationDialog(QDialog):
+    def __init__(
+        self,
+        application,
+        student,
+        parent=None
+    ):
+        super().__init__(parent)
+
+        self.application = application
+        self.student = student
+
+        self.setObjectName(
+            "editApplicationDialog"
+        )
+
+        self.setWindowTitle(
+            "InternTrack | Edit Application"
+        )
+
+        self.resize(720, 690)
+        self.setMinimumSize(550, 480)
+
+        set_window_icon(self)
+
+        main_layout = QVBoxLayout(self)
+
+        main_layout.setContentsMargins(
+            26, 24, 26, 20
+        )
+
+        main_layout.setSpacing(18)
+
+        main_layout.addLayout(
+            self.create_header()
+        )
+
+        main_layout.addWidget(
+            create_separator()
+        )
+
+        self.scroll_area = QScrollArea()
+
+        self.scroll_area.setWidgetResizable(
+            True
+        )
+
+        self.scroll_area.setFrameShape(
+            QFrame.Shape.NoFrame
+        )
+
+        self.scroll_area.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+
+        content = QWidget()
+
+        content.setObjectName(
+            "editApplicationContent"
+        )
+
+        content_layout = QVBoxLayout(content)
+
+        content_layout.setContentsMargins(
+            0, 0, 6, 0
+        )
+
+        content_layout.setSpacing(16)
+
+        content_layout.addWidget(
+            self.create_information_panel()
+        )
+
+        content_layout.addWidget(
+            create_label(
+                "Company, position, location, and application "
+                "status will remain unchanged.",
+                "detailsNotice",
+                word_wrap=True
+            )
+        )
+
+        content_layout.addStretch()
+
+        self.scroll_area.setWidget(content)
+
+        main_layout.addWidget(
+            self.scroll_area, 1
+        )
+
+        main_layout.addWidget(
+            create_separator()
+        )
+
+        main_layout.addLayout(
+            self.create_footer()
+        )
+
+        self.setStyleSheet(
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("applications.qss")
+        )
+
+        self.populate_fields()
+
+    def create_header(self):
+        layout = QHBoxLayout()
+
+        layout.setSpacing(16)
+
+        logo = create_company_logo(
+            self.application["company"],
+            72
+        )
+
+        information = QVBoxLayout()
+
+        information.setSpacing(5)
+
+        information.addWidget(
+            create_label(
+                f'EDIT APPLICATION / '
+                f'APP-{self.application["id"]:04d}',
+                "detailsEyebrow"
+            )
+        )
+
+        information.addWidget(
+            create_label(
+                self.application["company"],
+                "detailsCompany",
+                word_wrap=True
+            )
+        )
+
+        information.addWidget(
+            create_label(
+                self.application["position"],
+                "detailsPosition",
+                word_wrap=True
+            )
+        )
+
+        information.addWidget(
+            create_label(
+                self.application["location"],
+                "detailsPosition",
+                word_wrap=True
+            )
+        )
+
+        layout.addWidget(logo)
+
+        layout.addLayout(information, 1)
+
+        return layout
+
+    def create_field(self, title, widget):
+        container = QWidget()
+
+        layout = QVBoxLayout(container)
+
+        layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        layout.setSpacing(6)
+
+        label = create_label(
+            title,
+            "editFieldLabel"
+        )
+
+        label.setBuddy(widget)
+
+        layout.addWidget(label)
+
+        layout.addWidget(widget)
+
+        return container
+
+    def create_information_panel(self):
+        panel = QFrame()
+
+        panel.setObjectName(
+            "editApplicationPanel"
+        )
+
+        layout = QVBoxLayout(panel)
+
+        layout.setContentsMargins(
+            20, 18, 20, 18
+        )
+
+        layout.setSpacing(15)
+
+        layout.addWidget(
+            create_label(
+                "Application Information",
+                "detailsSectionTitle"
+            )
+        )
+
+        layout.addWidget(
+            create_label(
+                "Update the information recorded "
+                "for this internship application.",
+                "applicationRecordsDescription",
+                word_wrap=True
+            )
+        )
+
+        layout.addWidget(
+            create_separator()
+        )
+
+        self.application_date_input = QDateEdit()
+
+        self.application_date_input.setCalendarPopup(
+            True
+        )
+
+        self.application_date_input.setMaximumDate(
+            QDate.currentDate()
+        )
+
+        self.application_date_input.setDisplayFormat(
+            "MMMM dd, yyyy"
+        )
+
+        self.arrangement_input = QComboBox()
+
+        self.arrangement_input.addItems([
+            "On-site",
+            "Hybrid",
+            "Remote"
+        ])
+
+        grid = QGridLayout()
+
+        grid.setHorizontalSpacing(16)
+        grid.setVerticalSpacing(12)
+
+        grid.addWidget(
+            self.create_field(
+                "Application Date *",
+                self.application_date_input
+            ),
+            0, 0
+        )
+
+        grid.addWidget(
+            self.create_field(
+                "Work Arrangement *",
+                self.arrangement_input
+            ),
+            0, 1
+        )
+
+        grid.setColumnStretch(0, 1)
+        grid.setColumnStretch(1, 1)
+
+        layout.addLayout(grid)
+
+        self.contact_input = QLineEdit()
+
+        self.contact_input.setPlaceholderText(
+            "09XXXXXXXXX"
+        )
+
+        self.contact_input.setMaxLength(25)
+
+        layout.addWidget(
+            self.create_field(
+                "Contact Number (Optional)",
+                self.contact_input
+            )
+        )
+
+        self.skills_input = QTextEdit()
+
+        self.skills_input.setAcceptRichText(False)
+
+        self.skills_input.setFixedHeight(85)
+
+        self.skills_input.setPlaceholderText(
+            "Example: Python, Java, HTML, CSS, SQLite"
+        )
+
+        layout.addWidget(
+            self.create_field(
+                "Technical Skills (Optional)",
+                self.skills_input
+            )
+        )
+
+        self.notes_input = QTextEdit()
+
+        self.notes_input.setAcceptRichText(False)
+
+        self.notes_input.setFixedHeight(95)
+
+        self.notes_input.setPlaceholderText(
+            "Enter additional information..."
+        )
+
+        layout.addWidget(
+            self.create_field(
+                "Additional Notes (Optional)",
+                self.notes_input
+            )
+        )
+
+        return panel
+
+    def create_footer(self):
+        layout = QHBoxLayout()
+
+        layout.setSpacing(10)
+
+        layout.addWidget(
+            create_label(
+                "* Required fields",
+                "recordsCaption"
+            )
+        )
+
+        layout.addStretch()
+
+        cancel_button = create_button(
+            "Cancel",
+            "outlineButton",
+            self.reject
+        )
+
+        cancel_button.setMinimumWidth(100)
+
+        self.save_button = create_button(
+            "Save Changes",
+            "primaryButton",
+            self.save_changes
+        )
+
+        self.save_button.setMinimumWidth(135)
+
+        layout.addWidget(cancel_button)
+
+        layout.addWidget(self.save_button)
+
+        return layout
+
+    def populate_fields(self):
+        saved_date = QDate.fromString(
+            self.application["application_date"],
+            "yyyy-MM-dd"
+        )
+
+        if not saved_date.isValid():
+            saved_date = QDate.currentDate()
+
+        self.application_date_input.setDate(
+            saved_date
+        )
+
+        arrangement_index = (
+            self.arrangement_input.findText(
+                self.application["arrangement"]
+            )
+        )
+
+        self.arrangement_input.setCurrentIndex(
+            arrangement_index
+        )
+
+        self.contact_input.setText(
+            self.application["contact_number"]
+            or ""
+        )
+
+        self.skills_input.setPlainText(
+            self.application["technical_skills"]
+            or ""
+        )
+
+        self.notes_input.setPlainText(
+            self.application["notes"]
+            or ""
+        )
+
+    def save_changes(self):
+        confirmation = QMessageBox.question(
+            self,
+            "Confirm Changes",
+            "Save the changes made to this application?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if confirmation != QMessageBox.StandardButton.Yes:
+            return
+
+        self.save_button.setEnabled(False)
+
+        success, message = update_application(
+            application_id=self.application["id"],
+            student_id=self.student["id"],
+            application_date=(
+                self.application_date_input.date()
+                .toString("yyyy-MM-dd")
+            ),
+            contact_number=(
+                self.contact_input.text().strip()
+            ),
+            arrangement=(
+                self.arrangement_input.currentText()
+            ),
+            technical_skills=(
+                self.skills_input.toPlainText().strip()
+            ),
+            notes=(
+                self.notes_input.toPlainText().strip()
+            )
+        )
+
+        if success:
+            QMessageBox.information(
+                self,
+                "Application Updated",
+                message
+            )
+
+            self.accept()
+
+        else:
+            QMessageBox.warning(
+                self,
+                "Unable to Update Application",
+                message
+            )
+
+            self.save_button.setEnabled(True)

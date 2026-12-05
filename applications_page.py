@@ -2,9 +2,9 @@ from datetime import date
 import sqlite3
 
 from PyQt6.QtCore import Qt, pyqtSignal
+
 from PyQt6.QtWidgets import (
     QWidget,
-    QLabel,
     QLineEdit,
     QComboBox,
     QVBoxLayout,
@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
 
 from database import get_connection
 from internships_page import create_company_logo
+from edit_application import EditApplicationDialog
 
 from ui_theme import (
     CampusBackground,
@@ -94,7 +95,6 @@ class ApplicationDetailsDialog(QDialog):
         main_layout.setSpacing(18)
 
         header = QHBoxLayout()
-
         header.setSpacing(16)
 
         logo = create_company_logo(
@@ -102,7 +102,6 @@ class ApplicationDetailsDialog(QDialog):
         )
 
         information = QVBoxLayout()
-
         information.setSpacing(5)
 
         information.addWidget(
@@ -129,10 +128,7 @@ class ApplicationDetailsDialog(QDialog):
         )
 
         header.addWidget(logo)
-
-        header.addLayout(
-            information, 1
-        )
+        header.addLayout(information, 1)
 
         main_layout.addLayout(header)
 
@@ -271,8 +267,9 @@ class ApplicationDetailsDialog(QDialog):
 
         layout.addWidget(
             create_label(
-                "This application is recorded locally in InternTrack. "
-                "It is not submitted directly to the company.",
+                "This application is recorded locally "
+                "in InternTrack. It is not submitted "
+                "directly to the company.",
                 "detailsNotice",
                 word_wrap=True
             )
@@ -395,7 +392,8 @@ class ApplicationsPage(QWidget):
             PageHeading(
                 "INTERNSHIP MANAGEMENT",
                 "My applications.",
-                "Manage your internship records and monitor your progress."
+                "Manage your internship records "
+                "and monitor your progress."
             )
         )
 
@@ -567,9 +565,7 @@ class ApplicationsPage(QWidget):
             "Search by company, position, or location..."
         )
 
-        self.search_input.setClearButtonEnabled(
-            True
-        )
+        self.search_input.setClearButtonEnabled(True)
 
         self.search_input.setMinimumHeight(40)
 
@@ -577,9 +573,7 @@ class ApplicationsPage(QWidget):
             self.search_input
         )
 
-        search_layout.addWidget(
-            search_label
-        )
+        search_layout.addWidget(search_label)
 
         search_layout.addWidget(
             self.search_input
@@ -624,9 +618,7 @@ class ApplicationsPage(QWidget):
             self.status_filter
         )
 
-        status_layout.addWidget(
-            status_label
-        )
+        status_layout.addWidget(status_label)
 
         status_layout.addWidget(
             self.status_filter
@@ -638,17 +630,11 @@ class ApplicationsPage(QWidget):
             self.clear_filters
         )
 
-        self.clear_filters_button.setMinimumHeight(
-            40
-        )
+        self.clear_filters_button.setMinimumHeight(40)
 
-        self.clear_filters_button.setMinimumWidth(
-            110
-        )
+        self.clear_filters_button.setMinimumWidth(110)
 
-        self.clear_filters_button.setEnabled(
-            False
-        )
+        self.clear_filters_button.setEnabled(False)
 
         layout.addWidget(
             search_container, 1
@@ -695,7 +681,8 @@ class ApplicationsPage(QWidget):
 
         information.addWidget(
             create_label(
-                "All internship applications recorded under your student account.",
+                "All internship applications recorded "
+                "under your student account.",
                 "applicationRecordsDescription",
                 word_wrap=True
             )
@@ -761,17 +748,13 @@ class ApplicationsPage(QWidget):
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
-        table_header = (
-            self.table.horizontalHeader()
-        )
+        table_header = self.table.horizontalHeader()
 
         table_header.setDefaultAlignment(
             Qt.AlignmentFlag.AlignCenter
         )
 
-        table_header.setHighlightSections(
-            False
-        )
+        table_header.setHighlightSections(False)
 
         table_header.setFixedHeight(40)
 
@@ -788,7 +771,7 @@ class ApplicationsPage(QWidget):
         for column, width in [
             (2, 135),
             (3, 175),
-            (4, 100)
+            (4, 165)
         ]:
             table_header.setSectionResizeMode(
                 column,
@@ -848,7 +831,8 @@ class ApplicationsPage(QWidget):
         )
 
         self.empty_description = create_label(
-            "Explore internship opportunities and record your first application.",
+            "Explore internship opportunities "
+            "and record your first application.",
             "emptyDescription",
             Qt.AlignmentFlag.AlignCenter,
             True
@@ -868,9 +852,7 @@ class ApplicationsPage(QWidget):
 
         self.empty_clear_button.hide()
 
-        layout.addWidget(
-            self.empty_title
-        )
+        layout.addWidget(self.empty_title)
 
         layout.addWidget(
             self.empty_description
@@ -914,7 +896,6 @@ class ApplicationsPage(QWidget):
         )
 
         layout.addWidget(logo)
-
         layout.addWidget(name, 1)
 
         return container
@@ -942,17 +923,44 @@ class ApplicationsPage(QWidget):
             8, 6, 8, 6
         )
 
-        button = create_button(
+        layout.setSpacing(6)
+
+        view_button = create_button(
             "View",
             "outlineButton"
         )
 
-        button.clicked.connect(
+        view_button.setObjectName(
+            "applicationViewButton"
+        )
+
+        view_button.setFixedWidth(64)
+        view_button.setFixedHeight(32)
+
+        view_button.clicked.connect(
             lambda checked=False, record=application:
                 self.show_application_details(record)
         )
 
-        layout.addWidget(button)
+        edit_button = create_button(
+            "Edit",
+            "applicationEditButton"
+        )
+
+        edit_button.setFixedWidth(64)
+        edit_button.setFixedHeight(32)
+
+        edit_button.clicked.connect(
+            lambda checked=False, record=application:
+                self.edit_application(record)
+        )
+
+        layout.addStretch()
+
+        layout.addWidget(view_button)
+        layout.addWidget(edit_button)
+
+        layout.addStretch()
 
         return container
 
@@ -997,6 +1005,7 @@ class ApplicationsPage(QWidget):
 
             self.search_input.setEnabled(False)
             self.status_filter.setEnabled(False)
+
             self.clear_filters_button.setEnabled(False)
 
             self.empty_explore_button.hide()
@@ -1170,7 +1179,6 @@ class ApplicationsPage(QWidget):
             )
 
             self.empty_explore_button.show()
-
             self.empty_clear_button.hide()
 
         else:
@@ -1184,7 +1192,6 @@ class ApplicationsPage(QWidget):
             )
 
             self.empty_explore_button.hide()
-
             self.empty_clear_button.show()
 
     def display_applications(self):
@@ -1250,7 +1257,6 @@ class ApplicationsPage(QWidget):
         )
 
         self.update_results_count()
-
         self.update_empty_state()
 
     def open_selected_application(
@@ -1272,6 +1278,16 @@ class ApplicationsPage(QWidget):
         )
 
         dialog.exec()
+
+    def edit_application(self, application):
+        dialog = EditApplicationDialog(
+            application,
+            self.student,
+            self
+        )
+
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.refresh()
 
     def refresh(self):
         self.load_applications()

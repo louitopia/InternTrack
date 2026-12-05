@@ -126,10 +126,7 @@ QComboBox#applicationStatusFilter:hover {
     border-color: #AFB5BF;
 }
 
-QComboBox#applicationStatusFilter:focus {
-    border-color: #D8AD18;
-}
-
+QComboBox#applicationStatusFilter:focus,
 QComboBox#applicationStatusFilter:on {
     border-color: #D8AD18;
 }
@@ -194,6 +191,55 @@ QTableWidget#studentApplicationsTable QHeaderView::section:first {
 
 QTableWidget#studentApplicationsTable QHeaderView::section:last {
     border-top-right-radius: 4px;
+}
+
+
+/* APPLICATION ACTION BUTTONS */
+
+QPushButton#applicationViewButton {
+    background-color: #FFFFFF;
+    color: #363A42;
+    border: 1px solid #D8AD18;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#applicationViewButton:hover {
+    background-color: #FFF8DC;
+    border-color: #B58B00;
+}
+
+QPushButton#applicationViewButton:pressed {
+    background-color: #FFF0B3;
+}
+
+QPushButton#applicationViewButton:focus {
+    border-color: #9C7800;
+}
+
+QPushButton#applicationEditButton {
+    background-color: #F5C518;
+    color: #191B20;
+    border: 1px solid #F5C518;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#applicationEditButton:hover {
+    background-color: #E7B70E;
+    border-color: #E7B70E;
+}
+
+QPushButton#applicationEditButton:pressed {
+    background-color: #D5A90B;
+}
+
+QPushButton#applicationEditButton:focus {
+    border-color: #9C7800;
 }
 
 
@@ -278,4 +324,83 @@ QLabel#detailsNotice {
     border-radius: 5px;
     padding: 12px;
     font-size: 12px;
+}
+
+
+/* EDIT APPLICATION DIALOG */
+
+QDialog#editApplicationDialog {
+    background-color: #F4F5F7;
+}
+
+QWidget#editApplicationContent {
+    background-color: #F4F5F7;
+}
+
+QDialog#editApplicationDialog QScrollArea {
+    background-color: #F4F5F7;
+    border: none;
+}
+
+QFrame#editApplicationPanel {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DD;
+    border-radius: 8px;
+}
+
+QLabel#editFieldLabel {
+    color: #41454D;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QDialog#editApplicationDialog QLineEdit,
+QDialog#editApplicationDialog QComboBox,
+QDialog#editApplicationDialog QDateEdit,
+QDialog#editApplicationDialog QTextEdit {
+    background-color: #FFFFFF;
+    color: #191B20;
+    border: 1px solid #CDD1D8;
+    border-radius: 5px;
+    padding: 9px 11px;
+    font-size: 13px;
+    selection-background-color: #FFF0B3;
+    selection-color: #191B20;
+}
+
+QDialog#editApplicationDialog QLineEdit:focus,
+QDialog#editApplicationDialog QComboBox:focus,
+QDialog#editApplicationDialog QDateEdit:focus,
+QDialog#editApplicationDialog QTextEdit:focus {
+    border-color: #D8AD18;
+}
+
+
+/* EDIT APPLICATION CALENDAR */
+
+QDialog#editApplicationDialog QCalendarWidget QWidget {
+    background-color: #FFFFFF;
+    color: #191B20;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #F0F1F4;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QToolButton {
+    color: #191B20;
+    background-color: transparent;
+    border: none;
+    padding: 6px;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QToolButton:hover {
+    background-color: #FFF4C8;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #191B20;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
 }
