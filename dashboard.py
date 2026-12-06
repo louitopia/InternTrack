@@ -1,7 +1,7 @@
 import sqlite3
 
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QPixmap
+from PyQt6.QtGui import QPixmap, QRegion
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
@@ -45,6 +45,8 @@ from applications_page import (
     get_student_applications
 )
 
+from profile_page import StudentProfileDialog
+
 
 class ProfileButton(QFrame):
     clicked = pyqtSignal()
@@ -85,9 +87,7 @@ class RecentApplicationsTable(QTableWidget):
     def __init__(self):
         super().__init__(0, 5)
 
-        self.setObjectName(
-            "applicationsTable"
-        )
+        self.setObjectName("applicationsTable")
 
         self.setHorizontalHeaderLabels([
             "Company",
@@ -127,7 +127,6 @@ class RecentApplicationsTable(QTableWidget):
         )
 
         self.setShowGrid(False)
-
         self.setAlternatingRowColors(True)
 
         self.setVerticalScrollBarPolicy(
@@ -433,19 +432,17 @@ class DashboardWindow(QWidget):
             if image.hasAlphaChannel():
                 alpha = pixmap.mask()
 
-                bounds = alpha.rect()
-
                 if not alpha.isNull():
-                    from PyQt6.QtGui import QRegion
-
                     region = QRegion(alpha)
 
-                    visible_bounds = region.boundingRect()
+                    visible_bounds = (
+                        region.boundingRect()
+                    )
 
                     if not visible_bounds.isEmpty():
-                        bounds = visible_bounds
-
-                    pixmap = pixmap.copy(bounds)
+                        pixmap = pixmap.copy(
+                            visible_bounds
+                        )
 
             logo.setPixmap(
                 pixmap.scaled(
@@ -610,11 +607,15 @@ class DashboardWindow(QWidget):
             )
         )
 
-        self.profile_action.setEnabled(False)
+        self.profile_action.setEnabled(True)
 
         self.edit_profile_action.setEnabled(False)
 
         self.password_action.setEnabled(False)
+
+        self.profile_action.triggered.connect(
+            self.show_student_profile
+        )
 
         self.profile_menu.addSeparator()
 
@@ -631,6 +632,14 @@ class DashboardWindow(QWidget):
         )
 
         return self.profile_button
+
+    def show_student_profile(self):
+        dialog = StudentProfileDialog(
+            self.student,
+            self
+        )
+
+        dialog.exec()
 
     def show_profile_menu(self):
         position = (

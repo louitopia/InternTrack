@@ -1,0 +1,107 @@
+/* STUDENT PROFILE */
+
+QDialog#studentProfileDialog,
+QWidget#profileContent {
+    background-color: #F4F5F7;
+}
+
+QDialog#studentProfileDialog QScrollArea {
+    background-color: #F4F5F7;
+    border: none;
+}
+
+
+/* PROFILE HEADER */
+
+QFrame#profileHeader {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DD;
+    border-top: 3px solid #F5C518;
+    border-radius: 8px;
+}
+
+QLabel#profileAvatar {
+    background-color: #F5C518;
+    color: #191B20;
+    border: none;
+    border-radius: 42px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+QLabel#profileEyebrow {
+    color: #676C76;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+QLabel#profileName {
+    color: #191B20;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+QLabel#profileSubtitle {
+    color: #41454D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QLabel#profileUniversity {
+    color: #676C76;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+/* INFORMATION SECTIONS */
+
+QFrame#profileSection {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DD;
+    border-radius: 8px;
+}
+
+QLabel#profileSectionTitle {
+    color: #191B20;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+QLabel#profileFieldLabel {
+    color: #676C76;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel#profileFieldValue {
+    color: #191B20;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QLabel#profileEmptyValue {
+    color: #9298A4;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+}
+
+
+/* PROFILE FOOTER */
+
+QFrame#profileFooter {
+    background-color: #FFFFFF;
+    border-top: 1px solid #DADDE3;
+}
+
+QLabel#profileFooterLabel {
+    color: #676C76;
+    font-size: 11px;
+}
+
+QDialog#studentProfileDialog QPushButton#primaryButton:disabled {
+    background-color: #E8E9ED;
+    color: #969AA3;
+    border: 1px solid #DADDE3;
+}
