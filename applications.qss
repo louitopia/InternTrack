@@ -201,7 +201,7 @@ QPushButton#applicationViewButton {
     color: #363A42;
     border: 1px solid #D8AD18;
     border-radius: 5px;
-    padding: 5px 10px;
+    padding: 5px 8px;
     font-size: 12px;
     font-weight: 600;
 }
@@ -224,7 +224,7 @@ QPushButton#applicationEditButton {
     color: #191B20;
     border: 1px solid #F5C518;
     border-radius: 5px;
-    padding: 5px 10px;
+    padding: 5px 8px;
     font-size: 12px;
     font-weight: 600;
 }
@@ -240,6 +240,29 @@ QPushButton#applicationEditButton:pressed {
 
 QPushButton#applicationEditButton:focus {
     border-color: #9C7800;
+}
+
+QPushButton#applicationDeleteButton {
+    background-color: #FFFFFF;
+    color: #B4232D;
+    border: 1px solid #DDA3A7;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#applicationDeleteButton:hover {
+    background-color: #FDEBEC;
+    border-color: #DC4149;
+}
+
+QPushButton#applicationDeleteButton:pressed {
+    background-color: #F9D5D8;
+}
+
+QPushButton#applicationDeleteButton:focus {
+    border-color: #B4232D;
 }
 
 
@@ -329,10 +352,7 @@ QLabel#detailsNotice {
 
 /* EDIT APPLICATION DIALOG */
 
-QDialog#editApplicationDialog {
-    background-color: #F4F5F7;
-}
-
+QDialog#editApplicationDialog,
 QWidget#editApplicationContent {
     background-color: #F4F5F7;
 }
@@ -403,4 +423,74 @@ QDialog#editApplicationDialog QCalendarWidget QAbstractItemView {
     color: #191B20;
     selection-background-color: #F5C518;
     selection-color: #191B20;
+}
+
+
+/* DELETE APPLICATION DIALOG */
+
+QDialog#deleteApplicationDialog {
+    background-color: #FFFFFF;
+}
+
+QLabel#deleteEyebrow {
+    color: #B4232D;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#deleteDialogTitle {
+    color: #191B20;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+QLabel#deleteDialogDescription {
+    color: #676C76;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+QFrame#deleteRecordPanel {
+    background-color: #F7F8FA;
+    border: 1px solid #DADDE3;
+    border-radius: 6px;
+}
+
+QLabel#deleteWarning {
+    background-color: #FFF1F2;
+    color: #A12630;
+    border: 1px solid #F0C7CA;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+QPushButton#dangerButton {
+    background-color: #C9343E;
+    color: #FFFFFF;
+    border: 1px solid #C9343E;
+    border-radius: 5px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#dangerButton:hover {
+    background-color: #B4232D;
+    border-color: #B4232D;
+}
+
+QPushButton#dangerButton:pressed {
+    background-color: #951D26;
+}
+
+QPushButton#dangerButton:focus {
+    border-color: #76151D;
+}
+
+QPushButton#dangerButton:disabled {
+    background-color: #E8E9ED;
+    color: #969AA3;
+    border-color: #DADDE3;
 }

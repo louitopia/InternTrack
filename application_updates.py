@@ -2,7 +2,6 @@ import sqlite3
 import re
 
 from datetime import date
-
 from database import get_connection
 
 
@@ -86,9 +85,7 @@ def update_application(
 
         connection.commit()
 
-        return True, (
-            "Application updated successfully!"
-        )
+        return True, "Application updated successfully!"
 
     except sqlite3.IntegrityError:
         if connection is not None:
@@ -103,8 +100,56 @@ def update_application(
             connection.rollback()
 
         return False, (
-            "Unable to update the application. "
-            "Please try again."
+            "Unable to update the application. Please try again."
+        )
+
+    finally:
+        if connection is not None:
+            connection.close()
+
+
+def delete_application(application_id, student_id):
+    connection = None
+
+    try:
+        connection = get_connection()
+
+        cursor = connection.execute("""
+            DELETE FROM applications
+            WHERE id = ?
+            AND student_id = ?
+        """, (
+            application_id,
+            student_id
+        ))
+
+        if cursor.rowcount == 0:
+            connection.rollback()
+
+            return False, (
+                "Application could not be found "
+                "under your student account."
+            )
+
+        connection.commit()
+
+        return True, "Application deleted successfully!"
+
+    except sqlite3.IntegrityError:
+        if connection is not None:
+            connection.rollback()
+
+        return False, (
+            "This application has related records "
+            "that prevent it from being deleted."
+        )
+
+    except sqlite3.Error:
+        if connection is not None:
+            connection.rollback()
+
+        return False, (
+            "Unable to delete the application. Please try again."
         )
 
     finally:

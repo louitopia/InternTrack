@@ -2,7 +2,6 @@ from datetime import date
 import sqlite3
 
 from PyQt6.QtCore import Qt, pyqtSignal
-
 from PyQt6.QtWidgets import (
     QWidget,
     QLineEdit,
@@ -22,6 +21,7 @@ from PyQt6.QtWidgets import (
 from database import get_connection
 from internships_page import create_company_logo
 from edit_application import EditApplicationDialog
+from application_updates import delete_application
 
 from ui_theme import (
     CampusBackground,
@@ -73,9 +73,7 @@ class ApplicationDetailsDialog(QDialog):
 
         self.application = application
 
-        self.setObjectName(
-            "applicationDetailsDialog"
-        )
+        self.setObjectName("applicationDetailsDialog")
 
         self.setWindowTitle(
             "InternTrack | Application Details"
@@ -87,11 +85,7 @@ class ApplicationDetailsDialog(QDialog):
         set_window_icon(self)
 
         main_layout = QVBoxLayout(self)
-
-        main_layout.setContentsMargins(
-            26, 24, 26, 20
-        )
-
+        main_layout.setContentsMargins(26, 24, 26, 20)
         main_layout.setSpacing(18)
 
         header = QHBoxLayout()
@@ -131,13 +125,9 @@ class ApplicationDetailsDialog(QDialog):
         header.addLayout(information, 1)
 
         main_layout.addLayout(header)
-
-        main_layout.addWidget(
-            create_separator()
-        )
+        main_layout.addWidget(create_separator())
 
         scroll_area = QScrollArea()
-
         scroll_area.setWidgetResizable(True)
 
         scroll_area.setFrameShape(
@@ -155,11 +145,7 @@ class ApplicationDetailsDialog(QDialog):
         )
 
         layout = QVBoxLayout(content)
-
-        layout.setContentsMargins(
-            0, 0, 6, 0
-        )
-
+        layout.setContentsMargins(0, 0, 6, 0)
         layout.setSpacing(16)
 
         status_panel = QFrame()
@@ -168,9 +154,7 @@ class ApplicationDetailsDialog(QDialog):
             "detailsStatusPanel"
         )
 
-        status_layout = QHBoxLayout(
-            status_panel
-        )
+        status_layout = QHBoxLayout(status_panel)
 
         status_layout.setContentsMargins(
             14, 12, 14, 12
@@ -201,7 +185,6 @@ class ApplicationDetailsDialog(QDialog):
         )
 
         grid = QGridLayout()
-
         grid.setHorizontalSpacing(20)
         grid.setVerticalSpacing(18)
 
@@ -212,9 +195,7 @@ class ApplicationDetailsDialog(QDialog):
             ),
             (
                 "Date Applied",
-                format_date(
-                    application["application_date"]
-                )
+                format_date(application["application_date"])
             ),
             (
                 "Location",
@@ -226,16 +207,13 @@ class ApplicationDetailsDialog(QDialog):
             ),
             (
                 "Contact Number",
-                application["contact_number"]
-                or "Not provided"
+                application["contact_number"] or "Not provided"
             )
         ]
 
         for index, (name, value) in enumerate(fields):
             grid.addWidget(
-                self.create_detail_field(
-                    name, value
-                ),
+                self.create_detail_field(name, value),
                 index // 2,
                 index % 2
             )
@@ -244,10 +222,7 @@ class ApplicationDetailsDialog(QDialog):
         grid.setColumnStretch(1, 1)
 
         layout.addLayout(grid)
-
-        layout.addWidget(
-            create_separator()
-        )
+        layout.addWidget(create_separator())
 
         layout.addWidget(
             self.create_detail_field(
@@ -279,16 +254,10 @@ class ApplicationDetailsDialog(QDialog):
 
         scroll_area.setWidget(content)
 
-        main_layout.addWidget(
-            scroll_area, 1
-        )
-
-        main_layout.addWidget(
-            create_separator()
-        )
+        main_layout.addWidget(scroll_area, 1)
+        main_layout.addWidget(create_separator())
 
         footer = QHBoxLayout()
-
         footer.addStretch()
 
         close_button = create_button(
@@ -312,18 +281,11 @@ class ApplicationDetailsDialog(QDialog):
         container = QWidget()
 
         layout = QVBoxLayout(container)
-
-        layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(6)
 
         layout.addWidget(
-            create_label(
-                name,
-                "detailsFieldLabel"
-            )
+            create_label(name, "detailsFieldLabel")
         )
 
         value_label = create_label(
@@ -341,6 +303,146 @@ class ApplicationDetailsDialog(QDialog):
         return container
 
 
+class DeleteApplicationDialog(QDialog):
+    def __init__(self, application, parent=None):
+        super().__init__(parent)
+
+        self.setObjectName("deleteApplicationDialog")
+
+        self.setWindowTitle(
+            "InternTrack | Delete Application"
+        )
+
+        self.setFixedWidth(490)
+
+        set_window_icon(self)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(26, 24, 26, 24)
+        layout.setSpacing(16)
+
+        layout.addWidget(
+            create_label(
+                "REMOVE APPLICATION",
+                "deleteEyebrow"
+            )
+        )
+
+        layout.addWidget(
+            create_label(
+                "Delete Application?",
+                "deleteDialogTitle"
+            )
+        )
+
+        layout.addWidget(
+            create_label(
+                "Are you sure you want to remove "
+                "the following application?",
+                "deleteDialogDescription",
+                word_wrap=True
+            )
+        )
+
+        record_panel = QFrame()
+
+        record_panel.setObjectName(
+            "deleteRecordPanel"
+        )
+
+        record_layout = QHBoxLayout(record_panel)
+
+        record_layout.setContentsMargins(
+            14, 14, 14, 14
+        )
+
+        record_layout.setSpacing(12)
+
+        logo = create_company_logo(
+            application["company"], 52
+        )
+
+        information = QVBoxLayout()
+        information.setSpacing(5)
+
+        information.addWidget(
+            create_label(
+                application["company"],
+                "tableCompanyName",
+                word_wrap=True
+            )
+        )
+
+        information.addWidget(
+            create_label(
+                application["position"],
+                "deleteDialogDescription",
+                word_wrap=True
+            )
+        )
+
+        information.addWidget(
+            create_label(
+                f'APP-{application["id"]:04d}',
+                "recordsCaption"
+            )
+        )
+
+        record_layout.addWidget(logo)
+        record_layout.addLayout(information, 1)
+
+        layout.addWidget(record_panel)
+
+        layout.addWidget(
+            create_label(
+                "This action permanently removes the "
+                "application from InternTrack and cannot "
+                "be undone. It does not withdraw an "
+                "application from the company.",
+                "deleteWarning",
+                word_wrap=True
+            )
+        )
+
+        layout.addWidget(create_separator())
+
+        buttons = QHBoxLayout()
+        buttons.setSpacing(10)
+        buttons.addStretch()
+
+        cancel_button = create_button(
+            "Cancel",
+            "outlineButton",
+            self.reject
+        )
+
+        cancel_button.setMinimumWidth(90)
+
+        delete_button = create_button(
+            "Delete Application",
+            "dangerButton",
+            self.accept
+        )
+
+        delete_button.setAutoDefault(False)
+        delete_button.setDefault(False)
+
+        cancel_button.setAutoDefault(True)
+        cancel_button.setDefault(True)
+
+        buttons.addWidget(cancel_button)
+        buttons.addWidget(delete_button)
+
+        layout.addLayout(buttons)
+
+        self.setStyleSheet(
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("applications.qss")
+        )
+
+        cancel_button.setFocus()
+
+
 class ApplicationsPage(QWidget):
     explore_requested = pyqtSignal()
 
@@ -348,26 +450,17 @@ class ApplicationsPage(QWidget):
         super().__init__()
 
         self.student = student
-
         self.applications = []
         self.filtered_applications = []
-
         self.load_failed = False
 
-        self.setObjectName(
-            "applicationsPage"
-        )
+        self.setObjectName("applicationsPage")
 
         main_layout = QVBoxLayout(self)
-
-        main_layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
         self.scroll_area = QScrollArea()
-
         self.scroll_area.setWidgetResizable(True)
 
         self.scroll_area.setFrameShape(
@@ -381,11 +474,7 @@ class ApplicationsPage(QWidget):
         content = CampusBackground()
 
         layout = QVBoxLayout(content)
-
-        layout.setContentsMargins(
-            36, 22, 36, 12
-        )
-
+        layout.setContentsMargins(36, 22, 36, 12)
         layout.setSpacing(20)
 
         layout.addWidget(
@@ -407,15 +496,11 @@ class ApplicationsPage(QWidget):
 
         layout.addStretch()
 
-        layout.addWidget(
-            create_footer()
-        )
+        layout.addWidget(create_footer())
 
         self.scroll_area.setWidget(content)
 
-        main_layout.addWidget(
-            self.scroll_area
-        )
+        main_layout.addWidget(self.scroll_area)
 
         self.setStyleSheet(
             load_stylesheet("dashboard.qss")
@@ -445,23 +530,15 @@ class ApplicationsPage(QWidget):
         panel.setMinimumHeight(130)
 
         layout = QVBoxLayout(panel)
-
-        layout.setContentsMargins(
-            20, 16, 20, 16
-        )
-
+        layout.setContentsMargins(20, 16, 20, 16)
         layout.setSpacing(6)
 
         layout.addWidget(
-            create_label(
-                title,
-                "summaryCardTitle"
-            )
+            create_label(title, "summaryCardTitle")
         )
 
         value = create_label(
-            "00",
-            "summaryCardValue"
+            "00", "summaryCardValue"
         )
 
         layout.addWidget(value)
@@ -475,7 +552,6 @@ class ApplicationsPage(QWidget):
         )
 
         accent = QFrame()
-
         accent.setFixedHeight(3)
 
         accent.setObjectName(
@@ -485,14 +561,12 @@ class ApplicationsPage(QWidget):
         )
 
         layout.addStretch()
-
         layout.addWidget(accent)
 
         return panel, value
 
     def create_summary_cards(self):
         layout = QHBoxLayout()
-
         layout.setSpacing(16)
 
         total_card, self.total_count = (
@@ -531,11 +605,7 @@ class ApplicationsPage(QWidget):
         )
 
         layout = QHBoxLayout(panel)
-
-        layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(12)
 
         search_container = QWidget()
@@ -544,10 +614,7 @@ class ApplicationsPage(QWidget):
             search_container
         )
 
-        search_layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        search_layout.setContentsMargins(0, 0, 0, 0)
         search_layout.setSpacing(6)
 
         search_label = create_label(
@@ -566,18 +633,12 @@ class ApplicationsPage(QWidget):
         )
 
         self.search_input.setClearButtonEnabled(True)
-
         self.search_input.setMinimumHeight(40)
 
-        search_label.setBuddy(
-            self.search_input
-        )
+        search_label.setBuddy(self.search_input)
 
         search_layout.addWidget(search_label)
-
-        search_layout.addWidget(
-            self.search_input
-        )
+        search_layout.addWidget(self.search_input)
 
         status_container = QWidget()
 
@@ -585,10 +646,7 @@ class ApplicationsPage(QWidget):
             status_container
         )
 
-        status_layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        status_layout.setContentsMargins(0, 0, 0, 0)
         status_layout.setSpacing(6)
 
         status_label = create_label(
@@ -602,27 +660,19 @@ class ApplicationsPage(QWidget):
             "applicationStatusFilter"
         )
 
-        self.status_filter.addItem(
-            "All statuses"
-        )
+        self.status_filter.addItem("All statuses")
 
         self.status_filter.addItems(
             list(STATUS_COLORS.keys())
         )
 
         self.status_filter.setFixedWidth(200)
-
         self.status_filter.setMinimumHeight(40)
 
-        status_label.setBuddy(
-            self.status_filter
-        )
+        status_label.setBuddy(self.status_filter)
 
         status_layout.addWidget(status_label)
-
-        status_layout.addWidget(
-            self.status_filter
-        )
+        status_layout.addWidget(self.status_filter)
 
         self.clear_filters_button = create_button(
             "Clear Filters",
@@ -631,18 +681,11 @@ class ApplicationsPage(QWidget):
         )
 
         self.clear_filters_button.setMinimumHeight(40)
-
         self.clear_filters_button.setMinimumWidth(110)
-
         self.clear_filters_button.setEnabled(False)
 
-        layout.addWidget(
-            search_container, 1
-        )
-
-        layout.addWidget(
-            status_container
-        )
+        layout.addWidget(search_container, 1)
+        layout.addWidget(status_container)
 
         layout.addWidget(
             self.clear_filters_button,
@@ -659,17 +702,12 @@ class ApplicationsPage(QWidget):
         )
 
         layout = QVBoxLayout(panel)
-
-        layout.setContentsMargins(
-            22, 20, 22, 18
-        )
-
+        layout.setContentsMargins(22, 20, 22, 18)
         layout.setSpacing(15)
 
         header = QHBoxLayout()
 
         information = QVBoxLayout()
-
         information.setSpacing(5)
 
         information.addWidget(
@@ -688,9 +726,7 @@ class ApplicationsPage(QWidget):
             )
         )
 
-        header.addLayout(
-            information, 1
-        )
+        header.addLayout(information, 1)
 
         self.records_count = create_label(
             "0 applications",
@@ -733,7 +769,6 @@ class ApplicationsPage(QWidget):
         )
 
         self.table.setShowGrid(False)
-
         self.table.setAlternatingRowColors(True)
 
         self.table.setFocusPolicy(
@@ -755,32 +790,27 @@ class ApplicationsPage(QWidget):
         )
 
         table_header.setHighlightSections(False)
-
         table_header.setFixedHeight(40)
 
         table_header.setSectionResizeMode(
-            0,
-            QHeaderView.ResizeMode.Stretch
+            0, QHeaderView.ResizeMode.Stretch
         )
 
         table_header.setSectionResizeMode(
-            1,
-            QHeaderView.ResizeMode.Stretch
+            1, QHeaderView.ResizeMode.Stretch
         )
 
         for column, width in [
-            (2, 135),
+            (2, 125),
             (3, 175),
-            (4, 165)
+            (4, 230)
         ]:
             table_header.setSectionResizeMode(
                 column,
                 QHeaderView.ResizeMode.Fixed
             )
 
-            self.table.setColumnWidth(
-                column, width
-            )
+            self.table.setColumnWidth(column, width)
 
         self.table.cellDoubleClicked.connect(
             self.open_selected_application
@@ -788,24 +818,17 @@ class ApplicationsPage(QWidget):
 
         layout.addWidget(self.table)
 
-        self.empty_state = (
-            self.create_empty_state()
-        )
+        self.empty_state = self.create_empty_state()
 
         layout.addWidget(self.empty_state)
-
-        layout.addWidget(
-            create_separator()
-        )
+        layout.addWidget(create_separator())
 
         self.table_caption = create_label(
             "Showing 0 applications",
             "recordsCaption"
         )
 
-        layout.addWidget(
-            self.table_caption
-        )
+        layout.addWidget(self.table_caption)
 
         return panel
 
@@ -817,11 +840,7 @@ class ApplicationsPage(QWidget):
         )
 
         layout = QVBoxLayout(panel)
-
-        layout.setContentsMargins(
-            25, 30, 25, 30
-        )
-
+        layout.setContentsMargins(25, 30, 25, 30)
         layout.setSpacing(10)
 
         self.empty_title = create_label(
@@ -853,11 +872,7 @@ class ApplicationsPage(QWidget):
         self.empty_clear_button.hide()
 
         layout.addWidget(self.empty_title)
-
-        layout.addWidget(
-            self.empty_description
-        )
-
+        layout.addWidget(self.empty_description)
         layout.addSpacing(5)
 
         layout.addWidget(
@@ -876,11 +891,7 @@ class ApplicationsPage(QWidget):
         container = QWidget()
 
         layout = QHBoxLayout(container)
-
-        layout.setContentsMargins(
-            10, 6, 10, 6
-        )
-
+        layout.setContentsMargins(10, 6, 10, 6)
         layout.setSpacing(10)
 
         logo = create_company_logo(
@@ -908,9 +919,7 @@ class ApplicationsPage(QWidget):
             True
         )
 
-        label.setContentsMargins(
-            8, 5, 8, 5
-        )
+        label.setContentsMargins(8, 5, 8, 5)
 
         return label
 
@@ -918,47 +927,49 @@ class ApplicationsPage(QWidget):
         container = QWidget()
 
         layout = QHBoxLayout(container)
-
-        layout.setContentsMargins(
-            8, 6, 8, 6
-        )
-
+        layout.setContentsMargins(8, 6, 8, 6)
         layout.setSpacing(6)
 
-        view_button = create_button(
-            "View",
-            "outlineButton"
-        )
-
-        view_button.setObjectName(
-            "applicationViewButton"
-        )
-
-        view_button.setFixedWidth(64)
-        view_button.setFixedHeight(32)
-
-        view_button.clicked.connect(
-            lambda checked=False, record=application:
-                self.show_application_details(record)
-        )
-
-        edit_button = create_button(
-            "Edit",
-            "applicationEditButton"
-        )
-
-        edit_button.setFixedWidth(64)
-        edit_button.setFixedHeight(32)
-
-        edit_button.clicked.connect(
-            lambda checked=False, record=application:
-                self.edit_application(record)
-        )
+        buttons = [
+            (
+                "View",
+                "applicationViewButton",
+                self.show_application_details,
+                60
+            ),
+            (
+                "Edit",
+                "applicationEditButton",
+                self.edit_application,
+                60
+            ),
+            (
+                "Delete",
+                "applicationDeleteButton",
+                self.remove_application,
+                70
+            )
+        ]
 
         layout.addStretch()
 
-        layout.addWidget(view_button)
-        layout.addWidget(edit_button)
+        for title, object_name, callback, width in buttons:
+            button = create_button(
+                title,
+                object_name
+            )
+
+            button.setFixedWidth(width)
+            button.setFixedHeight(32)
+
+            button.clicked.connect(
+                lambda checked=False,
+                record=application,
+                action=callback:
+                    action(record)
+            )
+
+            layout.addWidget(button)
 
         layout.addStretch()
 
@@ -979,7 +990,6 @@ class ApplicationsPage(QWidget):
             self.filtered_applications = []
 
             self.table.clearContents()
-
             self.table.setRowCount(0)
             self.table.setFixedHeight(42)
 
@@ -1005,7 +1015,6 @@ class ApplicationsPage(QWidget):
 
             self.search_input.setEnabled(False)
             self.status_filter.setEnabled(False)
-
             self.clear_filters_button.setEnabled(False)
 
             self.empty_explore_button.hide()
@@ -1027,7 +1036,6 @@ class ApplicationsPage(QWidget):
         self.status_filter.setEnabled(True)
 
         self.update_summary()
-
         self.apply_filters()
 
     def update_summary(self):
@@ -1047,17 +1055,9 @@ class ApplicationsPage(QWidget):
             for application in self.applications
         )
 
-        self.total_count.setText(
-            f"{total:02d}"
-        )
-
-        self.progress_count.setText(
-            f"{in_progress:02d}"
-        )
-
-        self.accepted_count.setText(
-            f"{accepted:02d}"
-        )
+        self.total_count.setText(f"{total:02d}")
+        self.progress_count.setText(f"{in_progress:02d}")
+        self.accepted_count.setText(f"{accepted:02d}")
 
     def filters_active(self):
         return bool(
@@ -1110,27 +1110,21 @@ class ApplicationsPage(QWidget):
 
     def clear_filters(self):
         self.search_input.blockSignals(True)
-
         self.status_filter.blockSignals(True)
 
         try:
             self.search_input.clear()
-
             self.status_filter.setCurrentIndex(0)
 
         finally:
             self.search_input.blockSignals(False)
-
             self.status_filter.blockSignals(False)
 
         self.apply_filters()
 
     def update_results_count(self):
         total = len(self.applications)
-
-        shown = len(
-            self.filtered_applications
-        )
+        shown = len(self.filtered_applications)
 
         if self.filters_active():
             self.records_count.setText(
@@ -1156,14 +1150,9 @@ class ApplicationsPage(QWidget):
 
     def update_empty_state(self):
         total = len(self.applications)
+        shown = len(self.filtered_applications)
 
-        shown = len(
-            self.filtered_applications
-        )
-
-        self.empty_state.setVisible(
-            shown == 0
-        )
+        self.empty_state.setVisible(shown == 0)
 
         if shown > 0:
             return
@@ -1197,9 +1186,7 @@ class ApplicationsPage(QWidget):
     def display_applications(self):
         self.table.clearContents()
 
-        total = len(
-            self.filtered_applications
-        )
+        total = len(self.filtered_applications)
 
         self.table.setRowCount(total)
 
@@ -1207,24 +1194,19 @@ class ApplicationsPage(QWidget):
             self.filtered_applications
         ):
             self.table.setCellWidget(
-                row,
-                0,
-                self.create_company_cell(
-                    application
-                )
+                row, 0,
+                self.create_company_cell(application)
             )
 
             self.table.setCellWidget(
-                row,
-                1,
+                row, 1,
                 self.create_text_cell(
                     application["position"]
                 )
             )
 
             self.table.setCellWidget(
-                row,
-                2,
+                row, 2,
                 self.create_text_cell(
                     format_date(
                         application["application_date"]
@@ -1233,24 +1215,18 @@ class ApplicationsPage(QWidget):
             )
 
             self.table.setCellWidget(
-                row,
-                3,
+                row, 3,
                 create_status_label(
                     application["status"]
                 )
             )
 
             self.table.setCellWidget(
-                row,
-                4,
-                self.create_action_cell(
-                    application
-                )
+                row, 4,
+                self.create_action_cell(application)
             )
 
-            self.table.setRowHeight(
-                row, 64
-            )
+            self.table.setRowHeight(row, 64)
 
         self.table.setFixedHeight(
             42 + total * 64
@@ -1259,14 +1235,8 @@ class ApplicationsPage(QWidget):
         self.update_results_count()
         self.update_empty_state()
 
-    def open_selected_application(
-        self,
-        row,
-        column
-    ):
-        if 0 <= row < len(
-            self.filtered_applications
-        ):
+    def open_selected_application(self, row, column):
+        if 0 <= row < len(self.filtered_applications):
             self.show_application_details(
                 self.filtered_applications[row]
             )
@@ -1288,6 +1258,36 @@ class ApplicationsPage(QWidget):
 
         if dialog.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
+
+    def remove_application(self, application):
+        dialog = DeleteApplicationDialog(
+            application,
+            self
+        )
+
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+
+        success, message = delete_application(
+            application_id=application["id"],
+            student_id=self.student["id"]
+        )
+
+        if success:
+            QMessageBox.information(
+                self,
+                "Application Deleted",
+                message
+            )
+
+            self.refresh()
+
+        else:
+            QMessageBox.warning(
+                self,
+                "Unable to Delete Application",
+                message
+            )
 
     def refresh(self):
         self.load_applications()
