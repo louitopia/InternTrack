@@ -1,11 +1,14 @@
 /* STUDENT PROFILE */
 
 QDialog#studentProfileDialog,
-QWidget#profileContent {
+QDialog#editProfileDialog,
+QWidget#profileContent,
+QWidget#editProfileContent {
     background-color: #F4F5F7;
 }
 
-QDialog#studentProfileDialog QScrollArea {
+QDialog#studentProfileDialog QScrollArea,
+QDialog#editProfileDialog QScrollArea {
     background-color: #F4F5F7;
     border: none;
 }
@@ -88,6 +91,87 @@ QLabel#profileEmptyValue {
 }
 
 
+/* EDIT PROFILE FIELDS */
+
+QLabel#editProfileFieldLabel {
+    color: #41454D;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QDialog#editProfileDialog QLineEdit,
+QDialog#editProfileDialog QComboBox,
+QDialog#editProfileDialog QTextEdit {
+    background-color: #FFFFFF;
+    color: #191B20;
+    border: 1px solid #CDD1D8;
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 400;
+    selection-background-color: #FFF0B3;
+    selection-color: #191B20;
+}
+
+QDialog#editProfileDialog QLineEdit:hover,
+QDialog#editProfileDialog QComboBox:hover,
+QDialog#editProfileDialog QTextEdit:hover {
+    border-color: #AFB5BF;
+}
+
+QDialog#editProfileDialog QLineEdit:focus,
+QDialog#editProfileDialog QComboBox:focus,
+QDialog#editProfileDialog QTextEdit:focus {
+    border-color: #D8AD18;
+}
+
+QDialog#editProfileDialog QLineEdit:read-only {
+    background-color: #F0F1F4;
+    color: #676C76;
+    border-color: #DADDE3;
+}
+
+QDialog#editProfileDialog QComboBox {
+    padding-right: 30px;
+    min-height: 20px;
+}
+
+QDialog#editProfileDialog QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border: none;
+}
+
+QDialog#editProfileDialog QComboBox::down-arrow {
+    image: url(assets/chevron_down.svg);
+    width: 13px;
+    height: 13px;
+}
+
+QDialog#editProfileDialog QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #191B20;
+    border: 1px solid #DADDE3;
+    selection-background-color: #FFF4C8;
+    selection-color: #191B20;
+    outline: none;
+    padding: 4px;
+}
+
+QLabel#profileHelperText {
+    color: #676C76;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+QLabel#profileCharacterCounter {
+    color: #676C76;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
 /* PROFILE FOOTER */
 
 QFrame#profileFooter {
@@ -100,7 +184,8 @@ QLabel#profileFooterLabel {
     font-size: 11px;
 }
 
-QDialog#studentProfileDialog QPushButton#primaryButton:disabled {
+QDialog#studentProfileDialog QPushButton#primaryButton:disabled,
+QDialog#editProfileDialog QPushButton#primaryButton:disabled {
     background-color: #E8E9ED;
     color: #969AA3;
     border: 1px solid #DADDE3;

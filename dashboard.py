@@ -15,7 +15,9 @@ from PyQt6.QtWidgets import (
     QMenu,
     QTableWidget,
     QHeaderView,
-    QAbstractItemView
+    QAbstractItemView,
+    QDialog,
+    QMessageBox
 )
 
 from ui_theme import (
@@ -45,7 +47,12 @@ from applications_page import (
     get_student_applications
 )
 
-from profile_page import StudentProfileDialog
+from profile_page import (
+    StudentProfileDialog,
+    get_student_profile
+)
+
+from edit_profile import EditProfileDialog
 
 
 class ProfileButton(QFrame):
@@ -189,11 +196,7 @@ class DashboardWindow(QWidget):
         set_window_icon(self)
 
         main_layout = QVBoxLayout(self)
-
-        main_layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
         main_layout.addWidget(
@@ -206,27 +209,17 @@ class DashboardWindow(QWidget):
             "dashboardPages"
         )
 
-        self.overview_page = (
-            self.create_overview_page()
-        )
+        self.overview_page = self.create_overview_page()
 
         self.internships_page = InternshipsPage()
 
-        self.applications_page = (
-            ApplicationsPage(self.student)
+        self.applications_page = ApplicationsPage(
+            self.student
         )
 
-        self.pages.addWidget(
-            self.overview_page
-        )
-
-        self.pages.addWidget(
-            self.internships_page
-        )
-
-        self.pages.addWidget(
-            self.applications_page
-        )
+        self.pages.addWidget(self.overview_page)
+        self.pages.addWidget(self.internships_page)
+        self.pages.addWidget(self.applications_page)
 
         for page in (
             self.internships_page,
@@ -279,18 +272,12 @@ class DashboardWindow(QWidget):
     def create_header(self):
         header = QFrame()
 
-        header.setObjectName(
-            "dashboardHeader"
-        )
-
+        header.setObjectName("dashboardHeader")
         header.setFixedHeight(86)
 
         layout = QGridLayout(header)
 
-        layout.setContentsMargins(
-            28, 0, 28, 0
-        )
-
+        layout.setContentsMargins(28, 0, 28, 0)
         layout.setHorizontalSpacing(0)
         layout.setVerticalSpacing(0)
 
@@ -299,15 +286,10 @@ class DashboardWindow(QWidget):
         layout.setColumnStretch(2, 1)
 
         left = QWidget()
-
         left.setFixedWidth(290)
 
         left_layout = QHBoxLayout(left)
-
-        left_layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(0)
 
         left_layout.addWidget(
@@ -318,9 +300,7 @@ class DashboardWindow(QWidget):
 
         navigation = QWidget()
 
-        navigation_layout = QHBoxLayout(
-            navigation
-        )
+        navigation_layout = QHBoxLayout(navigation)
 
         navigation_layout.setContentsMargins(
             0, 0, 0, 0
@@ -351,28 +331,19 @@ class DashboardWindow(QWidget):
                 "navigationButton"
             )
 
-            button.setFixedSize(
-                125, 82
-            )
+            button.setFixedSize(125, 82)
 
             button.setCursor(
                 Qt.CursorShape.PointingHandCursor
             )
 
-            navigation_layout.addWidget(
-                button
-            )
+            navigation_layout.addWidget(button)
 
         right = QWidget()
-
         right.setFixedWidth(290)
 
         right_layout = QHBoxLayout(right)
-
-        right_layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        right_layout.setContentsMargins(0, 0, 0, 0)
         right_layout.setSpacing(0)
 
         right_layout.addStretch()
@@ -407,24 +378,17 @@ class DashboardWindow(QWidget):
         brand = QWidget()
 
         layout = QHBoxLayout(brand)
-
-        layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
+        layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(10)
 
         logo = QLabel()
-
         logo.setFixedSize(68, 68)
 
         logo.setAlignment(
             Qt.AlignmentFlag.AlignCenter
         )
 
-        pixmap = QPixmap(
-            str(LOGO_PATH)
-        )
+        pixmap = QPixmap(str(LOGO_PATH))
 
         if not pixmap.isNull():
             image = pixmap.toImage()
@@ -435,9 +399,7 @@ class DashboardWindow(QWidget):
                 if not alpha.isNull():
                     region = QRegion(alpha)
 
-                    visible_bounds = (
-                        region.boundingRect()
-                    )
+                    visible_bounds = region.boundingRect()
 
                     if not visible_bounds.isEmpty():
                         pixmap = pixmap.copy(
@@ -454,7 +416,6 @@ class DashboardWindow(QWidget):
             )
 
         information = QVBoxLayout()
-
         information.setSpacing(3)
 
         name = QLabel(
@@ -462,9 +423,7 @@ class DashboardWindow(QWidget):
             'Track</span>'
         )
 
-        name.setObjectName(
-            "dashboardBrand"
-        )
+        name.setObjectName("dashboardBrand")
 
         college = create_label(
             "COLLEGE OF COMPUTING EDUCATION",
@@ -475,7 +434,6 @@ class DashboardWindow(QWidget):
         information.addWidget(college)
 
         layout.addWidget(logo)
-
         layout.addLayout(information)
 
         return brand
@@ -489,60 +447,38 @@ class DashboardWindow(QWidget):
             self.profile_button
         )
 
-        layout.setContentsMargins(
-            9, 5, 9, 5
-        )
-
+        layout.setContentsMargins(9, 5, 9, 5)
         layout.setSpacing(10)
 
-        first_name = self.student["first_name"]
-        last_name = self.student["last_name"]
-
-        initials = (
-            first_name[:1] + last_name[:1]
-        ).upper()
-
-        avatar = create_label(
-            initials,
+        self.header_avatar = create_label(
+            "",
             "studentAvatar",
             Qt.AlignmentFlag.AlignCenter
         )
 
-        avatar.setFixedSize(42, 42)
+        self.header_avatar.setFixedSize(42, 42)
 
-        name = create_label(
-            f"{first_name} {last_name}",
+        self.header_name = create_label(
+            "",
             "headerStudentName"
         )
 
-        name.setMaximumWidth(170)
+        self.header_name.setMaximumWidth(170)
 
-        name.setToolTip(
-            f"{first_name} {last_name}"
-        )
-
-        program = create_label(
-            self.short_program(
-                self.student["program"]
-            ),
+        self.header_program = create_label(
+            "",
             "headerStudentProgram"
         )
 
-        program.setMaximumWidth(170)
-
-        program.setToolTip(
-            self.student["program"]
-        )
+        self.header_program.setMaximumWidth(170)
 
         information = QVBoxLayout()
-
         information.setSpacing(3)
 
-        information.addWidget(name)
-        information.addWidget(program)
+        information.addWidget(self.header_name)
+        information.addWidget(self.header_program)
 
         chevron = QLabel()
-
         chevron.setFixedSize(16, 16)
 
         chevron.setAlignment(
@@ -567,9 +503,9 @@ class DashboardWindow(QWidget):
             chevron.setText("⌄")
 
         for widget in [
-            avatar,
-            name,
-            program,
+            self.header_avatar,
+            self.header_name,
+            self.header_program,
             chevron
         ]:
             widget.setAttribute(
@@ -577,9 +513,11 @@ class DashboardWindow(QWidget):
                 True
             )
 
-        layout.addWidget(avatar)
+        layout.addWidget(self.header_avatar)
         layout.addLayout(information)
         layout.addWidget(chevron)
+
+        self.refresh_profile_header()
 
         self.profile_menu = QMenu(self)
 
@@ -589,32 +527,30 @@ class DashboardWindow(QWidget):
 
         self.profile_menu.setMinimumWidth(220)
 
-        self.profile_action = (
-            self.profile_menu.addAction(
-                "My Profile"
-            )
+        self.profile_action = self.profile_menu.addAction(
+            "My Profile"
         )
 
-        self.edit_profile_action = (
-            self.profile_menu.addAction(
-                "Edit Profile"
-            )
+        self.edit_profile_action = self.profile_menu.addAction(
+            "Edit Profile"
         )
 
-        self.password_action = (
-            self.profile_menu.addAction(
-                "Change Password"
-            )
+        self.password_action = self.profile_menu.addAction(
+            "Change Password"
         )
 
         self.profile_action.setEnabled(True)
 
-        self.edit_profile_action.setEnabled(False)
+        self.edit_profile_action.setEnabled(True)
 
         self.password_action.setEnabled(False)
 
         self.profile_action.triggered.connect(
             self.show_student_profile
+        )
+
+        self.edit_profile_action.triggered.connect(
+            self.show_edit_profile
         )
 
         self.profile_menu.addSeparator()
@@ -633,13 +569,91 @@ class DashboardWindow(QWidget):
 
         return self.profile_button
 
+    def refresh_profile_header(self):
+        first_name = self.student["first_name"]
+
+        last_name = self.student["last_name"]
+
+        full_name = f"{first_name} {last_name}"
+
+        initials = (
+            first_name[:1] + last_name[:1]
+        ).upper()
+
+        self.header_avatar.setText(initials)
+
+        self.header_name.setText(full_name)
+
+        self.header_name.setToolTip(full_name)
+
+        self.header_program.setText(
+            self.short_program(
+                self.student["program"]
+            )
+        )
+
+        self.header_program.setToolTip(
+            self.student["program"]
+        )
+
+    def apply_profile_changes(self, updated_student):
+        self.student.update(updated_student)
+
+        self.applications_page.student = self.student
+
+        window = self.window()
+
+        current_student = getattr(
+            window,
+            "current_student",
+            None
+        )
+
+        if isinstance(current_student, dict):
+            current_student.update(updated_student)
+
+        self.refresh_profile_header()
+
     def show_student_profile(self):
         dialog = StudentProfileDialog(
             self.student,
             self
         )
 
+        dialog.profile_updated.connect(
+            self.apply_profile_changes
+        )
+
         dialog.exec()
+
+    def show_edit_profile(self):
+        try:
+            student = get_student_profile(
+                self.student["id"]
+            )
+
+        except sqlite3.Error:
+            student = None
+
+        if student is None:
+            QMessageBox.warning(
+                self,
+                "Profile Error",
+                "Unable to retrieve your student profile."
+            )
+
+            return
+
+        dialog = EditProfileDialog(
+            student,
+            self
+        )
+
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            if dialog.updated_student is not None:
+                self.apply_profile_changes(
+                    dialog.updated_student
+                )
 
     def show_profile_menu(self):
         position = (
@@ -680,9 +694,7 @@ class DashboardWindow(QWidget):
                 "BS Entertainment & Multimedia"
         }
 
-        return programs.get(
-            program, program
-        )
+        return programs.get(program, program)
 
     def create_overview_page(self):
         self.scroll_area = QScrollArea()
@@ -703,9 +715,7 @@ class DashboardWindow(QWidget):
 
         content = CampusBackground()
 
-        self.overview_layout = QVBoxLayout(
-            content
-        )
+        self.overview_layout = QVBoxLayout(content)
 
         self.overview_layout.setContentsMargins(
             64, 18, 64, 22
@@ -731,9 +741,7 @@ class DashboardWindow(QWidget):
             1
         )
 
-        self.overview_layout.addLayout(
-            summary
-        )
+        self.overview_layout.addLayout(summary)
 
         self.overview_layout.addWidget(
             self.create_recent_applications()
@@ -748,10 +756,7 @@ class DashboardWindow(QWidget):
     def create_welcome_section(self):
         panel = QFrame()
 
-        panel.setObjectName(
-            "welcomeSection"
-        )
-
+        panel.setObjectName("welcomeSection")
         panel.setFixedHeight(180)
 
         outer_layout = QHBoxLayout(panel)
@@ -764,18 +769,12 @@ class DashboardWindow(QWidget):
 
         overlay = QFrame()
 
-        overlay.setObjectName(
-            "welcomeOverlay"
-        )
+        overlay.setObjectName("welcomeOverlay")
 
         overlay.setMaximumWidth(780)
 
         layout = QVBoxLayout(overlay)
-
-        layout.setContentsMargins(
-            24, 10, 24, 10
-        )
-
+        layout.setContentsMargins(24, 10, 24, 10)
         layout.setSpacing(6)
 
         university = create_label(
@@ -789,9 +788,7 @@ class DashboardWindow(QWidget):
             '.</span>'
         )
 
-        title.setObjectName(
-            "heroTitle"
-        )
+        title.setObjectName("heroTitle")
 
         title.setAlignment(
             Qt.AlignmentFlag.AlignCenter
@@ -805,10 +802,7 @@ class DashboardWindow(QWidget):
 
         accent = QFrame()
 
-        accent.setObjectName(
-            "headingAccent"
-        )
-
+        accent.setObjectName("headingAccent")
         accent.setFixedSize(48, 4)
 
         description = create_label(
@@ -839,9 +833,7 @@ class DashboardWindow(QWidget):
 
         outer_layout.addStretch()
 
-        outer_layout.addWidget(
-            overlay, 1
-        )
+        outer_layout.addWidget(overlay, 1)
 
         outer_layout.addStretch()
 
@@ -850,9 +842,7 @@ class DashboardWindow(QWidget):
     def create_section(self, eyebrow, title):
         panel = QFrame()
 
-        panel.setObjectName(
-            "dashboardCard"
-        )
+        panel.setObjectName("dashboardCard")
 
         layout = QVBoxLayout(panel)
 
@@ -876,9 +866,7 @@ class DashboardWindow(QWidget):
             )
         )
 
-        layout.addWidget(
-            create_separator()
-        )
+        layout.addWidget(create_separator())
 
         return panel, layout
 
@@ -899,7 +887,6 @@ class DashboardWindow(QWidget):
         statistics.setSpacing(20)
 
         total_layout = QVBoxLayout()
-
         total_layout.setSpacing(4)
 
         total_layout.addStretch()
@@ -970,9 +957,7 @@ class DashboardWindow(QWidget):
             )
 
             row.addWidget(name)
-
             row.addStretch()
-
             row.addWidget(count)
 
             statuses.addLayout(row)
@@ -983,9 +968,7 @@ class DashboardWindow(QWidget):
             statuses, 3
         )
 
-        layout.addLayout(
-            statistics, 1
-        )
+        layout.addLayout(statistics, 1)
 
         return panel
 
@@ -1007,10 +990,7 @@ class DashboardWindow(QWidget):
 
         calendar = QFrame()
 
-        calendar.setObjectName(
-            "calendarPanel"
-        )
-
+        calendar.setObjectName("calendarPanel")
         calendar.setFixedSize(104, 112)
 
         calendar_layout = QVBoxLayout(calendar)
@@ -1053,7 +1033,6 @@ class DashboardWindow(QWidget):
         )
 
         details = QVBoxLayout()
-
         details.setSpacing(7)
 
         self.interview_title = create_label(
@@ -1070,45 +1049,30 @@ class DashboardWindow(QWidget):
 
         details.addStretch()
 
-        details.addWidget(
-            self.interview_title
-        )
+        details.addWidget(self.interview_title)
 
-        details.addWidget(
-            self.interview_description
-        )
+        details.addWidget(self.interview_description)
 
         details.addStretch()
 
-        content.addLayout(
-            details, 1
-        )
+        content.addLayout(details, 1)
 
-        layout.addLayout(
-            content, 1
-        )
+        layout.addLayout(content, 1)
 
         return panel
 
     def create_recent_applications(self):
         panel = QFrame()
 
-        panel.setObjectName(
-            "dashboardCard"
-        )
+        panel.setObjectName("dashboardCard")
 
         layout = QVBoxLayout(panel)
-
-        layout.setContentsMargins(
-            24, 18, 24, 16
-        )
-
+        layout.setContentsMargins(24, 18, 24, 16)
         layout.setSpacing(12)
 
         header = QHBoxLayout()
 
         information = QVBoxLayout()
-
         information.setSpacing(5)
 
         information.addWidget(
@@ -1133,7 +1097,6 @@ class DashboardWindow(QWidget):
         self.view_all_button.setMinimumHeight(35)
 
         header.addLayout(information)
-
         header.addStretch()
 
         header.addWidget(
@@ -1143,9 +1106,7 @@ class DashboardWindow(QWidget):
 
         layout.addLayout(header)
 
-        self.applications_table = (
-            RecentApplicationsTable()
-        )
+        self.applications_table = RecentApplicationsTable()
 
         layout.addWidget(
             self.applications_table
@@ -1192,18 +1153,14 @@ class DashboardWindow(QWidget):
 
         layout.addWidget(self.empty_state)
 
-        layout.addWidget(
-            create_separator()
-        )
+        layout.addWidget(create_separator())
 
         self.recent_count = create_label(
             "Showing 0 recent applications",
             "recordsCaption"
         )
 
-        layout.addWidget(
-            self.recent_count
-        )
+        layout.addWidget(self.recent_count)
 
         return panel
 
@@ -1211,11 +1168,7 @@ class DashboardWindow(QWidget):
         container = QWidget()
 
         layout = QHBoxLayout(container)
-
-        layout.setContentsMargins(
-            12, 5, 10, 5
-        )
-
+        layout.setContentsMargins(12, 5, 10, 5)
         layout.setSpacing(12)
 
         logo = create_company_logo(
@@ -1240,10 +1193,7 @@ class DashboardWindow(QWidget):
         container = QWidget()
 
         layout = QHBoxLayout(container)
-
-        layout.setContentsMargins(
-            6, 5, 6, 5
-        )
+        layout.setContentsMargins(6, 5, 6, 5)
 
         button = create_button(
             "View",
@@ -1251,7 +1201,6 @@ class DashboardWindow(QWidget):
         )
 
         button.setMaximumWidth(88)
-
         button.setMinimumHeight(32)
 
         button.clicked.connect(
@@ -1277,10 +1226,8 @@ class DashboardWindow(QWidget):
 
     def refresh_overview(self):
         try:
-            applications = (
-                get_student_applications(
-                    self.student["id"]
-                )
+            applications = get_student_applications(
+                self.student["id"]
             )
 
         except sqlite3.Error:
@@ -1290,7 +1237,6 @@ class DashboardWindow(QWidget):
                 label.setText("–")
 
             self.applications_table.setRowCount(0)
-
             self.applications_table.setFixedHeight(42)
 
             self.empty_state.hide()
@@ -1328,9 +1274,7 @@ class DashboardWindow(QWidget):
             self.applications_table.setCellWidget(
                 row,
                 0,
-                self.create_company_cell(
-                    application
-                )
+                self.create_company_cell(application)
             )
 
             position = create_label(
@@ -1367,9 +1311,7 @@ class DashboardWindow(QWidget):
             self.applications_table.setCellWidget(
                 row,
                 4,
-                self.create_action_cell(
-                    application
-                )
+                self.create_action_cell(application)
             )
 
             self.applications_table.setRowHeight(
@@ -1382,9 +1324,7 @@ class DashboardWindow(QWidget):
 
         self.applications_table.adjust_columns()
 
-        self.empty_state.setVisible(
-            total == 0
-        )
+        self.empty_state.setVisible(total == 0)
 
         if total == 1:
             self.recent_count.setText(
@@ -1406,9 +1346,7 @@ class DashboardWindow(QWidget):
             )
 
             button.style().unpolish(button)
-
             button.style().polish(button)
-
             button.update()
 
     def show_overview(self):

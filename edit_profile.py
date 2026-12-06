@@ -1,0 +1,609 @@
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import (
+    QWidget,
+    QDialog,
+    QFrame,
+    QLineEdit,
+    QComboBox,
+    QTextEdit,
+    QVBoxLayout,
+    QHBoxLayout,
+    QGridLayout,
+    QScrollArea,
+    QMessageBox
+)
+
+from profile_updates import (
+    PROGRAMS,
+    YEAR_LEVELS,
+    update_student_profile
+)
+
+from ui_theme import (
+    create_label,
+    create_button,
+    create_separator,
+    load_stylesheet,
+    set_window_icon
+)
+
+
+class EditProfileDialog(QDialog):
+    def __init__(self, student, parent=None):
+        super().__init__(parent)
+
+        self.student = student
+        self.updated_student = None
+
+        self.setObjectName("editProfileDialog")
+
+        self.setWindowTitle(
+            "InternTrack | Edit Profile"
+        )
+
+        self.resize(780, 760)
+        self.setMinimumSize(580, 480)
+
+        set_window_icon(self)
+
+        main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
+
+        self.scroll_area = QScrollArea()
+        self.scroll_area.setWidgetResizable(True)
+
+        self.scroll_area.setFrameShape(
+            QFrame.Shape.NoFrame
+        )
+
+        self.scroll_area.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+
+        content = QWidget()
+        content.setObjectName("editProfileContent")
+
+        layout = QVBoxLayout(content)
+        layout.setContentsMargins(26, 24, 26, 24)
+        layout.setSpacing(16)
+
+        layout.addWidget(
+            self.create_header()
+        )
+
+        layout.addWidget(
+            self.create_personal_information()
+        )
+
+        layout.addWidget(
+            self.create_academic_information()
+        )
+
+        layout.addWidget(
+            self.create_professional_information()
+        )
+
+        layout.addStretch()
+
+        self.scroll_area.setWidget(content)
+
+        main_layout.addWidget(
+            self.scroll_area, 1
+        )
+
+        main_layout.addWidget(
+            self.create_footer()
+        )
+
+        self.setStyleSheet(
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("profile.qss")
+        )
+
+        self.populate_fields()
+
+    def create_header(self):
+        panel = QFrame()
+
+        panel.setObjectName("profileHeader")
+
+        layout = QHBoxLayout(panel)
+        layout.setContentsMargins(24, 22, 24, 22)
+        layout.setSpacing(20)
+
+        initials = (
+            self.student["first_name"][:1]
+            + self.student["last_name"][:1]
+        ).upper()
+
+        avatar = create_label(
+            initials,
+            "profileAvatar",
+            Qt.AlignmentFlag.AlignCenter
+        )
+
+        avatar.setFixedSize(84, 84)
+
+        information = QVBoxLayout()
+        information.setSpacing(7)
+
+        information.addWidget(
+            create_label(
+                "ACCOUNT SETTINGS",
+                "profileEyebrow"
+            )
+        )
+
+        information.addWidget(
+            create_label(
+                "Edit Profile",
+                "profileName"
+            )
+        )
+
+        information.addWidget(
+            create_label(
+                "Manage your personal, academic, "
+                "and professional information.",
+                "profileSubtitle",
+                word_wrap=True
+            )
+        )
+
+        layout.addWidget(avatar)
+        layout.addLayout(information, 1)
+
+        return panel
+
+    def create_section(self, title):
+        panel = QFrame()
+
+        panel.setObjectName("profileSection")
+
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(22, 18, 22, 20)
+        layout.setSpacing(14)
+
+        layout.addWidget(
+            create_label(
+                title,
+                "profileSectionTitle"
+            )
+        )
+
+        layout.addWidget(create_separator())
+
+        return panel, layout
+
+    def create_field(self, title, widget):
+        container = QWidget()
+
+        layout = QVBoxLayout(container)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(6)
+
+        label = create_label(
+            title,
+            "editProfileFieldLabel"
+        )
+
+        label.setBuddy(widget)
+
+        layout.addWidget(label)
+        layout.addWidget(widget)
+
+        return container
+
+    def create_personal_information(self):
+        panel, layout = self.create_section(
+            "Personal Information"
+        )
+
+        self.first_name_input = QLineEdit()
+        self.first_name_input.setMaxLength(80)
+
+        self.last_name_input = QLineEdit()
+        self.last_name_input.setMaxLength(80)
+
+        self.student_id_input = QLineEdit()
+        self.student_id_input.setReadOnly(True)
+
+        self.email_input = QLineEdit()
+        self.email_input.setReadOnly(True)
+
+        self.contact_input = QLineEdit()
+        self.contact_input.setMaxLength(25)
+
+        self.contact_input.setPlaceholderText(
+            "09XXXXXXXXX"
+        )
+
+        fields = [
+            (
+                "First Name *",
+                self.first_name_input
+            ),
+            (
+                "Last Name *",
+                self.last_name_input
+            ),
+            (
+                "Student ID",
+                self.student_id_input
+            ),
+            (
+                "University Email",
+                self.email_input
+            )
+        ]
+
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(18)
+        grid.setVerticalSpacing(14)
+
+        for index, (title, widget) in enumerate(fields):
+            grid.addWidget(
+                self.create_field(title, widget),
+                index // 2,
+                index % 2
+            )
+
+        grid.setColumnStretch(0, 1)
+        grid.setColumnStretch(1, 1)
+
+        layout.addLayout(grid)
+
+        layout.addWidget(
+            self.create_field(
+                "Contact Number (Optional)",
+                self.contact_input
+            )
+        )
+
+        layout.addWidget(
+            create_label(
+                "Student ID and university email "
+                "cannot be changed here.",
+                "profileHelperText",
+                word_wrap=True
+            )
+        )
+
+        return panel
+
+    def create_academic_information(self):
+        panel, layout = self.create_section(
+            "Academic Information"
+        )
+
+        self.program_input = QComboBox()
+
+        self.program_input.addItems(PROGRAMS)
+
+        self.program_input.setPlaceholderText(
+            "Select academic program"
+        )
+
+        self.year_input = QComboBox()
+
+        self.year_input.addItems(YEAR_LEVELS)
+
+        self.year_input.setPlaceholderText(
+            "Select year level"
+        )
+
+        layout.addWidget(
+            self.create_field(
+                "Academic Program *",
+                self.program_input
+            )
+        )
+
+        layout.addWidget(
+            self.create_field(
+                "Year Level *",
+                self.year_input
+            )
+        )
+
+        return panel
+
+    def create_professional_information(self):
+        panel, layout = self.create_section(
+            "Professional Information"
+        )
+
+        self.skills_input = QTextEdit()
+
+        self.skills_input.setAcceptRichText(False)
+
+        self.skills_input.setFixedHeight(95)
+
+        self.skills_input.setPlaceholderText(
+            "Example: Python, Java, HTML, CSS, SQLite"
+        )
+
+        layout.addWidget(
+            self.create_field(
+                "Technical Skills (Optional)",
+                self.skills_input
+            )
+        )
+
+        self.skills_counter = create_label(
+            "0 / 1000 characters",
+            "profileCharacterCounter",
+            Qt.AlignmentFlag.AlignRight
+        )
+
+        layout.addWidget(self.skills_counter)
+
+        self.about_input = QTextEdit()
+
+        self.about_input.setAcceptRichText(False)
+
+        self.about_input.setFixedHeight(120)
+
+        self.about_input.setPlaceholderText(
+            "Write a brief introduction about yourself..."
+        )
+
+        layout.addWidget(
+            self.create_field(
+                "About Me (Optional)",
+                self.about_input
+            )
+        )
+
+        self.about_counter = create_label(
+            "0 / 2000 characters",
+            "profileCharacterCounter",
+            Qt.AlignmentFlag.AlignRight
+        )
+
+        layout.addWidget(self.about_counter)
+
+        self.skills_input.textChanged.connect(
+            self.update_character_counts
+        )
+
+        self.about_input.textChanged.connect(
+            self.update_character_counts
+        )
+
+        return panel
+
+    def update_character_counts(self):
+        skills_length = len(
+            self.skills_input.toPlainText()
+        )
+
+        about_length = len(
+            self.about_input.toPlainText()
+        )
+
+        self.skills_counter.setText(
+            f"{skills_length} / 1000 characters"
+        )
+
+        self.about_counter.setText(
+            f"{about_length} / 2000 characters"
+        )
+
+        self.skills_counter.setStyleSheet(
+            "color: #B4232D;"
+            if skills_length > 1000
+            else "color: #676C76;"
+        )
+
+        self.about_counter.setStyleSheet(
+            "color: #B4232D;"
+            if about_length > 2000
+            else "color: #676C76;"
+        )
+
+    def populate_fields(self):
+        self.first_name_input.setText(
+            self.student["first_name"]
+        )
+
+        self.last_name_input.setText(
+            self.student["last_name"]
+        )
+
+        self.student_id_input.setText(
+            self.student["student_id"]
+        )
+
+        self.email_input.setText(
+            self.student["email"]
+        )
+
+        self.contact_input.setText(
+            self.student.get("contact_number") or ""
+        )
+
+        self.program_input.setCurrentIndex(
+            self.program_input.findText(
+                self.student["program"]
+            )
+        )
+
+        self.year_input.setCurrentIndex(
+            self.year_input.findText(
+                self.student["year_level"]
+            )
+        )
+
+        self.skills_input.setPlainText(
+            self.student.get("technical_skills") or ""
+        )
+
+        self.about_input.setPlainText(
+            self.student.get("about_me") or ""
+        )
+
+        self.student_id_input.setCursorPosition(0)
+
+        self.email_input.setCursorPosition(0)
+
+        self.update_character_counts()
+
+    def create_footer(self):
+        footer = QFrame()
+
+        footer.setObjectName("profileFooter")
+
+        layout = QHBoxLayout(footer)
+        layout.setContentsMargins(26, 12, 26, 12)
+        layout.setSpacing(10)
+
+        layout.addWidget(
+            create_label(
+                "* Required fields",
+                "profileFooterLabel"
+            )
+        )
+
+        layout.addStretch()
+
+        cancel_button = create_button(
+            "Cancel",
+            "outlineButton",
+            self.reject
+        )
+
+        cancel_button.setMinimumWidth(90)
+
+        self.save_button = create_button(
+            "Save Changes",
+            "primaryButton",
+            self.save_changes
+        )
+
+        self.save_button.setMinimumWidth(135)
+
+        layout.addWidget(cancel_button)
+        layout.addWidget(self.save_button)
+
+        return footer
+
+    def get_form_data(self):
+        return {
+            "first_name":
+                self.first_name_input.text().strip(),
+
+            "last_name":
+                self.last_name_input.text().strip(),
+
+            "program":
+                self.program_input.currentText(),
+
+            "year_level":
+                self.year_input.currentText(),
+
+            "contact_number":
+                self.contact_input.text().strip(),
+
+            "technical_skills":
+                self.skills_input.toPlainText().strip(),
+
+            "about_me":
+                self.about_input.toPlainText().strip()
+        }
+
+    def save_changes(self):
+        data = self.get_form_data()
+
+        if not data["first_name"] or not data["last_name"]:
+            QMessageBox.warning(
+                self,
+                "Incomplete Profile",
+                "First name and last name are required."
+            )
+
+            return
+
+        if not data["program"] or not data["year_level"]:
+            QMessageBox.warning(
+                self,
+                "Incomplete Profile",
+                "Please select your program and year level."
+            )
+
+            return
+
+        if len(data["technical_skills"]) > 1000:
+            QMessageBox.warning(
+                self,
+                "Character Limit Exceeded",
+                "Technical skills cannot exceed 1000 characters."
+            )
+
+            return
+
+        if len(data["about_me"]) > 2000:
+            QMessageBox.warning(
+                self,
+                "Character Limit Exceeded",
+                "About Me cannot exceed 2000 characters."
+            )
+
+            return
+
+        has_changes = any(
+            str(self.student.get(key) or "").strip() != value
+            for key, value in data.items()
+        )
+
+        if not has_changes:
+            QMessageBox.information(
+                self,
+                "No Changes",
+                "You have not made any changes to your profile."
+            )
+
+            return
+
+        confirmation = QMessageBox.question(
+            self,
+            "Confirm Profile Update",
+            "Are you sure you want to save these changes?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if confirmation != QMessageBox.StandardButton.Yes:
+            return
+
+        self.save_button.setEnabled(False)
+
+        success, message = update_student_profile(
+            student_id=self.student["id"],
+            **data
+        )
+
+        if success:
+            self.updated_student = {
+                **self.student,
+                **data
+            }
+
+            QMessageBox.information(
+                self,
+                "Profile Updated",
+                message
+            )
+
+            self.accept()
+
+        else:
+            QMessageBox.warning(
+                self,
+                "Unable to Update Profile",
+                message
+            )
+
+            self.save_button.setEnabled(True)

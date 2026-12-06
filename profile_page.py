@@ -1,6 +1,6 @@
 import sqlite3
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import (
     QWidget,
     QDialog,
@@ -12,6 +12,7 @@ from PyQt6.QtWidgets import (
 )
 
 from database import get_connection
+from edit_profile import EditProfileDialog
 
 from ui_theme import (
     create_label,
@@ -50,6 +51,8 @@ def get_student_profile(student_id):
 
 
 class StudentProfileDialog(QDialog):
+    profile_updated = pyqtSignal(dict)
+
     def __init__(self, student, parent=None):
         super().__init__(parent)
 
@@ -66,9 +69,13 @@ class StudentProfileDialog(QDialog):
 
         set_window_icon(self)
 
-        main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(0, 0, 0, 0)
-        main_layout.setSpacing(0)
+        self.main_layout = QVBoxLayout(self)
+
+        self.main_layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        self.main_layout.setSpacing(0)
 
         try:
             self.student = get_student_profile(
@@ -78,12 +85,17 @@ class StudentProfileDialog(QDialog):
         except sqlite3.Error:
             self.student = None
 
+        self.setStyleSheet(
+            load_stylesheet("dashboard.qss")
+            + load_stylesheet("profile.qss")
+        )
+
         if self.student is None:
-            main_layout.setContentsMargins(
+            self.main_layout.setContentsMargins(
                 24, 24, 24, 24
             )
 
-            main_layout.addWidget(
+            self.main_layout.addWidget(
                 create_label(
                     "Unable to retrieve your student profile.",
                     "profileSectionTitle",
@@ -91,17 +103,12 @@ class StudentProfileDialog(QDialog):
                 )
             )
 
-            main_layout.addWidget(
+            self.main_layout.addWidget(
                 create_button(
                     "Close",
                     "outlineButton",
                     self.reject
                 )
-            )
-
-            self.setStyleSheet(
-                load_stylesheet("dashboard.qss")
-                + load_stylesheet("profile.qss")
             )
 
             return
@@ -117,6 +124,22 @@ class StudentProfileDialog(QDialog):
         self.scroll_area.setHorizontalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
+
+        self.main_layout.addWidget(
+            self.scroll_area, 1
+        )
+
+        self.main_layout.addWidget(
+            self.create_footer()
+        )
+
+        self.refresh_profile()
+
+    def refresh_profile(self):
+        old_content = self.scroll_area.takeWidget()
+
+        if old_content is not None:
+            old_content.deleteLater()
 
         content = QWidget()
 
@@ -145,19 +168,6 @@ class StudentProfileDialog(QDialog):
         layout.addStretch()
 
         self.scroll_area.setWidget(content)
-
-        main_layout.addWidget(
-            self.scroll_area, 1
-        )
-
-        main_layout.addWidget(
-            self.create_footer()
-        )
-
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("profile.qss")
-        )
 
     def full_name(self):
         return (
@@ -270,9 +280,7 @@ class StudentProfileDialog(QDialog):
             )
         )
 
-        layout.addWidget(
-            create_separator()
-        )
+        layout.addWidget(create_separator())
 
         return panel, layout
 
@@ -398,9 +406,7 @@ class StudentProfileDialog(QDialog):
             )
         )
 
-        layout.addWidget(
-            create_separator()
-        )
+        layout.addWidget(create_separator())
 
         layout.addWidget(
             self.create_field(
@@ -439,18 +445,29 @@ class StudentProfileDialog(QDialog):
 
         self.edit_button = create_button(
             "Edit Profile",
-            "primaryButton"
+            "primaryButton",
+            self.open_edit_profile
         )
 
         self.edit_button.setMinimumWidth(120)
-
-        self.edit_button.setEnabled(False)
-
-        self.edit_button.setToolTip(
-            "Profile editing will be available in the next update."
-        )
 
         layout.addWidget(close_button)
         layout.addWidget(self.edit_button)
 
         return footer
+
+    def open_edit_profile(self):
+        dialog = EditProfileDialog(
+            self.student,
+            self
+        )
+
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            if dialog.updated_student is not None:
+                self.student = dialog.updated_student
+
+                self.refresh_profile()
+
+                self.profile_updated.emit(
+                    self.student
+                )
