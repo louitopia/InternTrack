@@ -1,5 +1,11 @@
 import sqlite3
 
+from ui_theme import (
+    apply_stylesheets,
+    is_dark_mode,
+    toggle_theme
+)
+
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QPixmap, QRegion
 from PyQt6.QtWidgets import (
@@ -263,8 +269,9 @@ class DashboardWindow(QWidget):
             self.show_internships
         )
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss"
         )
 
         self.show_overview()
@@ -479,6 +486,7 @@ class DashboardWindow(QWidget):
         information.addWidget(self.header_program)
 
         chevron = QLabel()
+        self.theme_chevron = chevron
         chevron.setFixedSize(16, 16)
 
         chevron.setAlignment(
@@ -486,7 +494,13 @@ class DashboardWindow(QWidget):
         )
 
         pixmap = QPixmap(
-            str(ASSETS_DIR / "chevron_down.svg")
+            str(
+                ASSETS_DIR / (
+                    "chevron_dark.svg"
+                    if is_dark_mode()
+                    else "chevron_down.svg"
+                )
+            )
         )
 
         if not pixmap.isNull():
@@ -555,6 +569,18 @@ class DashboardWindow(QWidget):
 
         self.profile_menu.addSeparator()
 
+        self.theme_action = self.profile_menu.addAction(
+            "Switch to Light Mode"
+            if is_dark_mode()
+            else "Switch to Dark Mode"
+        )
+
+        self.theme_action.triggered.connect(
+            self.switch_theme
+        )
+
+        self.profile_menu.addSeparator()
+
         logout = self.profile_menu.addAction(
             "Logout"
         )
@@ -568,6 +594,35 @@ class DashboardWindow(QWidget):
         )
 
         return self.profile_button
+
+    def switch_theme(self):
+        toggle_theme()
+
+        self.theme_action.setText(
+            "Switch to Light Mode"
+            if is_dark_mode()
+            else "Switch to Dark Mode"
+        )
+
+        icon_path = ASSETS_DIR / (
+            "chevron_dark.svg"
+            if is_dark_mode()
+            else "chevron_down.svg"
+        )
+
+        pixmap = QPixmap(str(icon_path))
+
+        if not pixmap.isNull():
+            self.theme_chevron.setPixmap(
+                pixmap.scaled(
+                    14,
+                    14,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+            )
+
+        self.update()
 
     def refresh_profile_header(self):
         first_name = self.student["first_name"]
