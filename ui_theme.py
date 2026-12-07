@@ -1,8 +1,10 @@
 from pathlib import Path
+from weakref import WeakKeyDictionary
 
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QPixmap, QPainter, QColor, QIcon
+from PyQt6.QtCore import Qt, QSettings
+from PyQt6.QtGui import QPixmap, QPainter, QColor, QIcon, QPalette
 from PyQt6.QtWidgets import (
+    QApplication,
     QWidget,
     QLabel,
     QFrame,
@@ -35,14 +37,144 @@ STATUS_COLORS = {
 }
 
 
-def load_stylesheet(filename):
-    stylesheet = (
-        BASE_DIR / filename
-    ).read_text(encoding="utf-8")
+_theme = "light"
+_themed_widgets = WeakKeyDictionary()
+_light_palette = None
 
-    return stylesheet.replace(
+
+def is_dark_mode():
+    return _theme == "dark"
+
+
+def theme_settings():
+    return QSettings("InternTrack", "InternTrack")
+
+
+def load_stylesheet(filename):
+    path = BASE_DIR / filename
+
+    if is_dark_mode():
+        dark_path = path.with_name(
+            path.stem + "_dark" + path.suffix
+        )
+
+        if dark_path.exists():
+            path = dark_path
+
+    return path.read_text(
+        encoding="utf-8"
+    ).replace(
         "assets/",
         ASSETS_DIR.as_posix() + "/"
+    )
+
+
+def apply_stylesheets(widget, *filenames):
+    _themed_widgets[widget] = filenames
+
+    widget.setStyleSheet(
+        "\n".join(
+            load_stylesheet(filename)
+            for filename in filenames
+        )
+    )
+
+
+def set_theme(mode):
+    global _theme, _light_palette
+
+    app = QApplication.instance()
+
+    if app is None:
+        return
+
+    if _light_palette is None:
+        _light_palette = QPalette(
+            app.palette()
+        )
+
+    _theme = "dark" if mode == "dark" else "light"
+
+    theme_settings().setValue(
+        "appearance",
+        _theme
+    )
+
+    palette = QPalette(_light_palette)
+
+    if is_dark_mode():
+        colors = {
+            "Window": "#20242C",
+            "WindowText": "#F1F3F6",
+            "Base": "#20242C",
+            "AlternateBase": "#292F39",
+            "Text": "#F1F3F6",
+            "Button": "#292F39",
+            "ButtonText": "#F1F3F6",
+            "Highlight": "#F5C518",
+            "HighlightedText": "#191B20",
+            "ToolTipBase": "#292F39",
+            "ToolTipText": "#F1F3F6",
+            "PlaceholderText": "#ADB8C8"
+        }
+
+        for role, color in colors.items():
+            palette.setColor(
+                getattr(QPalette.ColorRole, role),
+                QColor(color)
+            )
+
+        disabled_roles = (
+            QPalette.ColorRole.Text,
+            QPalette.ColorRole.WindowText,
+            QPalette.ColorRole.ButtonText
+        )
+
+        for role in disabled_roles:
+            palette.setColor(
+                QPalette.ColorGroup.Disabled,
+                role,
+                QColor("#8993A3")
+            )
+
+    app.setPalette(palette)
+
+    for widget, files in list(
+        _themed_widgets.items()
+    ):
+        try:
+            widget.setStyleSheet(
+                "\n".join(
+                    load_stylesheet(filename)
+                    for filename in files
+                )
+            )
+
+            widget.update()
+
+        except RuntimeError:
+            _themed_widgets.pop(
+                widget,
+                None
+            )
+
+    for widget in app.allWidgets():
+        if isinstance(widget, CampusBackground):
+            widget.update()
+
+
+def initialize_theme():
+    saved_theme = theme_settings().value(
+        "appearance",
+        "light"
+    )
+
+    set_theme(saved_theme)
+
+
+def toggle_theme():
+    set_theme(
+        "light" if is_dark_mode() else "dark"
     )
 
 
@@ -108,7 +240,8 @@ def create_status_dot(status, size=10):
     dot.setFixedSize(size, size)
 
     color = STATUS_COLORS.get(
-        status, "#888888"
+        status,
+        "#888888"
     )
 
     dot.setStyleSheet(
@@ -197,9 +330,15 @@ class CampusBackground(QWidget):
             QPainter.RenderHint.SmoothPixmapTransform
         )
 
+        background_color = (
+            "#14171D"
+            if is_dark_mode()
+            else BACKGROUND_COLOR
+        )
+
         painter.fillRect(
             self.rect(),
-            QColor(BACKGROUND_COLOR)
+            QColor(background_color)
         )
 
         if not self.background.isNull():
@@ -217,10 +356,18 @@ class CampusBackground(QWidget):
                 self.height() - scaled.height()
             ) // 2
 
-            painter.setOpacity(self.opacity)
+            opacity = (
+                min(self.opacity, 0.10)
+                if is_dark_mode()
+                else self.opacity
+            )
+
+            painter.setOpacity(opacity)
 
             painter.drawPixmap(
-                x, y, scaled
+                x,
+                y,
+                scaled
             )
 
             painter.setOpacity(1.0)
@@ -273,6 +420,7 @@ class PageHeading(QFrame):
         accent.setFixedSize(46, 4)
 
         layout.addWidget(eyebrow_label)
+
         layout.addWidget(title_label)
 
         layout.addWidget(

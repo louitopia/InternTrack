@@ -11,12 +11,17 @@ from register import RegisterWindow
 from dashboard import DashboardWindow
 from database import initialize_database
 
-from ui_theme import set_window_icon
+from ui_theme import (
+    set_window_icon,
+    initialize_theme
+)
 
 
 class InternTrack(QStackedWidget):
     def __init__(self):
         super().__init__()
+
+        initialize_theme()
 
         self.resize(1280, 800)
 
@@ -82,8 +87,8 @@ class InternTrack(QStackedWidget):
 
             self.dashboard_page.deleteLater()
 
-        self.dashboard_page = (
-            DashboardWindow(student)
+        self.dashboard_page = DashboardWindow(
+            student
         )
 
         self.dashboard_page.logout_requested.connect(
@@ -105,9 +110,7 @@ class InternTrack(QStackedWidget):
         if not self.isMaximized():
             screen = self.screen()
 
-            available = (
-                screen.availableGeometry()
-            )
+            available = screen.availableGeometry()
 
             width = min(
                 1440,
