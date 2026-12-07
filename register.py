@@ -1,3 +1,5 @@
+from ui_theme import apply_stylesheets
+
 import sys
 import re
 import sqlite3
@@ -394,19 +396,10 @@ class RegisterWindow(QWidget):
         main_layout.addWidget(branding_panel, 43)
         main_layout.addWidget(register_panel, 57)
 
-        with open(
-            BASE_DIR / "styles.qss",
-            "r",
-            encoding="utf-8"
-        ) as file:
-            stylesheet = file.read()
-
-        stylesheet = stylesheet.replace(
-            "assets/chevron_down.svg",
-            (ASSETS_DIR / "chevron_down.svg").as_posix()
+        apply_stylesheets(
+            self,
+            "styles.qss"
         )
-
-        self.setStyleSheet(stylesheet)
 
     def load_logo(self, filename):
         for extension in [".png", ".webp", ".jpg", ".jpeg"]:
