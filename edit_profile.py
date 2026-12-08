@@ -1,3 +1,5 @@
+from ui_theme import apply_stylesheets
+
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QWidget,
@@ -96,9 +98,10 @@ class EditProfileDialog(QDialog):
             self.create_footer()
         )
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("profile.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "profile.qss"
         )
 
         self.populate_fields()
@@ -391,17 +394,18 @@ class EditProfileDialog(QDialog):
             f"{about_length} / 2000 characters"
         )
 
-        self.skills_counter.setStyleSheet(
-            "color: #B4232D;"
-            if skills_length > 1000
-            else "color: #676C76;"
-        )
+        for counter, over_limit in (
+            (self.skills_counter, skills_length > 1000),
+            (self.about_counter, about_length > 2000)
+        ):
+            counter.setProperty(
+                "overLimit",
+                over_limit
+            )
 
-        self.about_counter.setStyleSheet(
-            "color: #B4232D;"
-            if about_length > 2000
-            else "color: #676C76;"
-        )
+            counter.style().unpolish(counter)
+            counter.style().polish(counter)
+            counter.update()
 
     def populate_fields(self):
         self.first_name_input.setText(

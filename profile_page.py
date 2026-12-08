@@ -1,3 +1,5 @@
+from ui_theme import apply_stylesheets
+
 import sqlite3
 
 from PyQt6.QtCore import Qt, pyqtSignal
@@ -85,9 +87,10 @@ class StudentProfileDialog(QDialog):
         except sqlite3.Error:
             self.student = None
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("profile.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "profile.qss"
         )
 
         if self.student is None:

@@ -190,3 +190,9 @@ QDialog#editProfileDialog QPushButton#primaryButton:disabled {
     color: #969AA3;
     border: 1px solid #DADDE3;
 }
+
+/* CHARACTER COUNTER VALIDATION */
+
+QLabel#profileCharacterCounter[overLimit="true"] {
+    color: #B4232D;
+}

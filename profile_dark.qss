@@ -1,0 +1,295 @@
+/* STUDENT PROFILE */
+
+QDialog#studentProfileDialog,
+QDialog#editProfileDialog,
+QWidget#profileContent,
+QWidget#editProfileContent {
+    background-color: #14171D;
+    color: #F1F3F6;
+}
+
+QDialog#studentProfileDialog QScrollArea,
+QDialog#editProfileDialog QScrollArea {
+    background-color: #14171D;
+    border: none;
+}
+
+
+/* PROFILE HEADER */
+
+QFrame#profileHeader {
+    background-color: #20242C;
+    border: 1px solid #414854;
+    border-top: 3px solid #F5C518;
+    border-radius: 8px;
+}
+
+QLabel#profileAvatar {
+    background-color: #F5C518;
+    color: #191B20;
+    border: none;
+    border-radius: 42px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+QLabel#profileEyebrow {
+    color: #ADB8C8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+QLabel#profileName {
+    color: #F1F3F6;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+QLabel#profileSubtitle {
+    color: #CED5DF;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QLabel#profileUniversity {
+    color: #ADB8C8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+/* INFORMATION SECTIONS */
+
+QFrame#profileSection {
+    background-color: #20242C;
+    border: 1px solid #414854;
+    border-radius: 8px;
+}
+
+QLabel#profileSectionTitle {
+    color: #F1F3F6;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+QLabel#profileFieldLabel {
+    color: #ADB8C8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel#profileFieldValue {
+    color: #F1F3F6;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QLabel#profileEmptyValue {
+    color: #8993A3;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+}
+
+
+/* EDIT PROFILE FIELDS */
+
+QLabel#editProfileFieldLabel {
+    color: #CED5DF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QDialog#editProfileDialog QLineEdit,
+QDialog#editProfileDialog QComboBox,
+QDialog#editProfileDialog QTextEdit {
+    background-color: #292F39;
+    color: #F1F3F6;
+    border: 1px solid #495363;
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 400;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+QDialog#editProfileDialog QLineEdit:hover,
+QDialog#editProfileDialog QComboBox:hover,
+QDialog#editProfileDialog QTextEdit:hover {
+    border-color: #758091;
+}
+
+QDialog#editProfileDialog QLineEdit:focus,
+QDialog#editProfileDialog QComboBox:focus,
+QDialog#editProfileDialog QTextEdit:focus {
+    border-color: #F5C518;
+}
+
+QDialog#editProfileDialog QLineEdit:read-only {
+    background-color: #252A33;
+    color: #ADB8C8;
+    border-color: #414854;
+}
+
+QDialog#editProfileDialog QComboBox {
+    padding-right: 30px;
+    min-height: 20px;
+}
+
+QDialog#editProfileDialog QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border: none;
+}
+
+QDialog#editProfileDialog QComboBox::down-arrow {
+    image: url(assets/chevron_dark.svg);
+    width: 13px;
+    height: 13px;
+}
+
+QDialog#editProfileDialog QComboBox QAbstractItemView {
+    background-color: #20242C;
+    color: #F1F3F6;
+    border: 1px solid #495363;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+    outline: none;
+    padding: 4px;
+}
+
+QLabel#profileHelperText {
+    color: #ADB8C8;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+QLabel#profileCharacterCounter {
+    color: #ADB8C8;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+QLabel#profileCharacterCounter[overLimit="true"] {
+    color: #FF858D;
+}
+
+
+/* PROFILE FOOTER */
+
+QFrame#profileFooter {
+    background-color: #20242C;
+    border-top: 1px solid #414854;
+}
+
+QLabel#profileFooterLabel {
+    color: #ADB8C8;
+    font-size: 11px;
+}
+
+
+/* PROFILE BUTTONS */
+
+QDialog#studentProfileDialog QPushButton#primaryButton,
+QDialog#editProfileDialog QPushButton#primaryButton {
+    background-color: #F5C518;
+    color: #191B20;
+    border: 1px solid #F5C518;
+}
+
+QDialog#studentProfileDialog QPushButton#primaryButton:hover,
+QDialog#editProfileDialog QPushButton#primaryButton:hover {
+    background-color: #E7B70E;
+    color: #191B20;
+}
+
+QDialog#studentProfileDialog QPushButton#primaryButton:pressed,
+QDialog#editProfileDialog QPushButton#primaryButton:pressed {
+    background-color: #C9A010;
+    color: #191B20;
+}
+
+QDialog#studentProfileDialog QPushButton#primaryButton:disabled,
+QDialog#editProfileDialog QPushButton#primaryButton:disabled {
+    background-color: #303640;
+    color: #8993A3;
+    border: 1px solid #414854;
+}
+
+QDialog#studentProfileDialog QPushButton#outlineButton,
+QDialog#editProfileDialog QPushButton#outlineButton {
+    background-color: #20242C;
+    color: #F1F3F6;
+    border: 1px solid #D8AD18;
+}
+
+QDialog#studentProfileDialog QPushButton#outlineButton:hover,
+QDialog#editProfileDialog QPushButton#outlineButton:hover {
+    background-color: #493D16;
+    color: #F1F3F6;
+}
+
+
+/* MESSAGE BOXES */
+
+QMessageBox {
+    background-color: #20242C;
+}
+
+QMessageBox QLabel {
+    color: #F1F3F6;
+    font-size: 13px;
+}
+
+QMessageBox QPushButton {
+    background-color: #292F39;
+    color: #F1F3F6;
+    border: 1px solid #495363;
+    border-radius: 5px;
+    padding: 8px 16px;
+    min-width: 75px;
+}
+
+QMessageBox QPushButton:hover {
+    background-color: #493D16;
+    border-color: #F5C518;
+}
+
+QMessageBox QPushButton:pressed {
+    background-color: #352D16;
+}
+
+QMessageBox QPushButton:default {
+    border-color: #D8AD18;
+}
+
+
+/* SCROLLBAR */
+
+QScrollBar:vertical {
+    background-color: #14171D;
+    width: 8px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #535D6B;
+    min-height: 30px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #B58B24;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background-color: transparent;
+}
