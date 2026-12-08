@@ -494,3 +494,83 @@ QPushButton#dangerButton:disabled {
     color: #969AA3;
     border-color: #DADDE3;
 }
+
+
+/* INTERFACE CONSISTENCY */
+
+QWidget {
+    font-family: "Segoe UI";
+}
+
+QPushButton#primaryButton {
+    min-height: 40px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#outlineButton {
+    min-height: 36px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#dangerButton {
+    min-height: 36px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#applicationViewButton,
+QPushButton#applicationEditButton,
+QPushButton#applicationDeleteButton {
+    min-height: 30px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+}
+
+QLineEdit,
+QComboBox,
+QDateEdit {
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+QTextEdit {
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+QLabel#fieldLabel,
+QLabel#editProfileFieldLabel,
+QLabel#profileFieldLabel {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#sectionTitle,
+QLabel#profileSectionTitle {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+QLabel#workspaceTitle {
+    font-size: 38px;
+    font-weight: 700;
+}
+
+QLabel#profileHelperText,
+QLabel#profileCharacterCounter,
+QLabel#recordsCaption {
+    font-size: 12px;
+}
+
+QPushButton#linkButton {
+    font-size: 13px;
+    font-weight: 600;
+}
+
