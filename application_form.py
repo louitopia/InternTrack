@@ -1,3 +1,5 @@
+from ui_theme import apply_stylesheets
+
 import sqlite3
 import re
 
@@ -137,9 +139,10 @@ class ApplicationForm(QDialog):
             self.create_footer()
         )
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("application_form.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "application_form.qss"
         )
 
         self.load_student_information()

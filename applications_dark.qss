@@ -1,0 +1,618 @@
+/* APPLICATIONS PAGE */
+
+QWidget#applicationsPage {
+    background-color: #14171D;
+}
+
+QFrame#applicationsSummaryCard {
+    background-color: rgba(32, 36, 44, 250);
+    border: 1px solid #414854;
+    border-radius: 8px;
+}
+
+QLabel#summaryCardTitle {
+    color: #CED5DF;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QLabel#summaryCardValue {
+    color: #F1F3F6;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+QLabel#summaryCardDescription {
+    color: #ADB8C8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+QFrame#summaryAccent {
+    background-color: #F5C518;
+    border: none;
+    border-radius: 1px;
+}
+
+QFrame#summaryNeutralAccent {
+    background-color: #414854;
+    border: none;
+    border-radius: 1px;
+}
+
+
+/* APPLICATION RECORDS */
+
+QFrame#applicationRecordsPanel {
+    background-color: #20242C;
+    border: 1px solid #414854;
+    border-radius: 8px;
+}
+
+QLabel#applicationRecordsTitle {
+    color: #F1F3F6;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+QLabel#applicationRecordsDescription {
+    color: #ADB8C8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+QLabel#applicationRecordsCount {
+    color: #CED5DF;
+    background-color: #292F39;
+    border: 1px solid #414854;
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* SEARCH AND STATUS FILTERS */
+
+QFrame#applicationFilterPanel {
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#filterFieldLabel {
+    color: #CED5DF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLineEdit#applicationSearchInput {
+    background-color: #252A33;
+    color: #F1F3F6;
+    border: 1px solid #495363;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 400;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+QLineEdit#applicationSearchInput:hover {
+    border-color: #758091;
+}
+
+QLineEdit#applicationSearchInput:focus {
+    background-color: #20242C;
+    border-color: #D8AD18;
+}
+
+QLineEdit#applicationSearchInput:disabled {
+    background-color: #292F39;
+    color: #8993A3;
+    border-color: #414854;
+}
+
+QComboBox#applicationStatusFilter {
+    background-color: #20242C;
+    color: #F1F3F6;
+    border: 1px solid #495363;
+    border-radius: 5px;
+    padding: 8px 30px 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QComboBox#applicationStatusFilter:hover {
+    border-color: #758091;
+}
+
+QComboBox#applicationStatusFilter:focus,
+QComboBox#applicationStatusFilter:on {
+    border-color: #D8AD18;
+}
+
+QComboBox#applicationStatusFilter:disabled {
+    background-color: #292F39;
+    color: #8993A3;
+    border-color: #414854;
+}
+
+QComboBox#applicationStatusFilter::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border: none;
+}
+
+QComboBox#applicationStatusFilter::down-arrow {
+    image: url(assets/chevron_dark.svg);
+    width: 13px;
+    height: 13px;
+}
+
+QComboBox#applicationStatusFilter QAbstractItemView {
+    background-color: #20242C;
+    color: #F1F3F6;
+    border: 1px solid #414854;
+    outline: none;
+    padding: 4px;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+QComboBox#applicationStatusFilter QAbstractItemView::item {
+    min-height: 30px;
+    padding: 5px 8px;
+}
+
+
+/* APPLICATION TABLE */
+
+QTableWidget#studentApplicationsTable {
+    background-color: #20242C;
+    alternate-background-color: #252A33;
+    border: none;
+    outline: none;
+}
+
+QTableWidget#studentApplicationsTable QHeaderView::section {
+    background-color: #2B313B;
+    color: #D4DAE4;
+    border: none;
+    border-bottom: 1px solid #414854;
+    padding: 9px 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QTableWidget#studentApplicationsTable QHeaderView::section:first {
+    border-top-left-radius: 4px;
+}
+
+QTableWidget#studentApplicationsTable QHeaderView::section:last {
+    border-top-right-radius: 4px;
+}
+
+
+/* APPLICATION ACTION BUTTONS */
+
+QPushButton#applicationViewButton {
+    background-color: #20242C;
+    color: #D4DAE4;
+    border: 1px solid #D8AD18;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#applicationViewButton:hover {
+    background-color: #352D16;
+    border-color: #B58B00;
+}
+
+QPushButton#applicationViewButton:pressed {
+    background-color: #493D16;
+}
+
+QPushButton#applicationViewButton:focus {
+    border-color: #9C7800;
+}
+
+QPushButton#applicationEditButton {
+    background-color: #F5C518;
+    color: #F1F3F6;
+    border: 1px solid #F5C518;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#applicationEditButton:hover {
+    background-color: #E7B70E;
+    border-color: #E7B70E;
+}
+
+QPushButton#applicationEditButton:pressed {
+    background-color: #D5A90B;
+}
+
+QPushButton#applicationEditButton:focus {
+    border-color: #9C7800;
+}
+
+QPushButton#applicationDeleteButton {
+    background-color: #20242C;
+    color: #FF858D;
+    border: 1px solid #783C44;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#applicationDeleteButton:hover {
+    background-color: #43262C;
+    border-color: #DC4149;
+}
+
+QPushButton#applicationDeleteButton:pressed {
+    background-color: #583038;
+}
+
+QPushButton#applicationDeleteButton:focus {
+    border-color: #FF858D;
+}
+
+
+/* EMPTY STATES */
+
+QWidget#applicationEmptyState {
+    background-color: transparent;
+    border: none;
+}
+
+QWidget#applicationEmptyState QLabel#emptyTitle {
+    color: #F1F3F6;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+QWidget#applicationEmptyState QLabel#emptyDescription {
+    color: #ADB8C8;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* APPLICATION DETAILS */
+
+QDialog#applicationDetailsDialog,
+QWidget#applicationDetailsContent {
+    background-color: #20242C;
+}
+
+QDialog#applicationDetailsDialog QScrollArea {
+    background-color: #20242C;
+    border: none;
+}
+
+QLabel#detailsEyebrow {
+    color: #ADB8C8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#detailsCompany {
+    color: #F1F3F6;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+QLabel#detailsPosition {
+    color: #ADB8C8;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+QFrame#detailsStatusPanel {
+    background-color: #14171D;
+    border: 1px solid #414854;
+    border-radius: 6px;
+}
+
+QLabel#detailsSectionTitle {
+    color: #F1F3F6;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+QLabel#detailsFieldLabel {
+    color: #ADB8C8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#detailsFieldValue {
+    color: #F1F3F6;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+QLabel#detailsNotice {
+    background-color: #352D16;
+    color: #E6CF86;
+    border: 1px solid #665526;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+
+/* EDIT APPLICATION DIALOG */
+
+QDialog#editApplicationDialog,
+QWidget#editApplicationContent {
+    background-color: #14171D;
+}
+
+QDialog#editApplicationDialog QScrollArea {
+    background-color: #14171D;
+    border: none;
+}
+
+QFrame#editApplicationPanel {
+    background-color: #20242C;
+    border: 1px solid #414854;
+    border-radius: 8px;
+}
+
+QLabel#editFieldLabel {
+    color: #CED5DF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QDialog#editApplicationDialog QLineEdit,
+QDialog#editApplicationDialog QComboBox,
+QDialog#editApplicationDialog QDateEdit,
+QDialog#editApplicationDialog QTextEdit {
+    background-color: #20242C;
+    color: #F1F3F6;
+    border: 1px solid #495363;
+    border-radius: 5px;
+    padding: 9px 11px;
+    font-size: 13px;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+QDialog#editApplicationDialog QLineEdit:focus,
+QDialog#editApplicationDialog QComboBox:focus,
+QDialog#editApplicationDialog QDateEdit:focus,
+QDialog#editApplicationDialog QTextEdit:focus {
+    border-color: #D8AD18;
+}
+
+
+/* EDIT APPLICATION CALENDAR */
+
+QDialog#editApplicationDialog QCalendarWidget QWidget {
+    background-color: #20242C;
+    color: #F1F3F6;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #292F39;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QToolButton {
+    color: #F1F3F6;
+    background-color: transparent;
+    border: none;
+    padding: 6px;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QToolButton:hover {
+    background-color: #493D16;
+}
+
+QDialog#editApplicationDialog QCalendarWidget QAbstractItemView {
+    background-color: #20242C;
+    color: #F1F3F6;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+
+/* DELETE APPLICATION DIALOG */
+
+QDialog#deleteApplicationDialog {
+    background-color: #20242C;
+}
+
+QLabel#deleteEyebrow {
+    color: #FF858D;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#deleteDialogTitle {
+    color: #F1F3F6;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+QLabel#deleteDialogDescription {
+    color: #ADB8C8;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+QFrame#deleteRecordPanel {
+    background-color: #252A33;
+    border: 1px solid #414854;
+    border-radius: 6px;
+}
+
+QLabel#deleteWarning {
+    background-color: #352128;
+    color: #FFADB3;
+    border: 1px solid #783C44;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+QPushButton#dangerButton {
+    background-color: #C9343E;
+    color: #20242C;
+    border: 1px solid #C9343E;
+    border-radius: 5px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#dangerButton:hover {
+    background-color: #FF858D;
+    border-color: #FF858D;
+}
+
+QPushButton#dangerButton:pressed {
+    background-color: #951D26;
+}
+
+QPushButton#dangerButton:focus {
+    border-color: #76151D;
+}
+
+QPushButton#dangerButton:disabled {
+    background-color: #303640;
+    color: #8993A3;
+    border-color: #414854;
+}
+
+/* DARK APPLICATION MANAGEMENT */
+
+QPushButton#applicationEditButton {
+    background-color: #F5C518;
+    color: #191B20;
+    border-color: #F5C518;
+}
+
+QPushButton#applicationEditButton:hover {
+    background-color: #E7B70E;
+    color: #191B20;
+}
+
+QPushButton#applicationViewButton {
+    background-color: #292F39;
+    color: #F1F3F6;
+    border-color: #D8AD18;
+}
+
+QPushButton#applicationViewButton:hover {
+    background-color: #493D16;
+}
+
+QPushButton#applicationDeleteButton {
+    background-color: #20242C;
+    color: #FF858D;
+    border-color: #783C44;
+}
+
+QPushButton#applicationDeleteButton:hover {
+    background-color: #43262C;
+    border-color: #DC4149;
+}
+
+QPushButton#dangerButton {
+    background-color: #C9343E;
+    color: #FFFFFF;
+    border-color: #C9343E;
+}
+
+QPushButton#dangerButton:hover {
+    background-color: #B4232D;
+    color: #FFFFFF;
+    border-color: #B4232D;
+}
+
+QPushButton#dangerButton:pressed {
+    background-color: #951D26;
+}
+
+QPushButton#dangerButton:disabled {
+    background-color: #303640;
+    color: #8993A3;
+    border-color: #414854;
+}
+
+QLineEdit#applicationSearchInput,
+QComboBox#applicationStatusFilter {
+    background-color: #292F39;
+    color: #F1F3F6;
+}
+
+QLineEdit#applicationSearchInput:focus {
+    background-color: #292F39;
+    border-color: #F5C518;
+}
+
+QComboBox#applicationStatusFilter QAbstractItemView {
+    background-color: #20242C;
+    color: #F1F3F6;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+QDialog#editApplicationDialog QLineEdit,
+QDialog#editApplicationDialog QComboBox,
+QDialog#editApplicationDialog QDateEdit,
+QDialog#editApplicationDialog QTextEdit {
+    background-color: #292F39;
+    color: #F1F3F6;
+    border-color: #495363;
+}
+
+QDialog#editApplicationDialog QLineEdit:read-only {
+    background-color: #252A33;
+    color: #ADB8C8;
+}
+
+QDialog#editApplicationDialog QLineEdit:focus,
+QDialog#editApplicationDialog QComboBox:focus,
+QDialog#editApplicationDialog QDateEdit:focus,
+QDialog#editApplicationDialog QTextEdit:focus {
+    border-color: #F5C518;
+}
+
+QLabel#companyLogo {
+    background-color: #FFFFFF;
+    color: #41454D;
+    border-color: #414854;
+}
+
+QLabel#deleteWarning {
+    background-color: #352128;
+    color: #FFADB3;
+    border-color: #783C44;
+}
+
+
+/* BUTTON CONTRAST */
+
+QPushButton#primaryButton,
+QPushButton#primaryButton:hover,
+QPushButton#primaryButton:pressed {
+    color: #191B20;
+}
+
+QPushButton#primaryButton:disabled {
+    background-color: #303640;
+    color: #8993A3;
+    border-color: #414854;
+}

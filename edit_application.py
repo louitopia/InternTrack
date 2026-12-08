@@ -1,3 +1,5 @@
+from ui_theme import apply_stylesheets
+
 from PyQt6.QtCore import Qt, QDate
 
 from PyQt6.QtWidgets import (
@@ -126,9 +128,10 @@ class EditApplicationDialog(QDialog):
             self.create_footer()
         )
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("applications.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "applications.qss"
         )
 
         self.populate_fields()

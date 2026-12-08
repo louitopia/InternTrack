@@ -1,3 +1,5 @@
+from ui_theme import apply_stylesheets
+
 from datetime import date
 import sqlite3
 
@@ -272,9 +274,10 @@ class ApplicationDetailsDialog(QDialog):
 
         main_layout.addLayout(footer)
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("applications.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "applications.qss"
         )
 
     def create_detail_field(self, name, value):
@@ -435,9 +438,10 @@ class DeleteApplicationDialog(QDialog):
 
         layout.addLayout(buttons)
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("applications.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "applications.qss"
         )
 
         cancel_button.setFocus()
@@ -502,9 +506,10 @@ class ApplicationsPage(QWidget):
 
         main_layout.addWidget(self.scroll_area)
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("applications.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "applications.qss"
         )
 
         self.search_input.textChanged.connect(

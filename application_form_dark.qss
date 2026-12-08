@@ -1,0 +1,240 @@
+/* APPLICATION FORM */
+
+QDialog#applicationForm,
+QWidget#applicationContent {
+    background-color: #14171D;
+}
+
+QFrame#applicationHeader {
+    background-color: #20242C;
+    border-top: 3px solid #F5C518;
+    border-bottom: 1px solid #414854;
+}
+
+QLabel#applicationBrand {
+    color: #F1F3F6;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+QLabel#applicationHeaderLabel {
+    color: #ADB8C8;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+QFrame#selectedInternship {
+    background-color: #20242C;
+    border: 1px solid #414854;
+    border-left: 4px solid #F5C518;
+    border-radius: 7px;
+}
+
+QLabel#applicationEyebrow,
+QLabel#formSectionNumber {
+    color: #ADB8C8;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+QLabel#selectedPosition {
+    color: #F1F3F6;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+QLabel#selectedCompany {
+    color: #ADB8C8;
+    font-size: 13px;
+}
+
+
+/* FORM SECTIONS */
+
+QFrame#applicationSection {
+    background-color: #20242C;
+    border: 1px solid #414854;
+    border-radius: 7px;
+}
+
+QLabel#applicationSectionTitle {
+    color: #F1F3F6;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QLabel#applicationSectionDescription {
+    color: #ADB8C8;
+    font-size: 12px;
+}
+
+QLabel#applicationFieldLabel {
+    color: #D4DAE4;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLineEdit#readonlyField {
+    background-color: #292F39;
+    color: #ADB8C8;
+    border-color: #414854;
+}
+
+
+/* DOCUMENT ATTACHMENTS */
+
+QFrame#documentRow {
+    background-color: #252A33;
+    border: 1px solid #414854;
+    border-radius: 5px;
+}
+
+QLabel#documentTitle {
+    color: #D4DAE4;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QLabel#documentDescription {
+    color: #ADB8C8;
+    font-size: 11px;
+}
+
+QLabel#documentFilename {
+    color: #8993A3;
+    font-size: 11px;
+}
+
+QLabel#applicationNotice {
+    background-color: #352D16;
+    color: #E6CF86;
+    border: 1px solid #665526;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+
+/* FORM FOOTER */
+
+QFrame#applicationFooter {
+    background-color: #20242C;
+    border-top: 1px solid #414854;
+}
+
+QLabel#applicationFooterLabel {
+    color: #ADB8C8;
+    font-size: 11px;
+}
+
+QScrollArea#applicationScroll {
+    background-color: #14171D;
+    border: none;
+}
+
+
+/* CALENDAR POPUP */
+
+QCalendarWidget QWidget {
+    background-color: #20242C;
+    color: #F1F3F6;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #292F39;
+}
+
+QCalendarWidget QToolButton {
+    background-color: transparent;
+    color: #F1F3F6;
+    border: none;
+    padding: 6px;
+}
+
+QCalendarWidget QToolButton:hover {
+    background-color: #493D16;
+}
+
+QCalendarWidget QAbstractItemView {
+    background-color: #20242C;
+    color: #F1F3F6;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+QCalendarWidget QSpinBox {
+    background-color: #20242C;
+    color: #F1F3F6;
+    border: 1px solid #414854;
+}
+
+/* DARK APPLICATION FORM */
+
+QDialog#applicationForm QLineEdit,
+QDialog#applicationForm QComboBox,
+QDialog#applicationForm QDateEdit,
+QDialog#applicationForm QTextEdit {
+    background-color: #292F39;
+    color: #F1F3F6;
+    border-color: #495363;
+}
+
+QDialog#applicationForm QLineEdit#readonlyField {
+    background-color: #252A33;
+    color: #ADB8C8;
+    border-color: #414854;
+}
+
+QDialog#applicationForm QLineEdit:focus,
+QDialog#applicationForm QComboBox:focus,
+QDialog#applicationForm QDateEdit:focus,
+QDialog#applicationForm QTextEdit:focus {
+    border-color: #F5C518;
+}
+
+QLabel#applicationNotice {
+    background-color: #352D16;
+    color: #E6CF86;
+    border-color: #665526;
+}
+
+QLabel#companyLogo {
+    background-color: #FFFFFF;
+    color: #41454D;
+    border-color: #414854;
+}
+
+QCalendarWidget QWidget {
+    background-color: #20242C;
+    color: #F1F3F6;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #292F39;
+}
+
+QCalendarWidget QAbstractItemView {
+    background-color: #20242C;
+    color: #F1F3F6;
+    selection-background-color: #F5C518;
+    selection-color: #191B20;
+}
+
+QCalendarWidget QToolButton:hover {
+    background-color: #493D16;
+}
+
+
+/* BUTTON CONTRAST */
+
+QPushButton#primaryButton,
+QPushButton#primaryButton:hover,
+QPushButton#primaryButton:pressed {
+    color: #191B20;
+}
+
+QPushButton#primaryButton:disabled {
+    background-color: #303640;
+    color: #8993A3;
+    border-color: #414854;
+}

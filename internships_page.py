@@ -1,3 +1,5 @@
+from ui_theme import apply_stylesheets
+
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
@@ -269,9 +271,10 @@ class InternshipDetailsDialog(QDialog):
 
         layout.addLayout(buttons)
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("internships.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "internships.qss"
         )
 
     def open_application_form(self):
@@ -504,9 +507,10 @@ class InternshipsPage(QWidget):
             self.scroll_area
         )
 
-        self.setStyleSheet(
-            load_stylesheet("dashboard.qss")
-            + load_stylesheet("internships.qss")
+        apply_stylesheets(
+            self,
+            "dashboard.qss",
+            "internships.qss"
         )
 
         self.search_input.textChanged.connect(
