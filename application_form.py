@@ -389,7 +389,6 @@ class ApplicationForm(QDialog):
 
     def create_section(
         self,
-        number,
         title,
         subtitle
     ):
@@ -407,12 +406,6 @@ class ApplicationForm(QDialog):
 
         layout.setSpacing(12)
 
-        layout.addWidget(
-            create_label(
-                number,
-                "formSectionNumber"
-            )
-        )
 
         layout.addWidget(
             create_label(
@@ -473,7 +466,6 @@ class ApplicationForm(QDialog):
 
     def create_student_information(self):
         panel, layout = self.create_section(
-            "01 / STUDENT",
             "Student Information",
             "Personal and academic details from your registered account."
         )
@@ -566,7 +558,6 @@ class ApplicationForm(QDialog):
 
     def create_application_information(self):
         panel, layout = self.create_section(
-            "02 / APPLICATION",
             "Application Information",
             "Record the relevant details of your internship application."
         )
@@ -728,7 +719,6 @@ class ApplicationForm(QDialog):
 
     def create_documents_section(self):
         panel, layout = self.create_section(
-            "03 / DOCUMENTS",
             "Supporting Documents",
             "Optional attachments. This feature will be available in a future update."
         )

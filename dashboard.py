@@ -36,7 +36,6 @@ from ui_theme import (
     create_separator,
     create_status_dot,
     create_status_label,
-    create_footer,
     load_stylesheet,
     set_window_icon
 )
@@ -227,23 +226,11 @@ class DashboardWindow(QWidget):
         self.pages.addWidget(self.internships_page)
         self.pages.addWidget(self.applications_page)
 
-        for page in (
-            self.internships_page,
-            self.applications_page
-        ):
-            for footer in page.findChildren(
-                QFrame,
-                "workspaceFooter"
-            ):
-                footer.hide()
 
         main_layout.addWidget(
             self.pages, 1
         )
 
-        main_layout.addWidget(
-            create_footer()
-        )
 
         self.overview_button.clicked.connect(
             self.show_overview
@@ -894,7 +881,7 @@ class DashboardWindow(QWidget):
 
         return panel
 
-    def create_section(self, eyebrow, title):
+    def create_section(self, title):
         panel = QFrame()
 
         panel.setObjectName("dashboardCard")
@@ -907,12 +894,6 @@ class DashboardWindow(QWidget):
 
         layout.setSpacing(10)
 
-        layout.addWidget(
-            create_label(
-                eyebrow,
-                "sectionEyebrow"
-            )
-        )
 
         layout.addWidget(
             create_label(
@@ -927,7 +908,6 @@ class DashboardWindow(QWidget):
 
     def create_application_overview(self):
         panel, layout = self.create_section(
-            "01 / APPLICATIONS",
             "Application Overview"
         )
 
@@ -1029,7 +1009,6 @@ class DashboardWindow(QWidget):
 
     def create_upcoming_interview(self):
         panel, layout = self.create_section(
-            "02 / SCHEDULE",
             "Up Next"
         )
 
@@ -1130,12 +1109,6 @@ class DashboardWindow(QWidget):
         information = QVBoxLayout()
         information.setSpacing(5)
 
-        information.addWidget(
-            create_label(
-                "03 / ACTIVITY",
-                "sectionEyebrow"
-            )
-        )
 
         information.addWidget(
             create_label(

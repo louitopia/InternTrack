@@ -282,37 +282,6 @@ def create_status_label(status):
     return container
 
 
-def create_footer():
-    footer = QFrame()
-
-    footer.setObjectName("workspaceFooter")
-
-    footer.setFixedHeight(40)
-
-    layout = QHBoxLayout(footer)
-
-    layout.setContentsMargins(28, 0, 28, 0)
-    layout.setSpacing(12)
-
-    left = create_label(
-        "INTERNTRACK / STUDENT WORKSPACE",
-        "footerIdentity"
-    )
-
-    right = create_label(
-        "© 2026 · Bingil's CS26 Project",
-        "footerCopyright"
-    )
-
-    layout.addWidget(left)
-
-    layout.addStretch()
-
-    layout.addWidget(right)
-
-    return footer
-
-
 class CampusBackground(QWidget):
     def __init__(self, opacity=CAMPUS_OPACITY):
         super().__init__()

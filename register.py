@@ -384,14 +384,8 @@ class RegisterWindow(QWidget):
 
         scroll_area.setWidget(form_container)
 
-        footer = QLabel(
-            "InternTrack © 2026 · Bingil's CS26 Project"
-        )
-        footer.setObjectName("footer")
-        footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         register_layout.addWidget(scroll_area)
-        register_layout.addWidget(footer)
 
         main_layout.addWidget(branding_panel, 43)
         main_layout.addWidget(register_panel, 57)

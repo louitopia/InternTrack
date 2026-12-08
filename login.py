@@ -271,15 +271,6 @@ class LoginWindow(QWidget):
         form_layout.addWidget(self.login_button)
         form_layout.addLayout(register_layout)
 
-        footer = QLabel(
-            "InternTrack © 2026 · Bingil's CS26 Project"
-        )
-
-        footer.setObjectName("footer")
-
-        footer.setAlignment(
-            Qt.AlignmentFlag.AlignCenter
-        )
 
         login_layout.addStretch()
 
@@ -289,7 +280,6 @@ class LoginWindow(QWidget):
         )
 
         login_layout.addStretch()
-        login_layout.addWidget(footer)
 
         main_layout.addWidget(branding_panel, 43)
         main_layout.addWidget(login_panel, 57)

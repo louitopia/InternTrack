@@ -33,7 +33,6 @@ from ui_theme import (
     create_button,
     create_separator,
     create_status_label,
-    create_footer,
     load_stylesheet,
     set_window_icon
 )
@@ -500,7 +499,6 @@ class ApplicationsPage(QWidget):
 
         layout.addStretch()
 
-        layout.addWidget(create_footer())
 
         self.scroll_area.setWidget(content)
 

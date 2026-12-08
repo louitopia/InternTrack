@@ -24,7 +24,6 @@ from ui_theme import (
     create_label,
     create_button,
     create_separator,
-    create_footer,
     load_stylesheet,
     set_window_icon
 )
@@ -497,9 +496,6 @@ class InternshipsPage(QWidget):
 
         layout.addStretch()
 
-        layout.addWidget(
-            create_footer()
-        )
 
         self.scroll_area.setWidget(content)
 
