@@ -1,0 +1,229 @@
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap, QRegion
+from PyQt6.QtWidgets import (
+    QWidget,
+    QLabel,
+    QFrame,
+    QVBoxLayout,
+    QProgressBar
+)
+
+from ui_theme import (
+    LOGO_PATH,
+    apply_stylesheets,
+    is_dark_mode
+)
+
+
+class LoadingScreen(QWidget):
+    def __init__(self):
+        super().__init__()
+
+        self.setObjectName("loadingScreen")
+
+        self.build_interface()
+
+        apply_stylesheets(
+            self,
+            "loading_screen.qss"
+        )
+
+    def build_interface(self):
+        center = Qt.AlignmentFlag.AlignCenter
+
+        layout = QVBoxLayout(self)
+
+        layout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        layout.setSpacing(0)
+
+        accent = QFrame()
+
+        accent.setObjectName(
+            "loadingAccent"
+        )
+
+        accent.setFixedHeight(3)
+
+        layout.addWidget(accent)
+
+        layout.addStretch(1)
+
+        content = QWidget()
+
+        content.setFixedWidth(460)
+
+        content_layout = QVBoxLayout(content)
+
+        content_layout.setContentsMargins(
+            20, 20, 20, 20
+        )
+
+        content_layout.setSpacing(0)
+
+        content_layout.setAlignment(center)
+
+        self.logo = QLabel()
+
+        self.logo.setObjectName(
+            "loadingLogo"
+        )
+
+        self.logo.setFixedSize(84, 84)
+
+        self.logo.setAlignment(center)
+
+        pixmap = QPixmap(str(LOGO_PATH))
+
+        if not pixmap.isNull():
+            region = QRegion(pixmap.mask()).boundingRect()
+
+            if not region.isEmpty():
+                pixmap = pixmap.copy(region)
+
+            self.logo.setPixmap(
+                pixmap.scaled(
+                    76,
+                    76,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+            )
+
+        content_layout.addWidget(
+            self.logo,
+            alignment=center
+        )
+
+        content_layout.addSpacing(18)
+
+        self.title = QLabel()
+
+        self.title.setObjectName(
+            "loadingTitle"
+        )
+
+        self.title.setAlignment(center)
+
+        self.title.setTextFormat(
+            Qt.TextFormat.RichText
+        )
+
+        self.update_title()
+
+        content_layout.addWidget(
+            self.title,
+            alignment=center
+        )
+
+        content_layout.addSpacing(10)
+
+        subtitle = QLabel(
+            "COLLEGE OF COMPUTING EDUCATION"
+        )
+
+        subtitle.setObjectName(
+            "loadingSubtitle"
+        )
+
+        subtitle.setAlignment(center)
+
+        content_layout.addWidget(
+            subtitle,
+            alignment=center
+        )
+
+        content_layout.addSpacing(38)
+
+        self.progress = QProgressBar()
+
+        self.progress.setObjectName(
+            "loadingProgress"
+        )
+
+        self.progress.setFixedSize(
+            300, 5
+        )
+
+        self.progress.setTextVisible(False)
+
+        self.progress.setRange(0, 0)
+
+        content_layout.addWidget(
+            self.progress,
+            alignment=center
+        )
+
+        content_layout.addSpacing(16)
+
+        self.status = QLabel(
+            "Preparing your workspace..."
+        )
+
+        self.status.setObjectName(
+            "loadingStatus"
+        )
+
+        self.status.setAlignment(center)
+
+        content_layout.addWidget(
+            self.status,
+            alignment=center
+        )
+
+        layout.addWidget(
+            content,
+            alignment=center
+        )
+
+        layout.addStretch(1)
+
+        university = QLabel(
+            "UNIVERSITY OF MINDANAO"
+        )
+
+        university.setObjectName(
+            "loadingUniversity"
+        )
+
+        university.setAlignment(center)
+
+        layout.addWidget(university)
+
+        layout.addSpacing(28)
+
+    def update_title(self):
+        accent = (
+            "#F5C518"
+            if is_dark_mode()
+            else "#D8A900"
+        )
+
+        self.title.setText(
+            "Intern"
+            f'<span style="color: {accent};">'
+            "Track</span>"
+        )
+
+    def reset(self):
+        self.update_title()
+
+        self.progress.setRange(0, 0)
+
+        self.status.setText(
+            "Preparing your workspace..."
+        )
+
+    def set_status(self, message):
+        self.status.setText(message)
+
+    def complete(self):
+        self.progress.setRange(0, 100)
+
+        self.progress.setValue(100)
+
+        self.status.setText(
+            "Workspace ready."
+        )

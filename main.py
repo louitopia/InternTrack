@@ -1,3 +1,6 @@
+from PyQt6.QtCore import QTimer
+from loading_screen import LoadingScreen
+
 from animations import (
     install_animations,
     fade_in,
@@ -88,7 +91,76 @@ class InternTrack(QStackedWidget):
 
         fade_in(self.register_page, AUTH_DURATION)
 
+
     def show_dashboard(self, student):
+        if getattr(self, "_loading", False):
+            return
+
+        self._loading = True
+
+        if not hasattr(self, "loading_page"):
+            self.loading_page = LoadingScreen()
+
+            self.addWidget(
+                self.loading_page
+            )
+
+        self.loading_page.reset()
+
+        self.setWindowTitle(
+            "InternTrack | Loading"
+        )
+
+        self.setCurrentWidget(
+            self.loading_page
+        )
+
+        QTimer.singleShot(
+            1500,
+            lambda: self.prepare_workspace(student)
+        )
+
+    def prepare_workspace(self, student):
+        self.loading_page.set_status(
+            "Initializing student workspace..."
+        )
+
+        try:
+            self.open_dashboard(student)
+
+            self.loading_page.complete()
+
+        except Exception as error:
+            self.current_student = None
+
+            self.login_page.current_student = None
+
+            if self.dashboard_page is not None:
+                self.removeWidget(
+                    self.dashboard_page
+                )
+
+                self.dashboard_page.deleteLater()
+
+                self.dashboard_page = None
+
+            self.show_login()
+
+            QMessageBox.warning(
+                self,
+                "Workspace Error",
+                "Unable to initialize your workspace. "
+                "Please try again."
+            )
+
+            print(
+                f"Workspace initialization error: {error}"
+            )
+
+        finally:
+            self._loading = False
+
+    def open_dashboard(self, student):
         self.current_student = student
 
         if self.dashboard_page is not None:
