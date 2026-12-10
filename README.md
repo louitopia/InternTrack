@@ -1,19 +1,18 @@
 <div align="center">
 
-<img src="assets/interntrack_logo.png" width="120" alt="InternTrack Logo">
+<img src="assets/interntrack_logo.png" width="110" alt="InternTrack Logo">
 
 # InternTrack
 
 **Your internship journey, organized in one place.**
 
-A desktop-based internship application management system designed for students of the College of Computing Education, University of Mindanao.
+A desktop-based internship application management system for students of the College of Computing Education, University of Mindanao.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In_Development-F5C518?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-191B20?style=for-the-badge&logo=python&logoColor=F5C518)
+![PyQt6](https://img.shields.io/badge/PyQt6-191B20?style=for-the-badge&logo=qt&logoColor=F5C518)
+![SQLite](https://img.shields.io/badge/SQLite-191B20?style=for-the-badge&logo=sqlite&logoColor=F5C518)
 
-[About](#about) · [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Development](#development-roadmap)
+[About](#about) · [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Architecture](#system-architecture)
 
 </div>
 
@@ -21,44 +20,46 @@ A desktop-based internship application management system designed for students o
 
 ## About
 
-**InternTrack** is a Python-based desktop application developed to help college students organize, monitor, and manage their internship and On-the-Job Training (OJT) applications.
+**InternTrack** is a Python-based desktop application designed to help college students organize and monitor their internship and On-the-Job Training (OJT) applications.
 
-The system provides a centralized workspace where students can explore preset internship opportunities, record applications, manage application information, and maintain their student profiles.
+It provides a centralized workspace for browsing internship opportunities, managing application records, tracking application statuses, and maintaining student profiles.
 
-Built using PyQt6 and SQLite, InternTrack combines a university-inspired graphical interface with persistent local data storage and student account management.
+Built with Python, PyQt6, and SQLite, InternTrack combines local database management with a university-inspired graphical interface.
 
 This project was developed as an academic requirement for CS 26 at the University of Mindanao, College of Computing Education.
 
-> InternTrack is a local application tracking system. It does not directly submit applications to companies, and preset internship listings do not represent verified vacancies.
+> InternTrack is an independent academic project. It records internship applications locally and does not directly submit applications to companies.
 
 ---
 
 ## Features
 
-### Student Account Management
+### Student Authentication
 
-- Student registration and authentication
-- University email format validation
-- Secure password hashing
-- Student-specific application records
+- Student account registration
 - Login and logout functionality
-- View student profile
-- Edit personal, academic, and professional information
-- Automatic profile updates across the interface
+- University email format validation
+- Duplicate student ID and email prevention
+- Strict password validation
+- Real-time password requirements checklist
+- Password visibility toggle
+- Secure password hashing using PBKDF2-HMAC-SHA256
+- Post-login loading screen
 
 ### Dashboard
 
 - Personalized student workspace
-- Dynamic application statistics
+- Application overview and statistics
 - Application status distribution
+- Animated application counter
 - Recent application records
-- Quick access to internship and application pages
-- University-inspired light-theme interface
+- Quick navigation between pages
+- Automatic profile information updates
 
 ### Internship Directory
 
-- Browse preset internship listings
-- View company logos and information
+- Browse preset internship opportunities
+- View company information and logos
 - Explore internship positions and descriptions
 - Search by company, position, or location
 - View detailed internship information
@@ -67,162 +68,377 @@ This project was developed as an academic requirement for CS 26 at the Universit
 ### Application Management
 
 - Create internship application records
-- Automatically populate student information
 - View saved applications
-- Edit existing application information
-- Delete application records with confirmation
-- Prevent duplicate internship applications
-- Validate application details
-- Persistent SQLite storage
+- Edit application information
+- Delete application records
+- Duplicate application prevention
+- Automatically populated student information
+- Application date validation
+- Work arrangement selection
+- Contact information and technical skills
+- Additional application notes
+- Confirmation before important actions
 
 ### Search and Filtering
 
-- Real-time application search
-- Case-insensitive keyword matching
-- Filter applications by status
-- Combined search and status filtering
+- Real-time keyword search
+- Case-insensitive matching
+- Application status filtering
+- Combined search and status filters
 - Dynamic results counter
 - Clear filters functionality
+- Empty results handling
 
 ### Student Profile
 
-- Personal information
-- Academic information
-- Contact number
-- Technical skills
-- About Me section
-- Editable profile information
+- View personal information
+- Edit personal and academic information
+- Manage contact details
+- Update technical skills
+- Customize About Me information
+- Character limits and validation
 - Read-only student ID and university email
-- Automatic dashboard profile synchronization
+- Automatic profile synchronization
+
+### User Interface
+
+- University-inspired yellow and monochrome design
+- Light and Dark modes
+- Persistent theme preference
+- Animated navigation indicator
+- Lightweight hover and press effects
+- Animated application statistics
+- Subtle dialog entrance animations
+- Centered post-login loading screen
+- Custom confirmation, warning, and error dialogs
+- Consistent typography and interface components
+
+---
+
+## Password Requirements
+
+New student accounts must satisfy the following requirements:
+
+- 8–20 characters
+- At least one uppercase letter (A-Z)
+- At least one lowercase letter (a-z)
+- At least one number (0-9)
+- At least one special character: `!@#$%^&*`
+- No spaces or unsupported characters
+
+The registration interface provides a real-time checklist that updates as the student enters their password.
+
+Password requirements are enforced during registration and before account creation. Passwords are stored as salted hashes rather than plain text.
 
 ---
 
 ## Screenshots
 
-All screenshots use fictional student information for demonstration purposes.
+InternTrack supports both Light and Dark modes. The following screenshots demonstrate the application using sample student information and application records.
 
-### Authentication
-
-<table>
-  <tr>
-    <td width="50%">
-      <strong>Student Login</strong>
-      <br><br>
-      <img src="screenshots/login.png" alt="Student Login">
-    </td>
-    <td width="50%">
-      <strong>Student Registration</strong>
-      <br><br>
-      <img src="screenshots/registration.png" alt="Student Registration">
-    </td>
-  </tr>
-</table>
-
-Students can create an account and securely access their personal internship workspace.
-
-### Dashboard Overview
-
-<img src="screenshots/overview.png" alt="InternTrack Dashboard Overview" width="100%">
-
-The dashboard displays application statistics, recent records, and navigation to the main student workspace.
-
-### Internship Directory
-
-<img src="screenshots/internships.png" alt="Internship Directory" width="100%">
-
-Students can browse internship listings and search for companies, positions, and locations.
-
-### Internship Details and Application Form
+### 01 / Student Login
 
 <table>
-  <tr>
-    <td width="45%">
-      <strong>Internship Details</strong>
-      <br><br>
-      <img src="screenshots/internship-details.png" alt="Internship Details">
-    </td>
-    <td width="55%">
-      <strong>Application Form</strong>
-      <br><br>
-      <img src="screenshots/application-form.png" alt="Internship Application Form">
-    </td>
-  </tr>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/login.png" alt="Light Mode Login">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/login-dark.png" alt="Dark Mode Login">
+</td>
+</tr>
 </table>
 
-Students can review internship information and create application records using automatically populated account details.
+Students can securely access their accounts using their registered email and password.
 
-### My Applications
-
-<img src="screenshots/applications.png" alt="My Applications Page" width="100%">
-
-A centralized interface for viewing, editing, deleting, and monitoring saved internship applications.
-
-### Search and Status Filtering
-
-<img src="screenshots/search-filter.png" alt="Application Search and Filtering" width="100%">
-
-Applications can be filtered by keyword and status without modifying the underlying records.
-
-### Application Details and Editing
+### 02 / Student Registration
 
 <table>
-  <tr>
-    <td width="50%">
-      <strong>Application Details</strong>
-      <br><br>
-      <img src="screenshots/application-details.png" alt="Application Details">
-    </td>
-    <td width="50%">
-      <strong>Edit Application</strong>
-      <br><br>
-      <img src="screenshots/edit-application.png" alt="Edit Application">
-    </td>
-  </tr>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/registration.png" alt="Light Mode Registration">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/registration-dark.png" alt="Dark Mode Registration">
+</td>
+</tr>
 </table>
 
-Students can review and modify their saved application information.
+The registration form includes input validation, password confirmation, and a real-time password requirements checklist.
 
-### Delete Application
-
-<div align="center">
-  <img src="screenshots/delete-application.png" alt="Delete Application Confirmation" width="55%">
-</div>
-
-A confirmation dialog prevents accidental removal of application records.
-
-### Student Profile Management
+### 03 / Loading Screen
 
 <table>
-  <tr>
-    <td width="50%">
-      <strong>My Profile</strong>
-      <br><br>
-      <img src="screenshots/my-profile.png" alt="Student Profile">
-    </td>
-    <td width="50%">
-      <strong>Edit Profile</strong>
-      <br><br>
-      <img src="screenshots/edit-profile.png" alt="Edit Student Profile">
-    </td>
-  </tr>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/loading-screen.png" alt="Light Mode Loading Screen">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/loading-screen-dark.png" alt="Dark Mode Loading Screen">
+</td>
+</tr>
 </table>
 
-Students can maintain their personal, academic, and professional information directly within the application.
+A dedicated loading screen appears after successful authentication before opening the student workspace.
+
+### 04 / Dashboard Overview
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/overview.png" alt="Light Mode Dashboard">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/overview-dark.png" alt="Dark Mode Dashboard">
+</td>
+</tr>
+</table>
+
+The dashboard displays application statistics, status distribution, recent applications, and personalized student information.
+
+### 05 / Internship Directory
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/internships.png" alt="Light Mode Internships">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/internships-dark.png" alt="Dark Mode Internships">
+</td>
+</tr>
+</table>
+
+Students can browse preset internship listings and search by company name, position, or location.
+
+### 06 / Internship Details
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/internship-details.png" alt="Light Mode Internship Details">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/internship-details-dark.png" alt="Dark Mode Internship Details">
+</td>
+</tr>
+</table>
+
+Detailed information about the selected internship is displayed before creating an application record.
+
+### 07 / Application Form
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/application-form.png" alt="Light Mode Application Form">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/application-form-dark.png" alt="Dark Mode Application Form">
+</td>
+</tr>
+</table>
+
+Students can record application details, work arrangements, technical skills, and additional notes.
+
+### 08 / My Applications
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/applications.png" alt="Light Mode Applications">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/applications-dark.png" alt="Dark Mode Applications">
+</td>
+</tr>
+</table>
+
+A centralized workspace for viewing, editing, searching, and deleting saved application records.
+
+### 09 / Application Details
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/application-details.png" alt="Light Mode Application Details">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/application-details-dark.png" alt="Dark Mode Application Details">
+</td>
+</tr>
+</table>
+
+Students can review the complete information of a saved internship application.
+
+### 10 / Edit Application
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/edit-application.png" alt="Light Mode Edit Application">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/edit-application-dark.png" alt="Dark Mode Edit Application">
+</td>
+</tr>
+</table>
+
+Existing application records can be updated without creating duplicate entries.
+
+### 11 / Delete Application
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/delete-application.png" alt="Light Mode Delete Confirmation">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/delete-application-dark.png" alt="Dark Mode Delete Confirmation">
+</td>
+</tr>
+</table>
+
+Application deletion requires confirmation to prevent accidental removal.
+
+### 12 / Search and Filtering
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/search-filter.png" alt="Light Mode Search and Filter">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/search-filter-dark.png" alt="Dark Mode Search and Filter">
+</td>
+</tr>
+</table>
+
+Application records can be filtered using keywords and application statuses.
+
+### 13 / Student Profile
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/my-profile.png" alt="Light Mode Student Profile">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/my-profile-dark.png" alt="Dark Mode Student Profile">
+</td>
+</tr>
+</table>
+
+Students can view their personal, academic, and professional information.
+
+### 14 / Edit Profile
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/edit-profile.png" alt="Light Mode Edit Profile">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/edit-profile-dark.png" alt="Dark Mode Edit Profile">
+</td>
+</tr>
+</table>
+
+Profile information can be updated with appropriate input validation and confirmation.
+
+### 15 / Custom Dialogs
+
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Light Mode</strong>
+<br><br>
+<img src="screenshots/custom-dialog.png" alt="Light Mode Custom Dialog">
+</td>
+<td width="50%" align="center">
+<strong>Dark Mode</strong>
+<br><br>
+<img src="screenshots/custom-dialog-dark.png" alt="Dark Mode Custom Dialog">
+</td>
+</tr>
+</table>
+
+Custom dialogs provide consistent confirmation, warning, error, and success messages throughout the application.
 
 ---
 
 ## Technology Stack
 
-| Technology            | Purpose                             |
-| --------------------- | ----------------------------------- |
-| Python                | Core programming language           |
-| PyQt6                 | Graphical user interface            |
-| Qt Style Sheets (QSS) | Interface styling and customization |
-| SQLite                | Local database management           |
-| hashlib               | Password hashing                    |
-| Visual Studio Code    | Development environment             |
-| Git                   | Version control                     |
-| GitHub                | Repository hosting                  |
+| Technology             | Purpose                         |
+| ---------------------- | ------------------------------- |
+| Python                 | Core programming language       |
+| PyQt6                  | Desktop graphical interface     |
+| Qt Style Sheets        | Interface styling               |
+| SQLite                 | Local relational database       |
+| hashlib                | Password hashing                |
+| secrets                | Random password salt generation |
+| QSettings              | Persistent theme preferences    |
+| Qt Animation Framework | Interface animations            |
+| Visual Studio Code     | Development environment         |
+| Git                    | Version control                 |
+| GitHub                 | Repository hosting              |
+| Ruff                   | Development-time code analysis  |
 
 ---
 
@@ -230,97 +446,156 @@ Students can maintain their personal, academic, and professional information dir
 
 ```mermaid
 flowchart TD
-    A[InternTrack] --> B[Authentication]
-    A --> C[Student Workspace]
+    A[Launch InternTrack] --> B[Authentication]
 
-    B --> D[Login]
-    B --> E[Registration]
+    B --> C[Student Registration]
+    B --> D[Student Login]
 
-    C --> F[Dashboard]
-    C --> G[Internship Directory]
-    C --> H[Application Management]
-    C --> I[Student Profile]
+    C --> E[Input Validation]
+    E --> F[Password Validation]
+    F --> G[(SQLite Database)]
 
-    G --> J[Internship Details]
-    J --> K[Application Form]
+    D --> H[Verify Credentials]
+    H --> G
+    H -->|Successful Login| I[Loading Screen]
+    H -->|Invalid Credentials| D
 
-    H --> L[View Applications]
-    H --> M[Edit Applications]
-    H --> N[Delete Applications]
-    H --> O[Search and Filtering]
+    I --> J[Student Dashboard]
 
-    I --> P[View Profile]
-    I --> Q[Edit Profile]
+    J --> K[Overview]
+    J --> L[Internship Directory]
+    J --> M[Application Management]
+    J --> N[Student Profile]
 
-    D --> R[(SQLite Database)]
-    E --> R
-    F --> R
-    K --> R
-    H --> R
-    I --> R
+    L --> O[Internship Details]
+    O --> P[Application Form]
+
+    M --> Q[View Applications]
+    M --> R[Edit Applications]
+    M --> S[Delete Applications]
+    M --> T[Search and Filtering]
+
+    N --> U[View Profile]
+    N --> V[Edit Profile]
+
+    K --> G
+    P --> G
+    Q --> G
+    R --> G
+    S --> G
+    U --> G
+    V --> G
+
+    J --> W[Theme Management]
+    J --> X[UI Animations]
+    J --> Y[Custom Dialogs]
+    J --> Z[Logout]
+
+    Z --> D
 ```
+
+InternTrack uses a modular architecture that separates interface components, database operations, validation, and reusable interface utilities into individual Python modules.
+
+### System Components
+
+| Component              | Responsibility                                |
+| ---------------------- | --------------------------------------------- |
+| Authentication         | Handles registration, login, and logout       |
+| Student Dashboard      | Displays application summaries and navigation |
+| Internship Directory   | Provides preset internship listings           |
+| Application Management | Handles application CRUD operations           |
+| Student Profile        | Manages student information                   |
+| Database Management    | Handles persistent data storage               |
+| Password Validation    | Enforces registration password requirements   |
+| Theme Management       | Handles Light and Dark modes                  |
+| Animation Management   | Provides lightweight interface animations     |
+| Dialog Management      | Handles custom messages and confirmations     |
 
 ---
 
 ## CRUD Operations
 
-InternTrack supports complete CRUD operations for internship application records.
+InternTrack implements complete CRUD functionality for internship application records.
 
-| Operation | Implementation                       | Status    |
-| --------- | ------------------------------------ | --------- |
-| Create    | Record internship applications       | Completed |
-| Read      | View application records and details | Completed |
-| Update    | Edit saved application information   | Completed |
-| Delete    | Remove application records           | Completed |
+| Operation | Functionality                 | Status    |
+| --------- | ----------------------------- | --------- |
+| Create    | Add internship applications   | Completed |
+| Read      | View applications and details | Completed |
+| Update    | Edit application information  | Completed |
+| Delete    | Remove saved applications     | Completed |
+
+Student profiles support account creation, information retrieval, and profile updates.
 
 ---
 
-## Database
+## Object-Oriented Programming
 
-InternTrack uses SQLite to persist student account information and internship application records.
+InternTrack applies object-oriented programming principles through its Python and PyQt6 implementation.
 
-### Students
+| Concept             | Implementation                                            |
+| ------------------- | --------------------------------------------------------- |
+| Classes and Objects | Individual interface components and windows               |
+| Encapsulation       | Related attributes and methods grouped within classes     |
+| Inheritance         | Custom classes derived from PyQt6 widget classes          |
+| Polymorphism        | Overridden Qt event-handling methods                      |
+| Abstraction         | Reusable database, validation, and interface functions    |
+| Modularity          | Separate Python modules for major system responsibilities |
 
-Stores registered student accounts, academic information, and professional profiles.
+The modular structure improves readability, maintainability, and future development.
 
-- Student ID
-- First name and last name
-- University email
-- Academic program
-- Year level
-- Password hash
-- Contact number
-- Technical skills
-- About Me
+---
 
-### Applications
+## Database Design
 
-Stores internship application records associated with registered students.
+InternTrack uses SQLite to store student accounts and internship application records locally.
 
-- Application ID
-- Student reference
-- Internship reference
-- Company name
-- Internship position
-- Location
-- Application date
-- Contact number
-- Work arrangement
-- Technical skills
-- Additional notes
-- Application status
+### Students Table
+
+| Field            | Data Type | Description                  |
+| ---------------- | --------- | ---------------------------- |
+| id               | INTEGER   | Primary key                  |
+| first_name       | TEXT      | Student first name           |
+| last_name        | TEXT      | Student last name            |
+| student_id       | TEXT      | Unique university student ID |
+| email            | TEXT      | Unique university email      |
+| program          | TEXT      | Academic program             |
+| year_level       | TEXT      | Current year level           |
+| password_hash    | TEXT      | Hashed account password      |
+| contact_number   | TEXT      | Student contact number       |
+| technical_skills | TEXT      | Student technical skills     |
+| about_me         | TEXT      | Personal description         |
+| created_at       | TEXT      | Account creation timestamp   |
+
+### Applications Table
+
+| Field            | Data Type | Description                             |
+| ---------------- | --------- | --------------------------------------- |
+| id               | INTEGER   | Primary key                             |
+| student_id       | INTEGER   | Foreign key referencing student account |
+| internship_id    | INTEGER   | Preset internship identifier            |
+| company          | TEXT      | Company name                            |
+| position         | TEXT      | Internship position                     |
+| location         | TEXT      | Internship location                     |
+| application_date | TEXT      | Recorded application date               |
+| contact_number   | TEXT      | Applicant contact number                |
+| arrangement      | TEXT      | On-site, Hybrid, or Remote              |
+| technical_skills | TEXT      | Application-related skills              |
+| notes            | TEXT      | Additional application notes            |
+| status           | TEXT      | Application status                      |
+| created_at       | TEXT      | Record creation timestamp               |
+| updated_at       | TEXT      | Last modification timestamp             |
 
 ### Entity Relationship Diagram
 
 ```mermaid
 erDiagram
-    STUDENTS ||--o{ APPLICATIONS : records
+    STUDENTS ||--o{ APPLICATIONS : manages
 
     STUDENTS {
         INTEGER id PK
-        TEXT student_id UK
         TEXT first_name
         TEXT last_name
+        TEXT student_id UK
         TEXT email UK
         TEXT program
         TEXT year_level
@@ -349,6 +624,35 @@ erDiagram
     }
 ```
 
+### Application Statuses
+
+| Status              | Description                                  |
+| ------------------- | -------------------------------------------- |
+| Pending             | Application record awaiting further progress |
+| Under Review        | Application being reviewed                   |
+| Interview Scheduled | Application with an arranged interview       |
+| Accepted            | Successful application                       |
+| Rejected            | Unsuccessful application                     |
+
+The database supports these status values for displaying and filtering application records.
+
+Student-controlled status updates are outside the current implementation.
+
+### Data Integrity and Security
+
+- Unique student identifiers and email addresses
+- Foreign key constraints
+- Duplicate application prevention
+- Parameterized SQL queries
+- Persistent local storage
+- Input validation before database operations
+- Salted password hashing
+- Student-specific application records
+
+The database is initialized automatically when the application starts.
+
+Local database files are excluded from the repository to protect student information.
+
 ---
 
 ## Project Structure
@@ -360,81 +664,94 @@ InternTrack/
 │   ├── company_logo/
 │   ├── interntrack_logo.png
 │   ├── um_background.webp
-│   ├── um_logo.webp
-│   ├── cce_logo.png
-│   ├── chevron_down.svg
-│   └── profile_chevron.svg
+│   └── Other interface assets
 │
 ├── screenshots/
-│   ├── login.png
-│   ├── registration.png
-│   ├── overview.png
-│   ├── internships.png
-│   ├── internship-details.png
-│   ├── application-form.png
-│   ├── applications.png
-│   ├── application-details.png
-│   ├── edit-application.png
-│   ├── delete-application.png
-│   ├── search-filter.png
-│   ├── my-profile.png
-│   └── edit-profile.png
+│   ├── Light Mode screenshots
+│   └── Dark Mode screenshots
 │
 ├── main.py
 ├── database.py
 ├── login.py
 ├── register.py
+├── password_validation.py
 │
 ├── dashboard.py
-├── dashboard.qss
-│
 ├── internships.py
 ├── internships_page.py
-├── internships.qss
-│
-├── application_form.py
-├── application_form.qss
 ├── applications_page.py
-├── applications.qss
+├── application_form.py
 ├── application_updates.py
 ├── edit_application.py
 │
 ├── profile_page.py
 ├── profile_updates.py
 ├── edit_profile.py
-├── profile.qss
 │
 ├── ui_theme.py
+├── animations.py
+├── dialog_theme.py
+├── loading_screen.py
+│
 ├── styles.qss
+├── styles_dark.qss
+├── dashboard.qss
+├── dashboard_dark.qss
+├── internships.qss
+├── internships_dark.qss
+├── applications.qss
+├── applications_dark.qss
+├── application_form.qss
+├── application_form_dark.qss
+├── profile.qss
+├── profile_dark.qss
+├── loading_screen.qss
+├── loading_screen_dark.qss
+│
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-The local `interntrack.db` database is initialized when the application runs and is excluded from version control.
+### Core Modules
 
----
+| File                     | Responsibility                          |
+| ------------------------ | --------------------------------------- |
+| `main.py`                | Application entry point and navigation  |
+| `database.py`            | Database initialization and operations  |
+| `login.py`               | Student authentication                  |
+| `register.py`            | Student account registration            |
+| `password_validation.py` | Password requirements and validation    |
+| `dashboard.py`           | Student dashboard and navigation        |
+| `internships.py`         | Preset internship dataset               |
+| `internships_page.py`    | Internship browsing and searching       |
+| `applications_page.py`   | Application records and filtering       |
+| `application_form.py`    | Application creation                    |
+| `application_updates.py` | Application update and deletion         |
+| `edit_application.py`    | Application editing interface           |
+| `profile_page.py`        | Student profile display                 |
+| `profile_updates.py`     | Student profile database operations     |
+| `edit_profile.py`        | Student profile editing                 |
+| `ui_theme.py`            | Centralized theme management            |
+| `animations.py`          | Reusable interface animations           |
+| `dialog_theme.py`        | Custom confirmation and message dialogs |
+| `loading_screen.py`      | Post-login loading interface            |
 
-## Module Overview
+### Stylesheets
 
-| File                     | Description                                                       |
-| ------------------------ | ----------------------------------------------------------------- |
-| `main.py`                | Application entry point and window navigation                     |
-| `database.py`            | Database initialization, authentication, and application creation |
-| `login.py`               | Student login interface                                           |
-| `register.py`            | Student registration interface                                    |
-| `dashboard.py`           | Main student workspace and dynamic application statistics         |
-| `internships.py`         | Preset internship directory data                                  |
-| `internships_page.py`    | Internship browsing, searching, and details                       |
-| `application_form.py`    | Internship application form and validation                        |
-| `applications_page.py`   | Application records, search, filtering, and management            |
-| `application_updates.py` | Application update and deletion operations                        |
-| `edit_application.py`    | Editable application information dialog                           |
-| `profile_page.py`        | Student profile viewing                                           |
-| `profile_updates.py`     | Student profile validation and database updates                   |
-| `edit_profile.py`        | Student profile editing interface                                 |
-| `ui_theme.py`            | Shared interface components and theme utilities                   |
-| `*.qss`                  | Graphical interface styling                                       |
+The application uses separate QSS files for Light and Dark modes.
+
+| Stylesheet             | Interface                       |
+| ---------------------- | ------------------------------- |
+| `styles.qss`           | Authentication                  |
+| `dashboard.qss`        | Dashboard and shared components |
+| `internships.qss`      | Internship directory            |
+| `applications.qss`     | Application management          |
+| `application_form.qss` | Application forms               |
+| `profile.qss`          | Student profile                 |
+| `loading_screen.qss`   | Loading screen                  |
+
+Each stylesheet has a corresponding `_dark.qss` version.
 
 ---
 
@@ -442,150 +759,267 @@ The local `interntrack.db` database is initialized when the application runs and
 
 ### Prerequisites
 
-- Python 3
+- Python 3.10 or later, compatible with PyQt6
 - Git
-- pip
-- A desktop operating system compatible with PyQt6
+- Windows desktop environment
+- Visual Studio Code or another Python editor
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
-```bash
+```powershell
 git clone https://github.com/louitopia/InternTrack.git
 cd InternTrack
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
-```bash
-python -m venv .venv
+```powershell
+py -m venv .venv
 ```
 
-Activate the virtual environment on Windows:
+### 3. Activate the Virtual Environment
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 4. Install Dependencies
 
-```bash
-pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 5. Run InternTrack
 
-```bash
+```powershell
 python main.py
 ```
 
-The SQLite database will be initialized automatically when the application starts.
+The application automatically creates its SQLite database on first launch.
 
-### 5. Create a student account
+### Alternative Installation
 
-Register using the required student information and a university-formatted email address.
+For users running Python through the Windows Python launcher without a virtual environment:
 
-Use a unique password specifically for InternTrack. Do not use your actual university account password.
+```powershell
+py -m pip install -r requirements.txt
+py main.py
+```
 
----
+If PowerShell prevents virtual environment activation, the application's virtual environment can also be used directly:
 
-## Security and Data Validation
-
-- Salted password hashing
-- Parameterized SQL queries
-- Required field validation
-- University email format validation
-- Duplicate account prevention
-- Duplicate application prevention
-- Contact number validation
-- Application date validation
-- Student-specific record retrieval
-- Account-specific update and deletion operations
-- Confirmation before permanent deletion
-- Local database files excluded from version control
-
-University email validation checks the address format only. It does not verify ownership of the email account.
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
 
 ---
 
-## Development Roadmap
+## Using InternTrack
 
-### Completed
+### Getting Started
 
-- [x] Project initialization
-- [x] Console-based prototype
-- [x] Student registration and authentication
-- [x] SQLite database integration
-- [x] PyQt6 graphical user interface
-- [x] Student dashboard
-- [x] Internship directory
-- [x] Internship search functionality
-- [x] Internship details dialog
-- [x] Application form
-- [x] Automatic student information population
-- [x] Application validation
-- [x] Duplicate application prevention
-- [x] Application record viewing
-- [x] Application search and status filtering
-- [x] Application editing
-- [x] Application deletion
-- [x] Dynamic dashboard statistics
-- [x] Light-theme interface redesign
-- [x] Student profile viewing
-- [x] Student profile editing
-- [x] Application screenshots
+1. Launch the application.
+2. Register a student account using a university email address.
+3. Create a password that satisfies the password requirements.
+4. Log in with the registered credentials.
+5. Access the student dashboard.
 
-### In Progress
+### Managing Applications
 
-- [ ] Final GUI refinements
-- [ ] System testing and bug fixes
-- [ ] Code organization and cleanup
-- [ ] Final technical documentation
+1. Navigate to the Internships page.
+2. Browse or search for an internship.
+3. Open the internship details.
+4. Complete the application form.
+5. Confirm the application record.
+6. Manage saved records through My Applications.
 
-### Future Development
+### Managing Your Profile
 
-- [ ] Application status management
-- [ ] Interview scheduling
-- [ ] Supporting document attachments
-- [ ] Password management
+1. Open the student profile dropdown.
+2. Select My Profile or Edit Profile.
+3. Update the available information.
+4. Save and confirm the changes.
+
+### Switching Themes
+
+1. Open the student profile dropdown.
+2. Select Switch to Dark Mode or Switch to Light Mode.
+3. The selected theme is automatically saved.
 
 ---
 
-## Current Scope
+## System Testing
 
-The current version focuses exclusively on the student subsystem.
+Manual system testing was performed during development to verify the application's functionality.
 
-InternTrack is intended to demonstrate fundamental programming concepts, graphical interface development, database integration, data validation, and CRUD operations.
+| Test ID | Test Area                            | Status |
+| ------- | ------------------------------------ | ------ |
+| T01     | Student registration                 | Passed |
+| T02     | Required field validation            | Passed |
+| T03     | Duplicate account prevention         | Passed |
+| T04     | University email validation          | Passed |
+| T05     | Strict password validation           | Passed |
+| T06     | Live password requirements checklist | Passed |
+| T07     | Student authentication               | Passed |
+| T08     | Invalid login handling               | Passed |
+| T09     | Dashboard navigation                 | Passed |
+| T10     | Application statistics               | Passed |
+| T11     | Internship browsing                  | Passed |
+| T12     | Internship searching                 | Passed |
+| T13     | Application creation                 | Passed |
+| T14     | Application retrieval                | Passed |
+| T15     | Application editing                  | Passed |
+| T16     | Application deletion                 | Passed |
+| T17     | Duplicate application prevention     | Passed |
+| T18     | Application filtering                | Passed |
+| T19     | Student profile retrieval            | Passed |
+| T20     | Student profile updates              | Passed |
+| T21     | Database persistence                 | Passed |
+| T22     | Student record isolation             | Passed |
+| T23     | Light Mode                           | Passed |
+| T24     | Dark Mode                            | Passed |
+| T25     | Persistent theme preference          | Passed |
+| T26     | Custom dialogs                       | Passed |
+| T27     | Post-login loading screen            | Passed |
+| T28     | UI animations                        | Passed |
+| T29     | Logout confirmation                  | Passed |
+| T30     | Application stability                | Passed |
 
-Company-side management, direct internship submissions, and other advanced functionalities are outside the scope of the current implementation.
+These results reflect manual developer testing.
+
+### Code Verification
+
+Python syntax and installed dependencies can be checked using:
+
+```powershell
+py -m compileall -q .
+py -m pip check
+```
+
+Optional static analysis using Ruff:
+
+```powershell
+py -m pip install ruff
+py -m ruff check . --select F401,F811,F821,F841
+```
+
+### Database Integrity Check
+
+The following command checks the SQLite database without modifying its records:
+
+```powershell
+py -c "import sqlite3; c=sqlite3.connect('file:interntrack.db?mode=ro', uri=True); print(c.execute('PRAGMA integrity_check').fetchall()); print(c.execute('PRAGMA foreign_key_check').fetchall()); c.close()"
+```
 
 ---
 
-## Author
+## Development Journey
+
+InternTrack was developed incrementally, starting with a console-based Python prototype before transitioning into a database-driven desktop application.
+
+| Phase | Development Focus                  | Status      |
+| ----- | ---------------------------------- | ----------- |
+| 01    | Program planning and documentation | Completed   |
+| 02    | Console-based prototype            | Completed   |
+| 03    | Student account management         | Completed   |
+| 04    | SQLite database integration        | Completed   |
+| 05    | PyQt6 interface development        | Completed   |
+| 06    | Internship directory               | Completed   |
+| 07    | Application CRUD operations        | Completed   |
+| 08    | Search and status filtering        | Completed   |
+| 09    | Student profile management         | Completed   |
+| 10    | Light and Dark modes               | Completed   |
+| 11    | Interface refinements              | Completed   |
+| 12    | UI animations                      | Completed   |
+| 13    | Post-login loading screen          | Completed   |
+| 14    | Custom dialogs                     | Completed   |
+| 15    | Code cleanup and documentation     | Completed   |
+| 16    | Enhanced password validation       | Completed   |
+| 17    | System testing                     | Completed   |
+| 18    | Final documentation                | In Progress |
+| 19    | Version 1.0 release                | Pending     |
+
+---
+
+## Project Limitations
+
+InternTrack currently focuses on the student subsystem.
+
+- Internship listings are preset demonstration records, not verified live vacancies.
+- Application records are stored locally.
+- Applications are not transmitted to external companies.
+- University email validation checks the address format, not email ownership.
+- Company and HR account management are not implemented.
+- Interview scheduling and document attachments are not implemented.
+- Application status editing is not available in the current student interface.
+- Password recovery and password changing are not implemented.
+
+These features are outside the scope of the current academic version.
+
+---
+
+## Future Enhancements
+
+Potential improvements beyond the current version include:
+
+- Company and HR management subsystem
+- Verified internship listings
+- Application status management
+- Interview scheduling
+- Document attachment support
+- Password recovery and password changing
+- Application deadline reminders
+- Application report exports
+- Account management improvements
+
+---
+
+## Developer
 
 **John Louie Bingil**
 
-Bachelor of Science in Computer Science  
-College of Computing Education  
+Bachelor of Science in Computer Science
+
+College of Computing Education
+
 University of Mindanao
 
-[![GitHub](https://img.shields.io/badge/GitHub-louitopia-181717?style=flat-square&logo=github)](https://github.com/louitopia)
+[![GitHub](https://img.shields.io/badge/GitHub-louitopia-191B20?style=for-the-badge&logo=github&logoColor=F5C518)](https://github.com/louitopia)
+
+---
+
+## References
+
+- [Python Documentation](https://docs.python.org/3/)
+- [PyQt6 Documentation](https://www.riverbankcomputing.com/static/Docs/PyQt6/)
+- [Qt Documentation](https://doc.qt.io/qt-6/)
+- [SQLite Documentation](https://www.sqlite.org/docs.html)
+- [Git Documentation](https://git-scm.com/doc)
+- [GitHub Documentation](https://docs.github.com/)
+- [Ruff Documentation](https://docs.astral.sh/ruff/)
 
 ---
 
 ## Acknowledgments
 
-Developed as part of the CS 26 academic requirements at the University of Mindanao.
-
-University and company logos are used for academic demonstration and identification purposes.
+- University of Mindanao
+- College of Computing Education
+- CS 26 instructors
+- Python community
+- Qt and PyQt6 community
+- SQLite community
 
 ---
 
 <div align="center">
 
-<img src="assets/interntrack_logo.png" width="50" alt="InternTrack Logo">
+<img src="assets/interntrack_logo.png" width="65" alt="InternTrack Logo">
 
-**InternTrack © 2026**
+**InternTrack**
 
-CS 26 Academic Project · University of Mindanao
+Your internship journey, organized in one place.
+
+Developed as an academic project · 2026
 
 </div>

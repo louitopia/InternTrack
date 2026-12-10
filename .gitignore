@@ -8,3 +8,5 @@ interntrack.db
 *.db-shm
 __pycache__/
 uploads/
+*.bak
+.ruff_cache/
