@@ -31,6 +31,7 @@ NAVIGATION_DURATION = 160
 _controller = None
 
 
+# ANIMATION SETTINGS
 def animation_settings():
     return QSettings(
         "InternTrack",
@@ -38,6 +39,7 @@ def animation_settings():
     )
 
 
+# ANIMATIONS ENABLED
 def animations_enabled():
     return True
 
@@ -57,6 +59,7 @@ def stop_animation(widget, name):
         setattr(widget, name, None)
 
 
+# FADE IN
 def fade_in(widget, duration=PAGE_DURATION):
     if widget is None:
         return
@@ -79,6 +82,7 @@ def animate_counter(
 
     target = int(target)
 
+    # DISPLAY
     def display(value):
         label.setText(
             f"{int(value):0{digits}d}"
@@ -101,13 +105,16 @@ def animate_counter(
         display(target)
         return
 
+    # CREATE VALUE ANIMATION
     animation = QVariantAnimation(label)
 
     animation.setStartValue(previous)
     animation.setEndValue(target)
 
+    # SET ANIMATION DURATION
     animation.setDuration(duration)
 
+    # SET ANIMATION CURVE
     animation.setEasingCurve(
         QEasingCurve.Type.OutCubic
     )
@@ -131,14 +138,17 @@ def animate_dialog(dialog):
     )
 
     if not animations_enabled():
+        # SET WINDOW OPACITY
         dialog.setWindowOpacity(1.0)
         return
 
     if not dialog.isWindow():
         return
 
+    # SET WINDOW OPACITY
     dialog.setWindowOpacity(0.90)
 
+    # CREATE PROPERTY ANIMATION
     animation = QPropertyAnimation(
         dialog,
         b"windowOpacity",
@@ -148,14 +158,17 @@ def animate_dialog(dialog):
     animation.setStartValue(0.90)
     animation.setEndValue(1.0)
 
+    # SET ANIMATION DURATION
     animation.setDuration(
         DIALOG_DURATION
     )
 
+    # SET ANIMATION CURVE
     animation.setEasingCurve(
         QEasingCurve.Type.OutCubic
     )
 
+    # SET WINDOW OPACITY
     animation.finished.connect(
         lambda: dialog.setWindowOpacity(1.0)
     )
@@ -172,6 +185,7 @@ def update_navigation():
     if app is None:
         return
 
+    # UPDATE INTERFACE COMPONENTS
     for button in app.allWidgets():
         if not isinstance(button, QPushButton):
             continue
@@ -211,6 +225,7 @@ def update_navigation():
                 Qt.WidgetAttribute.WA_TransparentForMouseEvents
             )
 
+            # APPLY INTERFACE STYLING
             indicator.setStyleSheet(
                 "QFrame {"
                 "background-color: #F5C518;"
@@ -242,6 +257,7 @@ def update_navigation():
             indicator.setGeometry(target)
             continue
 
+        # CREATE PROPERTY ANIMATION
         animation = QPropertyAnimation(
             indicator,
             b"geometry",
@@ -254,10 +270,12 @@ def update_navigation():
 
         animation.setEndValue(target)
 
+        # SET ANIMATION DURATION
         animation.setDuration(
             NAVIGATION_DURATION
         )
 
+        # SET ANIMATION CURVE
         animation.setEasingCurve(
             QEasingCurve.Type.OutCubic
         )
@@ -267,10 +285,13 @@ def update_navigation():
         animation.start()
 
 
+# ANIMATION CONTROLLER CLASS
 class AnimationController(QObject):
+    # INITIALIZE COMPONENT
     def __init__(self, parent=None):
         super().__init__(parent)
 
+        # CREATE TIMER
         self.navigation_timer = QTimer(self)
 
         self.navigation_timer.setSingleShot(True)
@@ -279,9 +300,11 @@ class AnimationController(QObject):
             update_navigation
         )
 
+    # SCHEDULE NAVIGATION
     def schedule_navigation(self):
         self.navigation_timer.start(0)
 
+    # EVENT FILTER
     def eventFilter(self, widget, event):
         event_type = event.type()
 
@@ -296,6 +319,7 @@ class AnimationController(QObject):
                         "_dialog_animation"
                     )
 
+                    # SET WINDOW OPACITY
                     widget.setWindowOpacity(1.0)
 
         if isinstance(widget, QPushButton):

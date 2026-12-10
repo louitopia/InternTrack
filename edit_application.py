@@ -29,7 +29,9 @@ from ui_theme import (
 )
 
 
+# EDIT APPLICATION DIALOG CLASS
 class EditApplicationDialog(QDialog):
+    # INITIALIZE COMPONENT
     def __init__(
         self,
         application,
@@ -45,21 +47,26 @@ class EditApplicationDialog(QDialog):
             "editApplicationDialog"
         )
 
+        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Edit Application"
         )
 
         self.resize(720, 690)
+        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(550, 480)
 
         set_window_icon(self)
 
+        # CREATE VERTICAL LAYOUT
         main_layout = QVBoxLayout(self)
 
+        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(
             26, 24, 26, 20
         )
 
+        # SET LAYOUT SPACING
         main_layout.setSpacing(18)
 
         main_layout.addLayout(
@@ -70,6 +77,7 @@ class EditApplicationDialog(QDialog):
             create_separator()
         )
 
+        # CREATE SCROLL AREA
         self.scroll_area = QScrollArea()
 
         self.scroll_area.setWidgetResizable(
@@ -90,12 +98,15 @@ class EditApplicationDialog(QDialog):
             "editApplicationContent"
         )
 
+        # CREATE VERTICAL LAYOUT
         content_layout = QVBoxLayout(content)
 
+        # SET LAYOUT MARGINS
         content_layout.setContentsMargins(
             0, 0, 6, 0
         )
 
+        # SET LAYOUT SPACING
         content_layout.setSpacing(16)
 
         content_layout.addWidget(
@@ -127,6 +138,7 @@ class EditApplicationDialog(QDialog):
             self.create_footer()
         )
 
+        # APPLY THEME STYLESHEET
         apply_stylesheets(
             self,
             "dashboard.qss",
@@ -135,9 +147,12 @@ class EditApplicationDialog(QDialog):
 
         self.populate_fields()
 
+    # CREATE HEADER
     def create_header(self):
+        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout()
 
+        # SET LAYOUT SPACING
         layout.setSpacing(16)
 
         logo = create_company_logo(
@@ -145,8 +160,10 @@ class EditApplicationDialog(QDialog):
             72
         )
 
+        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
 
+        # SET LAYOUT SPACING
         information.setSpacing(5)
 
         information.addWidget(
@@ -187,15 +204,19 @@ class EditApplicationDialog(QDialog):
 
         return layout
 
+    # CREATE FIELD
     def create_field(self, title, widget):
         container = QWidget()
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(container)
 
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             0, 0, 0, 0
         )
 
+        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         label = create_label(
@@ -211,6 +232,7 @@ class EditApplicationDialog(QDialog):
 
         return container
 
+    # CREATE INFORMATION PANEL
     def create_information_panel(self):
         panel = QFrame()
 
@@ -218,12 +240,15 @@ class EditApplicationDialog(QDialog):
             "editApplicationPanel"
         )
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
 
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             20, 18, 20, 18
         )
 
+        # SET LAYOUT SPACING
         layout.setSpacing(15)
 
         layout.addWidget(
@@ -246,6 +271,7 @@ class EditApplicationDialog(QDialog):
             create_separator()
         )
 
+        # CREATE DATE INPUT
         self.application_date_input = QDateEdit()
 
         self.application_date_input.setCalendarPopup(
@@ -260,6 +286,7 @@ class EditApplicationDialog(QDialog):
             "MMMM dd, yyyy"
         )
 
+        # CREATE DROPDOWN MENU
         self.arrangement_input = QComboBox()
 
         self.arrangement_input.addItems([
@@ -268,6 +295,7 @@ class EditApplicationDialog(QDialog):
             "Remote"
         ])
 
+        # CREATE GRID LAYOUT
         grid = QGridLayout()
 
         grid.setHorizontalSpacing(16)
@@ -294,6 +322,7 @@ class EditApplicationDialog(QDialog):
 
         layout.addLayout(grid)
 
+        # CREATE INPUT FIELD
         self.contact_input = QLineEdit()
 
         self.contact_input.setPlaceholderText(
@@ -309,6 +338,7 @@ class EditApplicationDialog(QDialog):
             )
         )
 
+        # CREATE TEXT AREA
         self.skills_input = QTextEdit()
 
         self.skills_input.setAcceptRichText(False)
@@ -326,6 +356,7 @@ class EditApplicationDialog(QDialog):
             )
         )
 
+        # CREATE TEXT AREA
         self.notes_input = QTextEdit()
 
         self.notes_input.setAcceptRichText(False)
@@ -345,9 +376,12 @@ class EditApplicationDialog(QDialog):
 
         return panel
 
+    # CREATE FOOTER
     def create_footer(self):
+        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout()
 
+        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         layout.addWidget(
@@ -422,6 +456,7 @@ class EditApplicationDialog(QDialog):
 
     # SAVE APPLICATION CHANGES
     def save_changes(self):
+        # REQUEST USER CONFIRMATION
         confirmation = QMessageBox.question(
             self,
             "Confirm Changes",
@@ -431,11 +466,14 @@ class EditApplicationDialog(QDialog):
             QMessageBox.StandardButton.No
         )
 
+        # CHECK USER CONFIRMATION
         if confirmation != QMessageBox.StandardButton.Yes:
             return
 
+        # DISABLE COMPONENT
         self.save_button.setEnabled(False)
 
+        # UPDATE APPLICATION RECORD
         success, message = update_application(
             application_id=self.application["id"],
             student_id=self.student["id"],
@@ -458,19 +496,23 @@ class EditApplicationDialog(QDialog):
         )
 
         if success:
+            # DISPLAY INFORMATION MESSAGE
             QMessageBox.information(
                 self,
                 "Application Updated",
                 message
             )
 
+            # ACCEPT DIALOG
             self.accept()
 
         else:
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Unable to Update Application",
                 message
             )
 
+            # ENABLE COMPONENT
             self.save_button.setEnabled(True)

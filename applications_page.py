@@ -39,20 +39,25 @@ from ui_theme import (
 
 # FORMAT APPLICATION DATE
 def format_date(value):
+    # HANDLE POSSIBLE ERRORS
     try:
         return date.fromisoformat(value).strftime(
             "%b %d, %Y"
         )
 
+    # HANDLE EXCEPTION
     except (ValueError, TypeError):
         return str(value or "")
 
 
 # RETRIEVE STUDENT APPLICATIONS
 def get_student_applications(student_id):
+    # CONNECT TO DATABASE
     connection = get_connection()
 
+    # HANDLE POSSIBLE ERRORS
     try:
+        # EXECUTE DATABASE QUERY
         cursor = connection.execute("""
             SELECT *
             FROM applications
@@ -66,10 +71,13 @@ def get_student_applications(student_id):
         ]
 
     finally:
+        # CLOSE DATABASE CONNECTION
         connection.close()
 
 
+# APPLICATION DETAILS DIALOG CLASS
 class ApplicationDetailsDialog(QDialog):
+    # INITIALIZE COMPONENT
     def __init__(self, application, parent=None):
         super().__init__(parent)
 
@@ -77,19 +85,25 @@ class ApplicationDetailsDialog(QDialog):
 
         self.setObjectName("applicationDetailsDialog")
 
+        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Application Details"
         )
 
         self.resize(650, 620)
+        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(520, 450)
 
         set_window_icon(self)
 
+        # CREATE VERTICAL LAYOUT
         main_layout = QVBoxLayout(self)
+        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(26, 24, 26, 20)
+        # SET LAYOUT SPACING
         main_layout.setSpacing(18)
 
+        # CREATE HORIZONTAL LAYOUT
         header = QHBoxLayout()
         header.setSpacing(16)
 
@@ -97,7 +111,9 @@ class ApplicationDetailsDialog(QDialog):
             application["company"], 72
         )
 
+        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
+        # SET LAYOUT SPACING
         information.setSpacing(5)
 
         information.addWidget(
@@ -129,6 +145,7 @@ class ApplicationDetailsDialog(QDialog):
         main_layout.addLayout(header)
         main_layout.addWidget(create_separator())
 
+        # CREATE SCROLL AREA
         scroll_area = QScrollArea()
         scroll_area.setWidgetResizable(True)
 
@@ -146,8 +163,11 @@ class ApplicationDetailsDialog(QDialog):
             "applicationDetailsContent"
         )
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(content)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 6, 0)
+        # SET LAYOUT SPACING
         layout.setSpacing(16)
 
         status_panel = QFrame()
@@ -156,8 +176,10 @@ class ApplicationDetailsDialog(QDialog):
             "detailsStatusPanel"
         )
 
+        # CREATE HORIZONTAL LAYOUT
         status_layout = QHBoxLayout(status_panel)
 
+        # SET LAYOUT MARGINS
         status_layout.setContentsMargins(
             14, 12, 14, 12
         )
@@ -186,6 +208,7 @@ class ApplicationDetailsDialog(QDialog):
             )
         )
 
+        # CREATE GRID LAYOUT
         grid = QGridLayout()
         grid.setHorizontalSpacing(20)
         grid.setVerticalSpacing(18)
@@ -259,6 +282,7 @@ class ApplicationDetailsDialog(QDialog):
         main_layout.addWidget(scroll_area, 1)
         main_layout.addWidget(create_separator())
 
+        # CREATE HORIZONTAL LAYOUT
         footer = QHBoxLayout()
         footer.addStretch()
 
@@ -274,17 +298,22 @@ class ApplicationDetailsDialog(QDialog):
 
         main_layout.addLayout(footer)
 
+        # APPLY THEME STYLESHEET
         apply_stylesheets(
             self,
             "dashboard.qss",
             "applications.qss"
         )
 
+    # CREATE DETAIL FIELD
     def create_detail_field(self, name, value):
         container = QWidget()
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(container)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 0, 0)
+        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         layout.addWidget(
@@ -306,12 +335,15 @@ class ApplicationDetailsDialog(QDialog):
         return container
 
 
+# DELETE APPLICATION DIALOG CLASS
 class DeleteApplicationDialog(QDialog):
+    # INITIALIZE COMPONENT
     def __init__(self, application, parent=None):
         super().__init__(parent)
 
         self.setObjectName("deleteApplicationDialog")
 
+        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Delete Application"
         )
@@ -320,8 +352,11 @@ class DeleteApplicationDialog(QDialog):
 
         set_window_icon(self)
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(26, 24, 26, 24)
+        # SET LAYOUT SPACING
         layout.setSpacing(16)
 
         layout.addWidget(
@@ -353,19 +388,24 @@ class DeleteApplicationDialog(QDialog):
             "deleteRecordPanel"
         )
 
+        # CREATE HORIZONTAL LAYOUT
         record_layout = QHBoxLayout(record_panel)
 
+        # SET LAYOUT MARGINS
         record_layout.setContentsMargins(
             14, 14, 14, 14
         )
 
+        # SET LAYOUT SPACING
         record_layout.setSpacing(12)
 
         logo = create_company_logo(
             application["company"], 52
         )
 
+        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
+        # SET LAYOUT SPACING
         information.setSpacing(5)
 
         information.addWidget(
@@ -409,7 +449,9 @@ class DeleteApplicationDialog(QDialog):
 
         layout.addWidget(create_separator())
 
+        # CREATE HORIZONTAL LAYOUT
         buttons = QHBoxLayout()
+        # SET LAYOUT SPACING
         buttons.setSpacing(10)
         buttons.addStretch()
 
@@ -438,6 +480,7 @@ class DeleteApplicationDialog(QDialog):
 
         layout.addLayout(buttons)
 
+        # APPLY THEME STYLESHEET
         apply_stylesheets(
             self,
             "dashboard.qss",
@@ -447,9 +490,11 @@ class DeleteApplicationDialog(QDialog):
         cancel_button.setFocus()
 
 
+# APPLICATIONS PAGE CLASS
 class ApplicationsPage(QWidget):
     explore_requested = pyqtSignal()
 
+    # INITIALIZE COMPONENT
     def __init__(self, student):
         super().__init__()
 
@@ -460,10 +505,14 @@ class ApplicationsPage(QWidget):
 
         self.setObjectName("applicationsPage")
 
+        # CREATE VERTICAL LAYOUT
         main_layout = QVBoxLayout(self)
+        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(0, 0, 0, 0)
+        # SET LAYOUT SPACING
         main_layout.setSpacing(0)
 
+        # CREATE SCROLL AREA
         self.scroll_area = QScrollArea()
         self.scroll_area.setWidgetResizable(True)
 
@@ -477,8 +526,11 @@ class ApplicationsPage(QWidget):
 
         content = CampusBackground()
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(content)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(36, 22, 36, 12)
+        # SET LAYOUT SPACING
         layout.setSpacing(20)
 
         layout.addWidget(
@@ -505,12 +557,14 @@ class ApplicationsPage(QWidget):
 
         main_layout.addWidget(self.scroll_area)
 
+        # APPLY THEME STYLESHEET
         apply_stylesheets(
             self,
             "dashboard.qss",
             "applications.qss"
         )
 
+        # CONNECT TEXT CHANGE SIGNAL
         self.search_input.textChanged.connect(
             self.apply_filters
         )
@@ -519,6 +573,7 @@ class ApplicationsPage(QWidget):
             self.apply_filters
         )
 
+    # CREATE SUMMARY CARD
     def create_summary_card(
         self,
         title,
@@ -533,8 +588,11 @@ class ApplicationsPage(QWidget):
 
         panel.setMinimumHeight(130)
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(20, 16, 20, 16)
+        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         layout.addWidget(
@@ -569,8 +627,11 @@ class ApplicationsPage(QWidget):
 
         return panel, value
 
+    # CREATE SUMMARY CARDS
     def create_summary_cards(self):
+        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout()
+        # SET LAYOUT SPACING
         layout.setSpacing(16)
 
         total_card, self.total_count = (
@@ -601,6 +662,7 @@ class ApplicationsPage(QWidget):
 
         return layout
 
+    # CREATE FILTER PANEL
     def create_filter_panel(self):
         panel = QFrame()
 
@@ -608,17 +670,23 @@ class ApplicationsPage(QWidget):
             "applicationFilterPanel"
         )
 
+        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(panel)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 0, 0)
+        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
         search_container = QWidget()
 
+        # CREATE VERTICAL LAYOUT
         search_layout = QVBoxLayout(
             search_container
         )
 
+        # SET LAYOUT MARGINS
         search_layout.setContentsMargins(0, 0, 0, 0)
+        # SET LAYOUT SPACING
         search_layout.setSpacing(6)
 
         search_label = create_label(
@@ -626,6 +694,7 @@ class ApplicationsPage(QWidget):
             "filterFieldLabel"
         )
 
+        # CREATE INPUT FIELD
         self.search_input = QLineEdit()
 
         self.search_input.setObjectName(
@@ -646,11 +715,14 @@ class ApplicationsPage(QWidget):
 
         status_container = QWidget()
 
+        # CREATE VERTICAL LAYOUT
         status_layout = QVBoxLayout(
             status_container
         )
 
+        # SET LAYOUT MARGINS
         status_layout.setContentsMargins(0, 0, 0, 0)
+        # SET LAYOUT SPACING
         status_layout.setSpacing(6)
 
         status_label = create_label(
@@ -658,6 +730,7 @@ class ApplicationsPage(QWidget):
             "filterFieldLabel"
         )
 
+        # CREATE DROPDOWN MENU
         self.status_filter = QComboBox()
 
         self.status_filter.setObjectName(
@@ -686,6 +759,7 @@ class ApplicationsPage(QWidget):
 
         self.clear_filters_button.setMinimumHeight(40)
         self.clear_filters_button.setMinimumWidth(110)
+        # DISABLE COMPONENT
         self.clear_filters_button.setEnabled(False)
 
         layout.addWidget(search_container, 1)
@@ -698,6 +772,7 @@ class ApplicationsPage(QWidget):
 
         return panel
 
+    # CREATE APPLICATIONS TABLE
     def create_applications_table(self):
         panel = QFrame()
 
@@ -705,12 +780,17 @@ class ApplicationsPage(QWidget):
             "applicationRecordsPanel"
         )
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(22, 20, 22, 18)
+        # SET LAYOUT SPACING
         layout.setSpacing(15)
 
+        # CREATE HORIZONTAL LAYOUT
         header = QHBoxLayout()
 
+        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
         information.setSpacing(5)
 
@@ -748,12 +828,14 @@ class ApplicationsPage(QWidget):
             self.create_filter_panel()
         )
 
+        # CREATE TABLE
         self.table = QTableWidget(0, 5)
 
         self.table.setObjectName(
             "studentApplicationsTable"
         )
 
+        # SET TABLE HEADERS
         self.table.setHorizontalHeaderLabels([
             "Company",
             "Position",
@@ -814,6 +896,7 @@ class ApplicationsPage(QWidget):
                 QHeaderView.ResizeMode.Fixed
             )
 
+            # ADJUST COLUMN WIDTH
             self.table.setColumnWidth(column, width)
 
         self.table.cellDoubleClicked.connect(
@@ -836,6 +919,7 @@ class ApplicationsPage(QWidget):
 
         return panel
 
+    # CREATE EMPTY STATE
     def create_empty_state(self):
         panel = QWidget()
 
@@ -843,8 +927,11 @@ class ApplicationsPage(QWidget):
             "applicationEmptyState"
         )
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(25, 30, 25, 30)
+        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         self.empty_title = create_label(
@@ -861,6 +948,7 @@ class ApplicationsPage(QWidget):
             True
         )
 
+        # EMIT APPLICATION SIGNAL
         self.empty_explore_button = create_button(
             "Explore Internships",
             "primaryButton",
@@ -891,11 +979,15 @@ class ApplicationsPage(QWidget):
 
         return panel
 
+    # CREATE COMPANY CELL
     def create_company_cell(self, application):
         container = QWidget()
 
+        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(container)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(10, 6, 10, 6)
+        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         logo = create_company_logo(
@@ -915,6 +1007,7 @@ class ApplicationsPage(QWidget):
 
         return container
 
+    # CREATE TEXT CELL
     def create_text_cell(self, value):
         label = create_label(
             value,
@@ -923,15 +1016,20 @@ class ApplicationsPage(QWidget):
             True
         )
 
+        # SET LAYOUT MARGINS
         label.setContentsMargins(8, 5, 8, 5)
 
         return label
 
+    # CREATE ACTION CELL
     def create_action_cell(self, application):
         container = QWidget()
 
+        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(container)
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(8, 6, 8, 6)
+        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         buttons = [
@@ -957,6 +1055,7 @@ class ApplicationsPage(QWidget):
 
         layout.addStretch()
 
+        # PROCESS BUTTONS
         for title, object_name, callback, width in buttons:
             button = create_button(
                 title,
@@ -966,6 +1065,7 @@ class ApplicationsPage(QWidget):
             button.setFixedWidth(width)
             button.setFixedHeight(32)
 
+            # CONNECT BUTTON SIGNAL
             button.clicked.connect(
                 lambda checked=False,
                 record=application,
@@ -979,14 +1079,18 @@ class ApplicationsPage(QWidget):
 
         return container
 
+    # LOAD APPLICATIONS
     def load_applications(self):
+        # HANDLE POSSIBLE ERRORS
         try:
+            # LOAD STUDENT APPLICATIONS
             self.applications = (
                 get_student_applications(
                     self.student["id"]
                 )
             )
 
+        # HANDLE EXCEPTION
         except sqlite3.Error:
             self.load_failed = True
 
@@ -994,6 +1098,7 @@ class ApplicationsPage(QWidget):
             self.filtered_applications = []
 
             self.table.clearContents()
+            # SET TABLE ROW COUNT
             self.table.setRowCount(0)
             self.table.setFixedHeight(42)
 
@@ -1017,6 +1122,7 @@ class ApplicationsPage(QWidget):
                 "Return to this page to try again."
             )
 
+            # DISABLE COMPONENT
             self.search_input.setEnabled(False)
             self.status_filter.setEnabled(False)
             self.clear_filters_button.setEnabled(False)
@@ -1026,6 +1132,7 @@ class ApplicationsPage(QWidget):
 
             self.empty_state.show()
 
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Database Error",
@@ -1036,6 +1143,7 @@ class ApplicationsPage(QWidget):
 
         self.load_failed = False
 
+        # ENABLE COMPONENT
         self.search_input.setEnabled(True)
         self.status_filter.setEnabled(True)
 
@@ -1064,6 +1172,7 @@ class ApplicationsPage(QWidget):
         self.progress_count.setText(f"{in_progress:02d}")
         self.accepted_count.setText(f"{accepted:02d}")
 
+    # FILTERS ACTIVE
     def filters_active(self):
         return bool(
             self.search_input.text().strip()
@@ -1081,12 +1190,14 @@ class ApplicationsPage(QWidget):
             .casefold()
         )
 
+        # GET SELECTED OPTION
         selected_status = (
             self.status_filter.currentText()
         )
 
         matches = []
 
+        # PROCESS APPLICATION RECORDS
         for application in self.applications:
             searchable_text = " ".join([
                 str(application["company"] or ""),
@@ -1103,6 +1214,7 @@ class ApplicationsPage(QWidget):
                 or application["status"] == selected_status
             )
 
+            # CHECK APPLICATION STATUS
             if keyword_matches and status_matches:
                 matches.append(application)
 
@@ -1119,6 +1231,7 @@ class ApplicationsPage(QWidget):
         self.search_input.blockSignals(True)
         self.status_filter.blockSignals(True)
 
+        # HANDLE POSSIBLE ERRORS
         try:
             self.search_input.clear()
             self.status_filter.setCurrentIndex(0)
@@ -1129,6 +1242,7 @@ class ApplicationsPage(QWidget):
 
         self.apply_filters()
 
+    # UPDATE RESULTS COUNT
     def update_results_count(self):
         total = len(self.applications)
         shown = len(self.filtered_applications)
@@ -1155,6 +1269,7 @@ class ApplicationsPage(QWidget):
                 f"Showing {shown} of {total} applications"
             )
 
+    # UPDATE EMPTY STATE
     def update_empty_state(self):
         total = len(self.applications)
         shown = len(self.filtered_applications)
@@ -1190,16 +1305,20 @@ class ApplicationsPage(QWidget):
             self.empty_explore_button.hide()
             self.empty_clear_button.show()
 
+    # DISPLAY APPLICATIONS
     def display_applications(self):
         self.table.clearContents()
 
         total = len(self.filtered_applications)
 
+        # SET TABLE ROW COUNT
         self.table.setRowCount(total)
 
+        # PROCESS APPLICATION RECORDS
         for row, application in enumerate(
             self.filtered_applications
         ):
+            # ADD TABLE CELL WIDGET
             self.table.setCellWidget(
                 row, 0,
                 self.create_company_cell(application)
@@ -1212,6 +1331,7 @@ class ApplicationsPage(QWidget):
                 )
             )
 
+            # ADD TABLE CELL WIDGET
             self.table.setCellWidget(
                 row, 2,
                 self.create_text_cell(
@@ -1221,6 +1341,7 @@ class ApplicationsPage(QWidget):
                 )
             )
 
+            # ADD TABLE CELL WIDGET
             self.table.setCellWidget(
                 row, 3,
                 create_status_label(
@@ -1228,6 +1349,7 @@ class ApplicationsPage(QWidget):
                 )
             )
 
+            # ADD TABLE CELL WIDGET
             self.table.setCellWidget(
                 row, 4,
                 self.create_action_cell(application)
@@ -1242,18 +1364,22 @@ class ApplicationsPage(QWidget):
         self.update_results_count()
         self.update_empty_state()
 
+    # OPEN SELECTED APPLICATION
     def open_selected_application(self, row, column):
+        # CHECK INPUT LENGTH
         if 0 <= row < len(self.filtered_applications):
             self.show_application_details(
                 self.filtered_applications[row]
             )
 
+    # SHOW APPLICATION DETAILS
     def show_application_details(self, application):
         dialog = ApplicationDetailsDialog(
             application,
             self
         )
 
+        # OPEN MODAL DIALOG
         dialog.exec()
 
     # OPEN APPLICATION EDITOR
@@ -1264,24 +1390,29 @@ class ApplicationsPage(QWidget):
             self
         )
 
+        # CHECK DIALOG RESULT
         if dialog.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
+    # REMOVE APPLICATION
     def remove_application(self, application):
         dialog = DeleteApplicationDialog(
             application,
             self
         )
 
+        # CHECK DIALOG RESULT
         if dialog.exec() != QDialog.DialogCode.Accepted:
             return
 
+        # DELETE APPLICATION RECORD
         success, message = delete_application(
             application_id=application["id"],
             student_id=self.student["id"]
         )
 
         if success:
+            # DISPLAY INFORMATION MESSAGE
             QMessageBox.information(
                 self,
                 "Application Deleted",
@@ -1291,15 +1422,18 @@ class ApplicationsPage(QWidget):
             self.refresh()
 
         else:
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Unable to Delete Application",
                 message
             )
 
+    # REFRESH
     def refresh(self):
         self.load_applications()
 
     # RESET SCROLL POSITION
     def reset_scroll(self):
+        # UPDATE VALUE
         self.scroll_area.verticalScrollBar().setValue(0)

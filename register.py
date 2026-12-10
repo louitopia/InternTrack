@@ -28,20 +28,28 @@ BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
 
 
+# REGISTER WINDOW CLASS
 class RegisterWindow(QWidget):
+    # INITIALIZE COMPONENT
     def __init__(self):
         super().__init__()
 
+        # SET WINDOW TITLE
         self.setWindowTitle("InternTrack | Registration")
         self.resize(1280, 800)
+        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(1100, 650)
 
+        # LOAD IMAGE
         self.background = QPixmap(
             str(ASSETS_DIR / "um_logo.webp")
         )
 
+        # CREATE HORIZONTAL LAYOUT
         main_layout = QHBoxLayout(self)
+        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(85, 50, 85, 50)
+        # SET LAYOUT SPACING
         main_layout.setSpacing(18)
 
         branding_panel = QWidget()
@@ -51,8 +59,11 @@ class RegisterWindow(QWidget):
             True
         )
 
+        # CREATE VERTICAL LAYOUT
         branding_layout = QVBoxLayout(branding_panel)
+        # SET LAYOUT MARGINS
         branding_layout.setContentsMargins(25, 20, 25, 20)
+        # SET LAYOUT SPACING
         branding_layout.setSpacing(10)
 
         logo = QLabel()
@@ -72,6 +83,7 @@ class RegisterWindow(QWidget):
             )
         else:
             logo.setText("CCE")
+            # APPLY INTERFACE STYLING
             logo.setStyleSheet(
                 "color: #F5C518;"
                 "font-size: 28px;"
@@ -128,9 +140,12 @@ class RegisterWindow(QWidget):
             True
         )
 
+        # CREATE VERTICAL LAYOUT
         register_layout = QVBoxLayout(register_panel)
+        # SET LAYOUT MARGINS
         register_layout.setContentsMargins(30, 20, 30, 20)
 
+        # CREATE SCROLL AREA
         scroll_area = QScrollArea()
         scroll_area.setObjectName("registerScroll")
         scroll_area.setWidgetResizable(True)
@@ -142,8 +157,11 @@ class RegisterWindow(QWidget):
         form_container = QWidget()
         form_container.setObjectName("formContainer")
 
+        # CREATE VERTICAL LAYOUT
         form_layout = QVBoxLayout(form_container)
+        # SET LAYOUT MARGINS
         form_layout.setContentsMargins(10, 5, 10, 5)
+        # SET LAYOUT SPACING
         form_layout.setSpacing(8)
 
         portal_label = QLabel("JOIN INTERNTRACK")
@@ -160,6 +178,7 @@ class RegisterWindow(QWidget):
         first_name_label = QLabel("First Name")
         first_name_label.setObjectName("fieldLabel")
 
+        # CREATE INPUT FIELD
         self.first_name_input = QLineEdit()
         self.first_name_input.setObjectName("registerInput")
         self.first_name_input.setPlaceholderText("First name")
@@ -167,11 +186,14 @@ class RegisterWindow(QWidget):
         last_name_label = QLabel("Last Name")
         last_name_label.setObjectName("fieldLabel")
 
+        # CREATE INPUT FIELD
         self.last_name_input = QLineEdit()
         self.last_name_input.setObjectName("registerInput")
         self.last_name_input.setPlaceholderText("Last name")
 
+        # CREATE VERTICAL LAYOUT
         first_name_layout = QVBoxLayout()
+        # SET LAYOUT SPACING
         first_name_layout.setSpacing(5)
         first_name_layout.addWidget(first_name_label)
         first_name_layout.addWidget(self.first_name_input)
@@ -181,7 +203,9 @@ class RegisterWindow(QWidget):
         last_name_layout.addWidget(last_name_label)
         last_name_layout.addWidget(self.last_name_input)
 
+        # CREATE HORIZONTAL LAYOUT
         name_layout = QHBoxLayout()
+        # SET LAYOUT SPACING
         name_layout.setSpacing(10)
         name_layout.addLayout(first_name_layout)
         name_layout.addLayout(last_name_layout)
@@ -189,6 +213,7 @@ class RegisterWindow(QWidget):
         student_id_label = QLabel("Student ID")
         student_id_label.setObjectName("fieldLabel")
 
+        # CREATE INPUT FIELD
         self.student_id_input = QLineEdit()
         self.student_id_input.setObjectName("registerInput")
         self.student_id_input.setPlaceholderText(
@@ -198,6 +223,7 @@ class RegisterWindow(QWidget):
         email_label = QLabel("University Email")
         email_label.setObjectName("fieldLabel")
 
+        # CREATE INPUT FIELD
         self.email_input = QLineEdit()
         self.email_input.setObjectName("registerInput")
         self.email_input.setPlaceholderText(
@@ -207,6 +233,7 @@ class RegisterWindow(QWidget):
         program_label = QLabel("Program")
         program_label.setObjectName("fieldLabel")
 
+        # CREATE DROPDOWN MENU
         self.program_input = QComboBox()
         self.program_input.setPlaceholderText(
             "Select your program"
@@ -257,6 +284,7 @@ class RegisterWindow(QWidget):
         year_label = QLabel("Year Level")
         year_label.setObjectName("fieldLabel")
 
+        # CREATE DROPDOWN MENU
         self.year_input = QComboBox()
         self.year_input.setPlaceholderText("Select year")
 
@@ -275,7 +303,9 @@ class RegisterWindow(QWidget):
             Qt.CursorShape.PointingHandCursor
         )
 
+        # CREATE VERTICAL LAYOUT
         program_layout = QVBoxLayout()
+        # SET LAYOUT SPACING
         program_layout.setSpacing(5)
         program_layout.addWidget(program_label)
         program_layout.addWidget(self.program_input)
@@ -285,7 +315,9 @@ class RegisterWindow(QWidget):
         year_layout.addWidget(year_label)
         year_layout.addWidget(self.year_input)
 
+        # CREATE HORIZONTAL LAYOUT
         academic_layout = QHBoxLayout()
+        # SET LAYOUT SPACING
         academic_layout.setSpacing(10)
         academic_layout.addLayout(program_layout, 7)
         academic_layout.addLayout(year_layout, 3)
@@ -293,6 +325,7 @@ class RegisterWindow(QWidget):
         password_label = QLabel("Password")
         password_label.setObjectName("fieldLabel")
 
+        # CREATE INPUT FIELD
         self.password_input = QLineEdit()
         self.password_input.setObjectName("registerInput")
         self.password_input.setPlaceholderText(
@@ -306,6 +339,7 @@ class RegisterWindow(QWidget):
         confirm_label = QLabel("Confirm Password")
         confirm_label.setObjectName("fieldLabel")
 
+        # CREATE INPUT FIELD
         self.confirm_input = QLineEdit()
         self.confirm_input.setObjectName("registerInput")
         self.confirm_input.setPlaceholderText(
@@ -316,7 +350,9 @@ class RegisterWindow(QWidget):
             QLineEdit.EchoMode.Password
         )
 
+        # CREATE VERTICAL LAYOUT
         password_layout = QVBoxLayout()
+        # SET LAYOUT SPACING
         password_layout.setSpacing(5)
         password_layout.addWidget(password_label)
         password_layout.addWidget(self.password_input)
@@ -326,7 +362,9 @@ class RegisterWindow(QWidget):
         confirm_layout.addWidget(confirm_label)
         confirm_layout.addWidget(self.confirm_input)
 
+        # CREATE HORIZONTAL LAYOUT
         passwords_layout = QHBoxLayout()
+        # SET LAYOUT SPACING
         passwords_layout.setSpacing(10)
         passwords_layout.addLayout(password_layout)
         passwords_layout.addLayout(confirm_layout)
@@ -337,6 +375,7 @@ class RegisterWindow(QWidget):
             self.toggle_password
         )
 
+        # CREATE BUTTON
         self.create_button = QPushButton("Create Account")
         self.create_button.setObjectName("primaryButton")
 
@@ -344,8 +383,10 @@ class RegisterWindow(QWidget):
             Qt.CursorShape.PointingHandCursor
         )
 
+        # CONNECT BUTTON SIGNAL
         self.create_button.clicked.connect(self.register)
 
+        # CREATE BUTTON
         self.login_button = QPushButton("Login")
         self.login_button.setObjectName("linkButton")
 
@@ -353,6 +394,7 @@ class RegisterWindow(QWidget):
             Qt.CursorShape.PointingHandCursor
         )
 
+        # CREATE HORIZONTAL LAYOUT
         login_link_layout = QHBoxLayout()
 
         login_link_layout.setAlignment(
@@ -390,16 +432,19 @@ class RegisterWindow(QWidget):
         main_layout.addWidget(branding_panel, 43)
         main_layout.addWidget(register_panel, 57)
 
+        # APPLY THEME STYLESHEET
         apply_stylesheets(
             self,
             "styles.qss"
         )
 
+    # LOAD LOGO
     def load_logo(self, filename):
         for extension in [".png", ".webp", ".jpg", ".jpeg"]:
             path = ASSETS_DIR / (filename + extension)
 
             if path.exists():
+                # LOAD IMAGE
                 pixmap = QPixmap(str(path))
 
                 if not pixmap.isNull():
@@ -407,6 +452,7 @@ class RegisterWindow(QWidget):
 
         return QPixmap()
 
+    # PAINT EVENT
     def paintEvent(self, event):
         painter = QPainter(self)
 
@@ -465,17 +511,20 @@ class RegisterWindow(QWidget):
 
     # REGISTER STUDENT ACCOUNT
     def register(self):
+        # GET USER INPUT
         first_name = self.first_name_input.text().strip()
         last_name = self.last_name_input.text().strip()
         student_id = self.student_id_input.text().strip()
         email = self.email_input.text().strip().lower()
 
+        # GET SELECTED OPTION
         program = self.program_input.currentText()
         year_level = self.year_input.currentText()
 
         password = self.password_input.text()
         confirm_password = self.confirm_input.text()
 
+        # CHECK PASSWORD REQUIREMENTS
         if (
             not first_name
             or not last_name
@@ -486,6 +535,7 @@ class RegisterWindow(QWidget):
             or not password.strip()
             or not confirm_password.strip()
         ):
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Registration Failed",
@@ -493,10 +543,12 @@ class RegisterWindow(QWidget):
             )
             return
 
+        # CHECK EMAIL INPUT
         if not re.fullmatch(
             r"[^@\s]+@umindanao\.edu\.ph",
             email
         ):
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Invalid Email",
@@ -504,7 +556,9 @@ class RegisterWindow(QWidget):
             )
             return
 
+        # CHECK PASSWORD REQUIREMENTS
         if len(password) < 8:
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Invalid Password",
@@ -512,7 +566,9 @@ class RegisterWindow(QWidget):
             )
             return
 
+        # CHECK PASSWORD REQUIREMENTS
         if password != confirm_password:
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Password Mismatch",
@@ -520,7 +576,9 @@ class RegisterWindow(QWidget):
             )
             return
 
+        # HANDLE POSSIBLE ERRORS
         try:
+            # SAVE STUDENT ACCOUNT
             success, message = create_student(
                 first_name,
                 last_name,
@@ -531,7 +589,9 @@ class RegisterWindow(QWidget):
                 password
             )
 
+        # HANDLE EXCEPTION
         except sqlite3.Error:
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Database Error",
@@ -540,6 +600,7 @@ class RegisterWindow(QWidget):
             return
 
         if success:
+            # DISPLAY INFORMATION MESSAGE
             QMessageBox.information(
                 self,
                 "Registration Successful",
@@ -550,6 +611,7 @@ class RegisterWindow(QWidget):
             self.login_button.click()
 
         else:
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Registration Failed",
@@ -569,6 +631,7 @@ class RegisterWindow(QWidget):
         self.show_password.setChecked(False)
 
 
+# START APPLICATION
 if __name__ == "__main__":
     initialize_database()
 
@@ -577,4 +640,5 @@ if __name__ == "__main__":
     window = RegisterWindow()
     window.show()
 
+    # OPEN MODAL DIALOG
     sys.exit(app.exec())

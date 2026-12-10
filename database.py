@@ -10,10 +10,12 @@ DB_PATH = BASE_DIR / "interntrack.db"
 
 # CONNECT TO DATABASE
 def get_connection():
+    # OPEN SQLITE CONNECTION
     connection = sqlite3.connect(DB_PATH)
 
     connection.row_factory = sqlite3.Row
 
+    # EXECUTE DATABASE QUERY
     connection.execute("PRAGMA foreign_keys = ON")
 
     return connection
@@ -21,11 +23,14 @@ def get_connection():
 
 # CREATE DATABASE TABLES
 def initialize_database():
+    # CONNECT TO DATABASE
     connection = get_connection()
 
+    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS students (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -43,6 +48,7 @@ def initialize_database():
             )
         """)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS applications (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -80,24 +86,28 @@ def initialize_database():
             )
         """)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE INDEX IF NOT EXISTS
             idx_applications_student_id
             ON applications(student_id)
         """)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE INDEX IF NOT EXISTS
             idx_applications_status
             ON applications(student_id, status)
         """)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE INDEX IF NOT EXISTS
             idx_applications_internship
             ON applications(student_id, internship_id)
         """)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE TRIGGER IF NOT EXISTS
             prevent_duplicate_application
@@ -118,6 +128,7 @@ def initialize_database():
             END
         """)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE TRIGGER IF NOT EXISTS
             prevent_duplicate_application_update
@@ -140,6 +151,7 @@ def initialize_database():
             END
         """)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             CREATE TRIGGER IF NOT EXISTS
             update_application_timestamp
@@ -162,20 +174,26 @@ def initialize_database():
             END
         """)
 
+        # SAVE DATABASE CHANGES
         connection.commit()
 
+    # HANDLE EXCEPTION
     except sqlite3.Error:
+        # ROLL BACK DATABASE CHANGES
         connection.rollback()
         raise
 
     finally:
+        # CLOSE DATABASE CONNECTION
         connection.close()
 
 
 # HASH PASSWORD
 def hash_password(password):
+    # GENERATE RANDOM SALT
     salt = secrets.token_hex(16)
 
+    # HASH PASSWORD
     password_hash = hashlib.pbkdf2_hmac(
         "sha256",
         password.encode("utf-8"),
@@ -188,9 +206,11 @@ def hash_password(password):
 
 # VERIFY PASSWORD
 def verify_password(password, stored_hash):
+    # HANDLE POSSIBLE ERRORS
     try:
         salt, saved_hash = stored_hash.split("$", 1)
 
+        # HASH PASSWORD
         password_hash = hashlib.pbkdf2_hmac(
             "sha256",
             password.encode("utf-8"),
@@ -203,6 +223,7 @@ def verify_password(password, stored_hash):
             saved_hash
         )
 
+    # HANDLE EXCEPTION
     except ValueError:
         return False
 
@@ -217,11 +238,14 @@ def create_student(
     year_level,
     password
 ):
+    # CONNECT TO DATABASE
     connection = get_connection()
 
+    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             SELECT id FROM students
             WHERE student_id = ?
@@ -230,6 +254,7 @@ def create_student(
         if cursor.fetchone():
             return False, "Student ID is already registered."
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             SELECT id FROM students
             WHERE email = ?
@@ -240,6 +265,7 @@ def create_student(
 
         password_hash = hash_password(password)
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             INSERT INTO students (
                 first_name,
@@ -261,18 +287,23 @@ def create_student(
             password_hash
         ))
 
+        # SAVE DATABASE CHANGES
         connection.commit()
 
         return True, "Account created successfully!"
 
+    # HANDLE EXCEPTION
     except sqlite3.IntegrityError:
+        # ROLL BACK DATABASE CHANGES
         connection.rollback()
 
         return False, (
             "Student ID or email is already registered."
         )
 
+    # HANDLE EXCEPTION
     except sqlite3.Error:
+        # ROLL BACK DATABASE CHANGES
         connection.rollback()
 
         return False, (
@@ -280,26 +311,32 @@ def create_student(
         )
 
     finally:
+        # CLOSE DATABASE CONNECTION
         connection.close()
 
 
 # VALIDATE LOGIN CREDENTIALS
 def authenticate_student(email, password):
+    # CONNECT TO DATABASE
     connection = get_connection()
 
+    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             SELECT * FROM students
             WHERE email = ?
         """, (email.strip().lower(),))
 
+        # RETRIEVE SINGLE RECORD
         student = cursor.fetchone()
 
         if student is None:
             return None
 
+        # CHECK PASSWORD REQUIREMENTS
         if not verify_password(
             password,
             student["password_hash"]
@@ -313,6 +350,7 @@ def authenticate_student(email, password):
         return student_data
 
     finally:
+        # CLOSE DATABASE CONNECTION
         connection.close()
 
 
@@ -321,11 +359,14 @@ def application_exists(student_id, internship_id):
     if internship_id is None:
         return False
 
+    # CONNECT TO DATABASE
     connection = get_connection()
 
+    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             SELECT id
             FROM applications
@@ -340,6 +381,7 @@ def application_exists(student_id, internship_id):
         return cursor.fetchone() is not None
 
     finally:
+        # CLOSE DATABASE CONNECTION
         connection.close()
 
 
@@ -358,11 +400,14 @@ def create_application(
 ):
     connection = None
 
+    # HANDLE POSSIBLE ERRORS
     try:
+        # CONNECT TO DATABASE
         connection = get_connection()
 
         cursor = connection.cursor()
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             SELECT id FROM students
             WHERE id = ?
@@ -372,6 +417,7 @@ def create_application(
             return False, "Student account could not be found."
 
         if internship_id is not None:
+            # EXECUTE DATABASE QUERY
             cursor.execute("""
                 SELECT id
                 FROM applications
@@ -389,6 +435,7 @@ def create_application(
                     "for this internship."
                 )
 
+        # EXECUTE DATABASE QUERY
         cursor.execute("""
             INSERT INTO applications (
                 student_id,
@@ -418,14 +465,18 @@ def create_application(
             "Pending"
         ))
 
+        # SAVE DATABASE CHANGES
         connection.commit()
 
         return True, "Application saved successfully!"
 
+    # HANDLE EXCEPTION
     except sqlite3.IntegrityError as error:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
+        # CHECK DUPLICATE RECORD
         if "Duplicate internship application" in str(error):
             return False, (
                 "You have already recorded an application "
@@ -436,8 +487,10 @@ def create_application(
             "The application contains invalid information."
         )
 
+    # HANDLE EXCEPTION
     except sqlite3.Error:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
         return False, (
@@ -446,9 +499,11 @@ def create_application(
 
     finally:
         if connection is not None:
+            # CLOSE DATABASE CONNECTION
             connection.close()
 
 
+# START APPLICATION
 if __name__ == "__main__":
     initialize_database()
 

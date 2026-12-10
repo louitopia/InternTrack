@@ -38,9 +38,11 @@ def update_student_profile(
     technical_skills = technical_skills.strip()
     about_me = about_me.strip()
 
+    # CHECK REQUIRED INFORMATION
     if not first_name or not last_name:
         return False, "First name and last name are required."
 
+    # CHECK INPUT LENGTH
     if len(first_name) > 80 or len(last_name) > 80:
         return False, "Names cannot exceed 80 characters."
 
@@ -63,6 +65,7 @@ def update_student_profile(
         ):
             return False, "Please enter a valid contact number."
 
+    # CHECK INPUT LENGTH
     if len(technical_skills) > 1000:
         return False, "Technical skills cannot exceed 1000 characters."
 
@@ -71,9 +74,12 @@ def update_student_profile(
 
     connection = None
 
+    # HANDLE POSSIBLE ERRORS
     try:
+        # CONNECT TO DATABASE
         connection = get_connection()
 
+        # EXECUTE DATABASE QUERY
         cursor = connection.execute("""
             UPDATE students
             SET
@@ -97,26 +103,33 @@ def update_student_profile(
         ))
 
         if cursor.rowcount == 0:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
             return False, "Student account could not be found."
 
+        # SAVE DATABASE CHANGES
         connection.commit()
 
         return True, "Your profile has been updated successfully!"
 
+    # HANDLE EXCEPTION
     except sqlite3.IntegrityError:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
         return False, "The profile contains invalid information."
 
+    # HANDLE EXCEPTION
     except sqlite3.Error:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
         return False, "Unable to update your profile. Please try again."
 
     finally:
         if connection is not None:
+            # CLOSE DATABASE CONNECTION
             connection.close()

@@ -22,6 +22,7 @@ def update_application(
     ):
         return False, "Invalid work arrangement."
 
+    # HANDLE POSSIBLE ERRORS
     try:
         selected_date = date.fromisoformat(
             application_date
@@ -32,6 +33,7 @@ def update_application(
                 "Application date cannot be in the future."
             )
 
+    # HANDLE EXCEPTION
     except (ValueError, TypeError):
         return False, "Invalid application date."
 
@@ -52,9 +54,12 @@ def update_application(
 
     connection = None
 
+    # HANDLE POSSIBLE ERRORS
     try:
+        # CONNECT TO DATABASE
         connection = get_connection()
 
+        # EXECUTE DATABASE QUERY
         cursor = connection.execute("""
             UPDATE applications
             SET
@@ -77,6 +82,7 @@ def update_application(
         ))
 
         if cursor.rowcount == 0:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
             return False, (
@@ -84,20 +90,25 @@ def update_application(
                 "under your student account."
             )
 
+        # SAVE DATABASE CHANGES
         connection.commit()
 
         return True, "Application updated successfully!"
 
+    # HANDLE EXCEPTION
     except sqlite3.IntegrityError:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
         return False, (
             "The application contains invalid information."
         )
 
+    # HANDLE EXCEPTION
     except sqlite3.Error:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
         return False, (
@@ -106,6 +117,7 @@ def update_application(
 
     finally:
         if connection is not None:
+            # CLOSE DATABASE CONNECTION
             connection.close()
 
 
@@ -113,9 +125,12 @@ def update_application(
 def delete_application(application_id, student_id):
     connection = None
 
+    # HANDLE POSSIBLE ERRORS
     try:
+        # CONNECT TO DATABASE
         connection = get_connection()
 
+        # EXECUTE DATABASE QUERY
         cursor = connection.execute("""
             DELETE FROM applications
             WHERE id = ?
@@ -126,6 +141,7 @@ def delete_application(application_id, student_id):
         ))
 
         if cursor.rowcount == 0:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
             return False, (
@@ -133,12 +149,15 @@ def delete_application(application_id, student_id):
                 "under your student account."
             )
 
+        # SAVE DATABASE CHANGES
         connection.commit()
 
         return True, "Application deleted successfully!"
 
+    # HANDLE EXCEPTION
     except sqlite3.IntegrityError:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
         return False, (
@@ -146,8 +165,10 @@ def delete_application(application_id, student_id):
             "that prevent it from being deleted."
         )
 
+    # HANDLE EXCEPTION
     except sqlite3.Error:
         if connection is not None:
+            # ROLL BACK DATABASE CHANGES
             connection.rollback()
 
         return False, (
@@ -156,4 +177,5 @@ def delete_application(application_id, student_id):
 
     finally:
         if connection is not None:
+            # CLOSE DATABASE CONNECTION
             connection.close()

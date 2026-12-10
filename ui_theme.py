@@ -42,10 +42,12 @@ _themed_widgets = WeakKeyDictionary()
 _light_palette = None
 
 
+# IS DARK MODE
 def is_dark_mode():
     return _theme == "dark"
 
 
+# THEME SETTINGS
 def theme_settings():
     return QSettings("InternTrack", "InternTrack")
 
@@ -54,6 +56,7 @@ def theme_settings():
 def load_stylesheet(filename):
     path = BASE_DIR / filename
 
+    # CHECK CURRENT THEME
     if is_dark_mode():
         dark_path = path.with_name(
             path.stem + "_dark" + path.suffix
@@ -74,6 +77,7 @@ def load_stylesheet(filename):
 def apply_stylesheets(widget, *filenames):
     _themed_widgets[widget] = filenames
 
+    # APPLY INTERFACE STYLING
     widget.setStyleSheet(
         "\n".join(
             load_stylesheet(filename)
@@ -98,6 +102,7 @@ def set_theme(mode):
 
     _theme = "dark" if mode == "dark" else "light"
 
+    # UPDATE VALUE
     theme_settings().setValue(
         "appearance",
         _theme
@@ -105,6 +110,7 @@ def set_theme(mode):
 
     palette = QPalette(_light_palette)
 
+    # CHECK CURRENT THEME
     if is_dark_mode():
         colors = {
             "Window": "#20242C",
@@ -142,10 +148,13 @@ def set_theme(mode):
 
     app.setPalette(palette)
 
+    # UPDATE INTERFACE COMPONENTS
     for widget, files in list(
         _themed_widgets.items()
     ):
+        # HANDLE POSSIBLE ERRORS
         try:
+            # APPLY INTERFACE STYLING
             widget.setStyleSheet(
                 "\n".join(
                     load_stylesheet(filename)
@@ -155,12 +164,14 @@ def set_theme(mode):
 
             widget.update()
 
+        # HANDLE EXCEPTION
         except RuntimeError:
             _themed_widgets.pop(
                 widget,
                 None
             )
 
+    # UPDATE INTERFACE COMPONENTS
     for widget in app.allWidgets():
         if isinstance(widget, CampusBackground):
             widget.update()
@@ -213,6 +224,7 @@ def create_button(
     object_name="outlineButton",
     callback=None
 ):
+    # CREATE BUTTON
     button = QPushButton(text)
 
     button.setObjectName(object_name)
@@ -222,6 +234,7 @@ def create_button(
     )
 
     if callback is not None:
+        # CONNECT BUTTON SIGNAL
         button.clicked.connect(callback)
 
     return button
@@ -253,6 +266,7 @@ def create_status_dot(status, size=10):
         "#888888"
     )
 
+    # APPLY INTERFACE STYLING
     dot.setStyleSheet(
         f"background-color: {color};"
         f"border-radius: {size // 2}px;"
@@ -266,9 +280,12 @@ def create_status_dot(status, size=10):
 def create_status_label(status):
     container = QWidget()
 
+    # CREATE HORIZONTAL LAYOUT
     layout = QHBoxLayout(container)
 
+    # SET LAYOUT MARGINS
     layout.setContentsMargins(0, 0, 0, 0)
+    # SET LAYOUT SPACING
     layout.setSpacing(8)
 
     dot = create_status_dot(status)
@@ -292,16 +309,20 @@ def create_status_label(status):
     return container
 
 
+# CAMPUS BACKGROUND CLASS
 class CampusBackground(QWidget):
+    # INITIALIZE COMPONENT
     def __init__(self, opacity=CAMPUS_OPACITY):
         super().__init__()
 
         self.opacity = opacity
 
+        # LOAD IMAGE
         self.background = QPixmap(
             str(BACKGROUND_PATH)
         )
 
+    # PAINT EVENT
     def paintEvent(self, event):
         painter = QPainter(self)
 
@@ -354,7 +375,9 @@ class CampusBackground(QWidget):
         painter.end()
 
 
+# PAGE HEADING CLASS
 class PageHeading(QFrame):
+    # INITIALIZE COMPONENT
     def __init__(
         self,
         eyebrow,
@@ -365,12 +388,15 @@ class PageHeading(QFrame):
 
         self.setObjectName("workspaceHeading")
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
 
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             10, 12, 10, 12
         )
 
+        # SET LAYOUT SPACING
         layout.setSpacing(8)
 
         eyebrow_label = create_label(

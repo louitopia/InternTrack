@@ -28,7 +28,9 @@ from ui_theme import (
 )
 
 
+# INTERN TRACK CLASS
 class InternTrack(QStackedWidget):
+    # INITIALIZE COMPONENT
     def __init__(self):
         super().__init__()
 
@@ -38,6 +40,7 @@ class InternTrack(QStackedWidget):
 
         self.resize(1280, 800)
 
+        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(1100, 650)
 
         set_window_icon(self)
@@ -58,6 +61,7 @@ class InternTrack(QStackedWidget):
             self.register_page
         )
 
+        # CONNECT BUTTON SIGNAL
         self.login_page.register_button.clicked.connect(
             self.show_register
         )
@@ -74,10 +78,12 @@ class InternTrack(QStackedWidget):
 
     # DISPLAY LOGIN PAGE
     def show_login(self):
+        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Login"
         )
 
+        # SWITCH ACTIVE PAGE
         self.setCurrentWidget(
             self.login_page
         )
@@ -86,10 +92,12 @@ class InternTrack(QStackedWidget):
 
     # DISPLAY REGISTRATION PAGE
     def show_register(self):
+        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Registration"
         )
 
+        # SWITCH ACTIVE PAGE
         self.setCurrentWidget(
             self.register_page
         )
@@ -113,14 +121,17 @@ class InternTrack(QStackedWidget):
 
         self.loading_page.reset()
 
+        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Loading"
         )
 
+        # SWITCH ACTIVE PAGE
         self.setCurrentWidget(
             self.loading_page
         )
 
+        # SCHEDULE DELAYED ACTION
         QTimer.singleShot(
             1500,
             lambda: self.prepare_workspace(student)
@@ -132,11 +143,13 @@ class InternTrack(QStackedWidget):
             "Initializing student workspace..."
         )
 
+        # HANDLE POSSIBLE ERRORS
         try:
             self.open_dashboard(student)
 
             self.loading_page.complete()
 
+        # HANDLE EXCEPTION
         except Exception as error:
             self.current_student = None
 
@@ -153,6 +166,7 @@ class InternTrack(QStackedWidget):
 
             self.show_login()
 
+            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Workspace Error",
@@ -190,10 +204,12 @@ class InternTrack(QStackedWidget):
             self.dashboard_page
         )
 
+        # SWITCH ACTIVE PAGE
         self.setCurrentWidget(
             self.dashboard_page
         )
 
+        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Overview"
         )
@@ -232,6 +248,7 @@ class InternTrack(QStackedWidget):
 
     # HANDLE STUDENT LOGOUT
     def logout(self):
+        # REQUEST USER CONFIRMATION
         reply = QMessageBox.question(
             self,
             "Logout",
@@ -241,6 +258,7 @@ class InternTrack(QStackedWidget):
             QMessageBox.StandardButton.No
         )
 
+        # CHECK USER CONFIRMATION
         if reply != QMessageBox.StandardButton.Yes:
             return
 
@@ -270,6 +288,7 @@ class InternTrack(QStackedWidget):
             self.dashboard_page = None
 
 
+# START APPLICATION
 if __name__ == "__main__":
     initialize_database()
 
@@ -281,4 +300,5 @@ if __name__ == "__main__":
 
     window.show()
 
+    # OPEN MODAL DIALOG
     sys.exit(app.exec())

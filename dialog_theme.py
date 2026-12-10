@@ -28,8 +28,10 @@ _original_methods = {
 }
 
 
+# DIALOG ICON CLASS
 class DialogIcon(QWidget):
 
+    # INITIALIZE COMPONENT
     def __init__(self, kind):
         super().__init__()
 
@@ -154,6 +156,7 @@ class DialogIcon(QWidget):
         painter.end()
 
 
+# INTERN TRACK DIALOG CLASS
 class InternTrackDialog(QDialog):
 
     BUTTON_LABELS = {
@@ -182,6 +185,7 @@ class InternTrackDialog(QDialog):
         StandardButton.Ok
     ]
 
+    # INITIALIZE COMPONENT
     def __init__(
         self,
         parent,
@@ -206,6 +210,7 @@ class InternTrackDialog(QDialog):
 
         self.setObjectName("internTrackDialog")
 
+        # SET WINDOW TITLE
         self.setWindowTitle(str(title))
 
         self.setWindowFlags(
@@ -235,9 +240,12 @@ class InternTrackDialog(QDialog):
 
         center = Qt.AlignmentFlag.AlignCenter
 
+        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
 
+        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 0, 0)
+        # SET LAYOUT SPACING
         layout.setSpacing(0)
 
         accent = QFrame()
@@ -249,16 +257,21 @@ class InternTrackDialog(QDialog):
 
         body = QWidget()
 
+        # CREATE VERTICAL LAYOUT
         self.body_layout = QVBoxLayout(body)
 
+        # SET LAYOUT MARGINS
         self.body_layout.setContentsMargins(
             26, 16, 26, 26
         )
 
+        # SET LAYOUT SPACING
         self.body_layout.setSpacing(12)
 
+        # CREATE HORIZONTAL LAYOUT
         header = QHBoxLayout()
 
+        # SET LAYOUT MARGINS
         header.setContentsMargins(0, 0, 0, 0)
         header.setSpacing(0)
 
@@ -285,6 +298,7 @@ class InternTrackDialog(QDialog):
 
         brand.setAlignment(center)
 
+        # CREATE BUTTON
         close_button = QPushButton("×")
 
         close_button.setObjectName(
@@ -303,6 +317,7 @@ class InternTrackDialog(QDialog):
             Qt.CursorShape.PointingHandCursor
         )
 
+        # CONNECT BUTTON SIGNAL
         close_button.clicked.connect(
             self.reject
         )
@@ -387,12 +402,15 @@ class InternTrackDialog(QDialog):
 
         self.body_layout.addSpacing(8)
 
+        # CREATE HORIZONTAL LAYOUT
         button_layout = QHBoxLayout()
 
+        # SET LAYOUT MARGINS
         button_layout.setContentsMargins(
             0, 0, 0, 0
         )
 
+        # SET LAYOUT SPACING
         button_layout.setSpacing(12)
 
         button_layout.setAlignment(center)
@@ -412,18 +430,21 @@ class InternTrackDialog(QDialog):
             ) // max(1, len(visible_buttons))
         )
 
+        # PROCESS BUTTONS
         for standard in visible_buttons:
 
             text = self.get_button_text(
                 standard
             )
 
+            # CREATE BUTTON
             button = QPushButton(text)
 
             button.setObjectName(
                 "dialogSecondaryButton"
             )
 
+            # CHECK USER CONFIRMATION
             if standard in (
                 StandardButton.Ok,
                 StandardButton.Yes,
@@ -434,6 +455,7 @@ class InternTrackDialog(QDialog):
                     "dialogPrimaryButton"
                 )
 
+            # CHECK USER CONFIRMATION
             if (
                 standard == StandardButton.Yes
                 and "delete" in self.title_text.lower()
@@ -453,6 +475,7 @@ class InternTrackDialog(QDialog):
 
             button.setAutoDefault(False)
 
+            # CONNECT BUTTON SIGNAL
             button.clicked.connect(
                 lambda checked=False,
                 value=standard:
@@ -521,6 +544,7 @@ class InternTrackDialog(QDialog):
 
         title = self.title_text.lower()
 
+        # CHECK USER CONFIRMATION
         if standard == StandardButton.Ok:
 
             if self.kind == "error":
@@ -529,6 +553,7 @@ class InternTrackDialog(QDialog):
             if self.kind == "success":
                 return "Done"
 
+        # CHECK USER CONFIRMATION
         if standard == StandardButton.Yes:
 
             if "logout" in title:
@@ -549,6 +574,7 @@ class InternTrackDialog(QDialog):
             if "confirm" in title:
                 return "Confirm"
 
+        # CHECK USER CONFIRMATION
         if standard == StandardButton.No:
 
             if self.kind == "confirmation":
@@ -635,6 +661,7 @@ class InternTrackDialog(QDialog):
             "#343A44" if dark else "#F4F5F7"
         )
 
+        # APPLY INTERFACE STYLING
         self.setStyleSheet(f"""
 
             QDialog#internTrackDialog {{
@@ -790,6 +817,7 @@ def determine_kind(method, title):
 # HANDLE CUSTOM MESSAGE BOXES
 def create_handler(method):
 
+    # HANDLER
     def handler(
         parent,
         title,
@@ -819,6 +847,7 @@ def create_handler(method):
             for button in InternTrackDialog.BUTTON_ORDER
         )
 
+        # CHECK USER CONFIRMATION
         if (
             buttons == StandardButton.NoButton
             or buttons.value & ~supported.value
@@ -841,6 +870,7 @@ def create_handler(method):
             defaultButton
         )
 
+        # OPEN MODAL DIALOG
         dialog.exec()
 
         return dialog.selected_button
