@@ -1,3 +1,10 @@
+from animations import (
+    fade_in,
+    animate_counter,
+    PAGE_DURATION,
+    THEME_DURATION
+)
+
 import sqlite3
 
 from ui_theme import (
@@ -566,6 +573,7 @@ class DashboardWindow(QWidget):
             self.switch_theme
         )
 
+
         self.profile_menu.addSeparator()
 
         logout = self.profile_menu.addAction(
@@ -584,6 +592,11 @@ class DashboardWindow(QWidget):
 
     def switch_theme(self):
         toggle_theme()
+
+        fade_in(
+            self.pages.currentWidget(),
+            THEME_DURATION
+        )
 
         self.theme_action.setText(
             "Switch to Light Mode"
@@ -1277,9 +1290,9 @@ class DashboardWindow(QWidget):
 
         total = len(applications)
 
-        self.total_applications.setText(
-            f'{total:02d}'
-            '<span style="color: #F5C518;">.</span>'
+        animate_counter(
+            self.total_applications,
+            total
         )
 
         for status, label in self.status_counts.items():
@@ -1382,6 +1395,8 @@ class DashboardWindow(QWidget):
             self.overview_page
         )
 
+        fade_in(self.overview_page, PAGE_DURATION)
+
         self.set_active_navigation(
             self.overview_button
         )
@@ -1401,6 +1416,8 @@ class DashboardWindow(QWidget):
             self.internships_page
         )
 
+        fade_in(self.internships_page, PAGE_DURATION)
+
         self.set_active_navigation(
             self.internships_button
         )
@@ -1415,6 +1432,8 @@ class DashboardWindow(QWidget):
         self.pages.setCurrentWidget(
             self.applications_page
         )
+
+        fade_in(self.applications_page, PAGE_DURATION)
 
         self.set_active_navigation(
             self.applications_button

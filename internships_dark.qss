@@ -263,3 +263,9 @@ QPushButton#linkButton {
     font-weight: 600;
 }
 
+
+/* OPTIMIZED ANIMATION STYLING */
+
+QFrame#internshipCard:hover {
+    border-color: #D8AD18;
+}

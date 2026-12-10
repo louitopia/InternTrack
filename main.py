@@ -1,3 +1,9 @@
+from animations import (
+    install_animations,
+    fade_in,
+    AUTH_DURATION
+)
+
 import sys
 
 from PyQt6.QtWidgets import (
@@ -22,6 +28,7 @@ class InternTrack(QStackedWidget):
         super().__init__()
 
         initialize_theme()
+        install_animations()
 
         self.resize(1280, 800)
 
@@ -68,6 +75,8 @@ class InternTrack(QStackedWidget):
             self.login_page
         )
 
+        fade_in(self.login_page, AUTH_DURATION)
+
     def show_register(self):
         self.setWindowTitle(
             "InternTrack | Registration"
@@ -76,6 +85,8 @@ class InternTrack(QStackedWidget):
         self.setCurrentWidget(
             self.register_page
         )
+
+        fade_in(self.register_page, AUTH_DURATION)
 
     def show_dashboard(self, student):
         self.current_student = student

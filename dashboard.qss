@@ -663,3 +663,31 @@ QPushButton#linkButton {
     font-weight: 600;
 }
 
+
+/* OPTIMIZED ANIMATION STYLING */
+
+QPushButton#activeNavigation {
+    border-bottom-color: transparent;
+}
+
+QPushButton#outlineButton:hover {
+    background-color: #FFF9E5;
+    border-color: #D8AD18;
+}
+
+QPushButton#primaryButton:hover {
+    background-color: #FFDA44;
+}
+
+QPushButton#primaryButton:pressed {
+    background-color: #D8AD18;
+}
+
+QPushButton#outlineButton:pressed {
+    border-color: #B89200;
+}
+
+QPushButton#applicationViewButton:hover,
+QPushButton#applicationEditButton:hover {
+    background-color: #FFF9E5;
+}
