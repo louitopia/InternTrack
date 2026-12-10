@@ -31,7 +31,6 @@ _original_methods = {
 # DIALOG ICON CLASS
 class DialogIcon(QWidget):
 
-    # INITIALIZE COMPONENT
     def __init__(self, kind):
         super().__init__()
 
@@ -185,7 +184,6 @@ class InternTrackDialog(QDialog):
         StandardButton.Ok
     ]
 
-    # INITIALIZE COMPONENT
     def __init__(
         self,
         parent,
@@ -210,7 +208,6 @@ class InternTrackDialog(QDialog):
 
         self.setObjectName("internTrackDialog")
 
-        # SET WINDOW TITLE
         self.setWindowTitle(str(title))
 
         self.setWindowFlags(
@@ -240,12 +237,9 @@ class InternTrackDialog(QDialog):
 
         center = Qt.AlignmentFlag.AlignCenter
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         layout.setSpacing(0)
 
         accent = QFrame()
@@ -257,21 +251,16 @@ class InternTrackDialog(QDialog):
 
         body = QWidget()
 
-        # CREATE VERTICAL LAYOUT
         self.body_layout = QVBoxLayout(body)
 
-        # SET LAYOUT MARGINS
         self.body_layout.setContentsMargins(
             26, 16, 26, 26
         )
 
-        # SET LAYOUT SPACING
         self.body_layout.setSpacing(12)
 
-        # CREATE HORIZONTAL LAYOUT
         header = QHBoxLayout()
 
-        # SET LAYOUT MARGINS
         header.setContentsMargins(0, 0, 0, 0)
         header.setSpacing(0)
 
@@ -298,7 +287,6 @@ class InternTrackDialog(QDialog):
 
         brand.setAlignment(center)
 
-        # CREATE BUTTON
         close_button = QPushButton("×")
 
         close_button.setObjectName(
@@ -317,7 +305,6 @@ class InternTrackDialog(QDialog):
             Qt.CursorShape.PointingHandCursor
         )
 
-        # CONNECT BUTTON SIGNAL
         close_button.clicked.connect(
             self.reject
         )
@@ -402,15 +389,12 @@ class InternTrackDialog(QDialog):
 
         self.body_layout.addSpacing(8)
 
-        # CREATE HORIZONTAL LAYOUT
         button_layout = QHBoxLayout()
 
-        # SET LAYOUT MARGINS
         button_layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         button_layout.setSpacing(12)
 
         button_layout.setAlignment(center)
@@ -430,14 +414,12 @@ class InternTrackDialog(QDialog):
             ) // max(1, len(visible_buttons))
         )
 
-        # PROCESS BUTTONS
         for standard in visible_buttons:
 
             text = self.get_button_text(
                 standard
             )
 
-            # CREATE BUTTON
             button = QPushButton(text)
 
             button.setObjectName(
@@ -475,7 +457,6 @@ class InternTrackDialog(QDialog):
 
             button.setAutoDefault(False)
 
-            # CONNECT BUTTON SIGNAL
             button.clicked.connect(
                 lambda checked=False,
                 value=standard:
@@ -870,7 +851,6 @@ def create_handler(method):
             defaultButton
         )
 
-        # OPEN MODAL DIALOG
         dialog.exec()
 
         return dialog.selected_button

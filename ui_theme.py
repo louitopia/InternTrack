@@ -102,7 +102,6 @@ def set_theme(mode):
 
     _theme = "dark" if mode == "dark" else "light"
 
-    # UPDATE VALUE
     theme_settings().setValue(
         "appearance",
         _theme
@@ -148,11 +147,9 @@ def set_theme(mode):
 
     app.setPalette(palette)
 
-    # UPDATE INTERFACE COMPONENTS
     for widget, files in list(
         _themed_widgets.items()
     ):
-        # HANDLE POSSIBLE ERRORS
         try:
             # APPLY INTERFACE STYLING
             widget.setStyleSheet(
@@ -171,7 +168,6 @@ def set_theme(mode):
                 None
             )
 
-    # UPDATE INTERFACE COMPONENTS
     for widget in app.allWidgets():
         if isinstance(widget, CampusBackground):
             widget.update()
@@ -224,7 +220,6 @@ def create_button(
     object_name="outlineButton",
     callback=None
 ):
-    # CREATE BUTTON
     button = QPushButton(text)
 
     button.setObjectName(object_name)
@@ -234,7 +229,6 @@ def create_button(
     )
 
     if callback is not None:
-        # CONNECT BUTTON SIGNAL
         button.clicked.connect(callback)
 
     return button
@@ -280,12 +274,9 @@ def create_status_dot(status, size=10):
 def create_status_label(status):
     container = QWidget()
 
-    # CREATE HORIZONTAL LAYOUT
     layout = QHBoxLayout(container)
 
-    # SET LAYOUT MARGINS
     layout.setContentsMargins(0, 0, 0, 0)
-    # SET LAYOUT SPACING
     layout.setSpacing(8)
 
     dot = create_status_dot(status)
@@ -311,13 +302,11 @@ def create_status_label(status):
 
 # CAMPUS BACKGROUND CLASS
 class CampusBackground(QWidget):
-    # INITIALIZE COMPONENT
     def __init__(self, opacity=CAMPUS_OPACITY):
         super().__init__()
 
         self.opacity = opacity
 
-        # LOAD IMAGE
         self.background = QPixmap(
             str(BACKGROUND_PATH)
         )
@@ -377,7 +366,6 @@ class CampusBackground(QWidget):
 
 # PAGE HEADING CLASS
 class PageHeading(QFrame):
-    # INITIALIZE COMPONENT
     def __init__(
         self,
         eyebrow,
@@ -388,15 +376,12 @@ class PageHeading(QFrame):
 
         self.setObjectName("workspaceHeading")
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             10, 12, 10, 12
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(8)
 
         eyebrow_label = create_label(

@@ -31,7 +31,6 @@ from ui_theme import (
 
 # EDIT PROFILE DIALOG CLASS
 class EditProfileDialog(QDialog):
-    # INITIALIZE COMPONENT
     def __init__(self, student, parent=None):
         super().__init__(parent)
 
@@ -40,25 +39,19 @@ class EditProfileDialog(QDialog):
 
         self.setObjectName("editProfileDialog")
 
-        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Edit Profile"
         )
 
         self.resize(780, 760)
-        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(580, 480)
 
         set_window_icon(self)
 
-        # CREATE VERTICAL LAYOUT
         main_layout = QVBoxLayout(self)
-        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         main_layout.setSpacing(0)
 
-        # CREATE SCROLL AREA
         self.scroll_area = QScrollArea()
         self.scroll_area.setWidgetResizable(True)
 
@@ -73,11 +66,8 @@ class EditProfileDialog(QDialog):
         content = QWidget()
         content.setObjectName("editProfileContent")
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(content)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(26, 24, 26, 24)
-        # SET LAYOUT SPACING
         layout.setSpacing(16)
 
         layout.addWidget(
@@ -123,11 +113,8 @@ class EditProfileDialog(QDialog):
 
         panel.setObjectName("profileHeader")
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(panel)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(24, 22, 24, 22)
-        # SET LAYOUT SPACING
         layout.setSpacing(20)
 
         initials = (
@@ -143,9 +130,7 @@ class EditProfileDialog(QDialog):
 
         avatar.setFixedSize(84, 84)
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
-        # SET LAYOUT SPACING
         information.setSpacing(7)
 
         information.addWidget(
@@ -182,11 +167,8 @@ class EditProfileDialog(QDialog):
 
         panel.setObjectName("profileSection")
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(22, 18, 22, 20)
-        # SET LAYOUT SPACING
         layout.setSpacing(14)
 
         layout.addWidget(
@@ -204,11 +186,8 @@ class EditProfileDialog(QDialog):
     def create_field(self, title, widget):
         container = QWidget()
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(container)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         label = create_label(
@@ -229,22 +208,18 @@ class EditProfileDialog(QDialog):
             "Personal Information"
         )
 
-        # CREATE INPUT FIELD
         self.first_name_input = QLineEdit()
         self.first_name_input.setMaxLength(80)
 
         self.last_name_input = QLineEdit()
         self.last_name_input.setMaxLength(80)
 
-        # CREATE INPUT FIELD
         self.student_id_input = QLineEdit()
-        # PREVENT FIELD EDITING
         self.student_id_input.setReadOnly(True)
 
         self.email_input = QLineEdit()
         self.email_input.setReadOnly(True)
 
-        # CREATE INPUT FIELD
         self.contact_input = QLineEdit()
         self.contact_input.setMaxLength(25)
 
@@ -271,7 +246,6 @@ class EditProfileDialog(QDialog):
             )
         ]
 
-        # CREATE GRID LAYOUT
         grid = QGridLayout()
         grid.setHorizontalSpacing(18)
         grid.setVerticalSpacing(14)
@@ -312,7 +286,6 @@ class EditProfileDialog(QDialog):
             "Academic Information"
         )
 
-        # CREATE DROPDOWN MENU
         self.program_input = QComboBox()
 
         self.program_input.addItems(PROGRAMS)
@@ -321,7 +294,6 @@ class EditProfileDialog(QDialog):
             "Select academic program"
         )
 
-        # CREATE DROPDOWN MENU
         self.year_input = QComboBox()
 
         self.year_input.addItems(YEAR_LEVELS)
@@ -352,7 +324,6 @@ class EditProfileDialog(QDialog):
             "Professional Information"
         )
 
-        # CREATE TEXT AREA
         self.skills_input = QTextEdit()
 
         self.skills_input.setAcceptRichText(False)
@@ -378,7 +349,6 @@ class EditProfileDialog(QDialog):
 
         layout.addWidget(self.skills_counter)
 
-        # CREATE TEXT AREA
         self.about_input = QTextEdit()
 
         self.about_input.setAcceptRichText(False)
@@ -404,7 +374,6 @@ class EditProfileDialog(QDialog):
 
         layout.addWidget(self.about_counter)
 
-        # CONNECT TEXT CHANGE SIGNAL
         self.skills_input.textChanged.connect(
             self.update_character_counts
         )
@@ -417,7 +386,6 @@ class EditProfileDialog(QDialog):
 
     # UPDATE CHARACTER COUNTS
     def update_character_counts(self):
-        # GET TEXT AREA INPUT
         skills_length = len(
             self.skills_input.toPlainText()
         )
@@ -501,11 +469,8 @@ class EditProfileDialog(QDialog):
 
         footer.setObjectName("profileFooter")
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(footer)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(26, 12, 26, 12)
-        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         layout.addWidget(
@@ -569,7 +534,6 @@ class EditProfileDialog(QDialog):
 
         # CHECK REQUIRED INFORMATION
         if not data["first_name"] or not data["last_name"]:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Incomplete Profile",
@@ -580,7 +544,6 @@ class EditProfileDialog(QDialog):
 
         # CHECK REQUIRED INFORMATION
         if not data["program"] or not data["year_level"]:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Incomplete Profile",
@@ -591,7 +554,6 @@ class EditProfileDialog(QDialog):
 
         # CHECK INPUT LENGTH
         if len(data["technical_skills"]) > 1000:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Character Limit Exceeded",
@@ -602,7 +564,6 @@ class EditProfileDialog(QDialog):
 
         # CHECK INPUT LENGTH
         if len(data["about_me"]) > 2000:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Character Limit Exceeded",
@@ -617,7 +578,6 @@ class EditProfileDialog(QDialog):
         )
 
         if not has_changes:
-            # DISPLAY INFORMATION MESSAGE
             QMessageBox.information(
                 self,
                 "No Changes",
@@ -640,7 +600,6 @@ class EditProfileDialog(QDialog):
         if confirmation != QMessageBox.StandardButton.Yes:
             return
 
-        # DISABLE COMPONENT
         self.save_button.setEnabled(False)
 
         # UPDATE STUDENT PROFILE
@@ -655,23 +614,19 @@ class EditProfileDialog(QDialog):
                 **data
             }
 
-            # DISPLAY INFORMATION MESSAGE
             QMessageBox.information(
                 self,
                 "Profile Updated",
                 message
             )
 
-            # ACCEPT DIALOG
             self.accept()
 
         else:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Unable to Update Profile",
                 message
             )
 
-            # ENABLE COMPONENT
             self.save_button.setEnabled(True)

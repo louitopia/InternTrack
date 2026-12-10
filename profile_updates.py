@@ -74,7 +74,6 @@ def update_student_profile(
 
     connection = None
 
-    # HANDLE POSSIBLE ERRORS
     try:
         # CONNECT TO DATABASE
         connection = get_connection()

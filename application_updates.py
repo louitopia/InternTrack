@@ -22,7 +22,6 @@ def update_application(
     ):
         return False, "Invalid work arrangement."
 
-    # HANDLE POSSIBLE ERRORS
     try:
         selected_date = date.fromisoformat(
             application_date
@@ -54,7 +53,6 @@ def update_application(
 
     connection = None
 
-    # HANDLE POSSIBLE ERRORS
     try:
         # CONNECT TO DATABASE
         connection = get_connection()
@@ -125,7 +123,6 @@ def update_application(
 def delete_application(application_id, student_id):
     connection = None
 
-    # HANDLE POSSIBLE ERRORS
     try:
         # CONNECT TO DATABASE
         connection = get_connection()

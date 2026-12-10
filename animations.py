@@ -111,10 +111,8 @@ def animate_counter(
     animation.setStartValue(previous)
     animation.setEndValue(target)
 
-    # SET ANIMATION DURATION
     animation.setDuration(duration)
 
-    # SET ANIMATION CURVE
     animation.setEasingCurve(
         QEasingCurve.Type.OutCubic
     )
@@ -138,14 +136,12 @@ def animate_dialog(dialog):
     )
 
     if not animations_enabled():
-        # SET WINDOW OPACITY
         dialog.setWindowOpacity(1.0)
         return
 
     if not dialog.isWindow():
         return
 
-    # SET WINDOW OPACITY
     dialog.setWindowOpacity(0.90)
 
     # CREATE PROPERTY ANIMATION
@@ -158,17 +154,14 @@ def animate_dialog(dialog):
     animation.setStartValue(0.90)
     animation.setEndValue(1.0)
 
-    # SET ANIMATION DURATION
     animation.setDuration(
         DIALOG_DURATION
     )
 
-    # SET ANIMATION CURVE
     animation.setEasingCurve(
         QEasingCurve.Type.OutCubic
     )
 
-    # SET WINDOW OPACITY
     animation.finished.connect(
         lambda: dialog.setWindowOpacity(1.0)
     )
@@ -185,7 +178,6 @@ def update_navigation():
     if app is None:
         return
 
-    # UPDATE INTERFACE COMPONENTS
     for button in app.allWidgets():
         if not isinstance(button, QPushButton):
             continue
@@ -270,12 +262,10 @@ def update_navigation():
 
         animation.setEndValue(target)
 
-        # SET ANIMATION DURATION
         animation.setDuration(
             NAVIGATION_DURATION
         )
 
-        # SET ANIMATION CURVE
         animation.setEasingCurve(
             QEasingCurve.Type.OutCubic
         )
@@ -287,11 +277,9 @@ def update_navigation():
 
 # ANIMATION CONTROLLER CLASS
 class AnimationController(QObject):
-    # INITIALIZE COMPONENT
     def __init__(self, parent=None):
         super().__init__(parent)
 
-        # CREATE TIMER
         self.navigation_timer = QTimer(self)
 
         self.navigation_timer.setSingleShot(True)
@@ -319,7 +307,6 @@ class AnimationController(QObject):
                         "_dialog_animation"
                     )
 
-                    # SET WINDOW OPACITY
                     widget.setWindowOpacity(1.0)
 
         if isinstance(widget, QPushButton):

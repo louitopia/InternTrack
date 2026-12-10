@@ -29,7 +29,6 @@ def get_student_profile(student_id):
     # CONNECT TO DATABASE
     connection = get_connection()
 
-    # HANDLE POSSIBLE ERRORS
     try:
         # EXECUTE DATABASE QUERY
         student = connection.execute("""
@@ -60,7 +59,6 @@ def get_student_profile(student_id):
 class StudentProfileDialog(QDialog):
     profile_updated = pyqtSignal(dict)
 
-    # INITIALIZE COMPONENT
     def __init__(self, student, parent=None):
         super().__init__(parent)
 
@@ -68,29 +66,23 @@ class StudentProfileDialog(QDialog):
 
         self.setObjectName("studentProfileDialog")
 
-        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | My Profile"
         )
 
         self.resize(780, 740)
-        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(580, 480)
 
         set_window_icon(self)
 
-        # CREATE VERTICAL LAYOUT
         self.main_layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         self.main_layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         self.main_layout.setSpacing(0)
 
-        # HANDLE POSSIBLE ERRORS
         try:
             # LOAD STUDENT PROFILE
             self.student = get_student_profile(
@@ -109,7 +101,6 @@ class StudentProfileDialog(QDialog):
         )
 
         if self.student is None:
-            # SET LAYOUT MARGINS
             self.main_layout.setContentsMargins(
                 24, 24, 24, 24
             )
@@ -132,7 +123,6 @@ class StudentProfileDialog(QDialog):
 
             return
 
-        # CREATE SCROLL AREA
         self.scroll_area = QScrollArea()
 
         self.scroll_area.setWidgetResizable(True)
@@ -166,11 +156,8 @@ class StudentProfileDialog(QDialog):
 
         content.setObjectName("profileContent")
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(content)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(26, 24, 26, 24)
-        # SET LAYOUT SPACING
         layout.setSpacing(16)
 
         layout.addWidget(
@@ -227,11 +214,8 @@ class StudentProfileDialog(QDialog):
 
         panel.setObjectName("profileHeader")
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(panel)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(24, 22, 24, 22)
-        # SET LAYOUT SPACING
         layout.setSpacing(20)
 
         initials = (
@@ -247,9 +231,7 @@ class StudentProfileDialog(QDialog):
 
         avatar.setFixedSize(84, 84)
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
-        # SET LAYOUT SPACING
         information.setSpacing(6)
 
         information.addWidget(
@@ -302,11 +284,8 @@ class StudentProfileDialog(QDialog):
 
         panel.setObjectName("profileSection")
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(22, 18, 22, 20)
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
         layout.addWidget(
@@ -324,11 +303,8 @@ class StudentProfileDialog(QDialog):
     def create_field(self, name, value):
         container = QWidget()
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(container)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         layout.addWidget(
@@ -358,7 +334,6 @@ class StudentProfileDialog(QDialog):
 
     # CREATE INFORMATION GRID
     def create_information_grid(self, fields):
-        # CREATE GRID LAYOUT
         grid = QGridLayout()
 
         grid.setHorizontalSpacing(24)
@@ -468,11 +443,8 @@ class StudentProfileDialog(QDialog):
 
         footer.setObjectName("profileFooter")
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(footer)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(26, 12, 26, 12)
-        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         layout.addWidget(
@@ -519,7 +491,6 @@ class StudentProfileDialog(QDialog):
 
                 self.refresh_profile()
 
-                # EMIT APPLICATION SIGNAL
                 self.profile_updated.emit(
                     self.student
                 )

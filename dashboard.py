@@ -70,7 +70,6 @@ from edit_profile import EditProfileDialog
 class ProfileButton(QFrame):
     clicked = pyqtSignal()
 
-    # INITIALIZE COMPONENT
     def __init__(self):
         super().__init__()
 
@@ -87,7 +86,6 @@ class ProfileButton(QFrame):
     # MOUSE RELEASE EVENT
     def mouseReleaseEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
-            # EMIT APPLICATION SIGNAL
             self.clicked.emit()
 
         super().mouseReleaseEvent(event)
@@ -99,9 +97,7 @@ class ProfileButton(QFrame):
             Qt.Key.Key_Enter,
             Qt.Key.Key_Space
         ):
-            # EMIT APPLICATION SIGNAL
             self.clicked.emit()
-            # ACCEPT DIALOG
             event.accept()
             return
 
@@ -110,13 +106,11 @@ class ProfileButton(QFrame):
 
 # RECENT APPLICATIONS TABLE CLASS
 class RecentApplicationsTable(QTableWidget):
-    # INITIALIZE COMPONENT
     def __init__(self):
         super().__init__(0, 5)
 
         self.setObjectName("applicationsTable")
 
-        # SET TABLE HEADERS
         self.setHorizontalHeaderLabels([
             "Company",
             "Position",
@@ -196,7 +190,6 @@ class RecentApplicationsTable(QTableWidget):
 
                 remaining -= column_width
 
-            # ADJUST COLUMN WIDTH
             self.setColumnWidth(
                 index,
                 max(60, column_width)
@@ -207,7 +200,6 @@ class RecentApplicationsTable(QTableWidget):
 class DashboardWindow(QWidget):
     logout_requested = pyqtSignal()
 
-    # INITIALIZE COMPONENT
     def __init__(self, student):
         super().__init__()
 
@@ -215,25 +207,20 @@ class DashboardWindow(QWidget):
 
         self.setObjectName("dashboardPage")
 
-        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Overview"
         )
 
         set_window_icon(self)
 
-        # CREATE VERTICAL LAYOUT
         main_layout = QVBoxLayout(self)
-        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         main_layout.setSpacing(0)
 
         main_layout.addWidget(
             self.create_header()
         )
 
-        # CREATE PAGE STACK
         self.pages = QStackedWidget()
 
         self.pages.setObjectName(
@@ -258,7 +245,6 @@ class DashboardWindow(QWidget):
         )
 
 
-        # CONNECT BUTTON SIGNAL
         self.overview_button.clicked.connect(
             self.show_overview
         )
@@ -267,7 +253,6 @@ class DashboardWindow(QWidget):
             self.show_internships
         )
 
-        # CONNECT BUTTON SIGNAL
         self.applications_button.clicked.connect(
             self.show_applications
         )
@@ -276,7 +261,6 @@ class DashboardWindow(QWidget):
             self.show_applications
         )
 
-        # CONNECT BUTTON SIGNAL
         self.explore_button.clicked.connect(
             self.show_internships
         )
@@ -300,10 +284,8 @@ class DashboardWindow(QWidget):
         header.setObjectName("dashboardHeader")
         header.setFixedHeight(86)
 
-        # CREATE GRID LAYOUT
         layout = QGridLayout(header)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(28, 0, 28, 0)
         layout.setHorizontalSpacing(0)
         layout.setVerticalSpacing(0)
@@ -315,11 +297,8 @@ class DashboardWindow(QWidget):
         left = QWidget()
         left.setFixedWidth(290)
 
-        # CREATE HORIZONTAL LAYOUT
         left_layout = QHBoxLayout(left)
-        # SET LAYOUT MARGINS
         left_layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         left_layout.setSpacing(0)
 
         left_layout.addWidget(
@@ -330,18 +309,14 @@ class DashboardWindow(QWidget):
 
         navigation = QWidget()
 
-        # CREATE HORIZONTAL LAYOUT
         navigation_layout = QHBoxLayout(navigation)
 
-        # SET LAYOUT MARGINS
         navigation_layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         navigation_layout.setSpacing(14)
 
-        # CREATE BUTTON
         self.overview_button = QPushButton(
             "Overview"
         )
@@ -350,7 +325,6 @@ class DashboardWindow(QWidget):
             "Internships"
         )
 
-        # CREATE BUTTON
         self.applications_button = QPushButton(
             "Applications"
         )
@@ -361,7 +335,6 @@ class DashboardWindow(QWidget):
             self.applications_button
         ]
 
-        # PROCESS BUTTONS
         for button in self.navigation_buttons:
             button.setObjectName(
                 "navigationButton"
@@ -378,11 +351,8 @@ class DashboardWindow(QWidget):
         right = QWidget()
         right.setFixedWidth(290)
 
-        # CREATE HORIZONTAL LAYOUT
         right_layout = QHBoxLayout(right)
-        # SET LAYOUT MARGINS
         right_layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         right_layout.setSpacing(0)
 
         right_layout.addStretch()
@@ -417,11 +387,8 @@ class DashboardWindow(QWidget):
     def create_brand(self):
         brand = QWidget()
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(brand)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         logo = QLabel()
@@ -431,7 +398,6 @@ class DashboardWindow(QWidget):
             Qt.AlignmentFlag.AlignCenter
         )
 
-        # LOAD IMAGE
         pixmap = QPixmap(str(LOGO_PATH))
 
         if not pixmap.isNull():
@@ -459,9 +425,7 @@ class DashboardWindow(QWidget):
                 )
             )
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
-        # SET LAYOUT SPACING
         information.setSpacing(3)
 
         name = QLabel(
@@ -490,14 +454,11 @@ class DashboardWindow(QWidget):
 
         self.profile_button.setFixedHeight(58)
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(
             self.profile_button
         )
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(9, 5, 9, 5)
-        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         self.header_avatar = create_label(
@@ -522,9 +483,7 @@ class DashboardWindow(QWidget):
 
         self.header_program.setMaximumWidth(170)
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
-        # SET LAYOUT SPACING
         information.setSpacing(3)
 
         information.addWidget(self.header_name)
@@ -538,7 +497,6 @@ class DashboardWindow(QWidget):
             Qt.AlignmentFlag.AlignCenter
         )
 
-        # LOAD IMAGE
         pixmap = QPixmap(
             str(
                 ASSETS_DIR / (
@@ -579,7 +537,6 @@ class DashboardWindow(QWidget):
 
         self.refresh_profile_header()
 
-        # CREATE MENU
         self.profile_menu = QMenu(self)
 
         self.profile_menu.setObjectName(
@@ -600,15 +557,12 @@ class DashboardWindow(QWidget):
             "Change Password"
         )
 
-        # ENABLE COMPONENT
         self.profile_action.setEnabled(True)
 
         self.edit_profile_action.setEnabled(True)
 
-        # DISABLE COMPONENT
         self.password_action.setEnabled(False)
 
-        # CONNECT MENU ACTION
         self.profile_action.triggered.connect(
             self.show_student_profile
         )
@@ -625,7 +579,6 @@ class DashboardWindow(QWidget):
             else "Switch to Dark Mode"
         )
 
-        # CONNECT MENU ACTION
         self.theme_action.triggered.connect(
             self.switch_theme
         )
@@ -637,12 +590,10 @@ class DashboardWindow(QWidget):
             "Logout"
         )
 
-        # CONNECT MENU ACTION
         logout.triggered.connect(
             lambda: self.logout_requested.emit()
         )
 
-        # CONNECT BUTTON SIGNAL
         self.profile_button.clicked.connect(
             self.show_profile_menu
         )
@@ -670,7 +621,6 @@ class DashboardWindow(QWidget):
             else "chevron_down.svg"
         )
 
-        # LOAD IMAGE
         pixmap = QPixmap(str(icon_path))
 
         if not pixmap.isNull():
@@ -743,12 +693,10 @@ class DashboardWindow(QWidget):
             self.apply_profile_changes
         )
 
-        # OPEN MODAL DIALOG
         dialog.exec()
 
     # SHOW EDIT PROFILE
     def show_edit_profile(self):
-        # HANDLE POSSIBLE ERRORS
         try:
             # LOAD STUDENT PROFILE
             student = get_student_profile(
@@ -760,7 +708,6 @@ class DashboardWindow(QWidget):
             student = None
 
         if student is None:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Profile Error",
@@ -797,7 +744,6 @@ class DashboardWindow(QWidget):
             position.y() + 5
         )
 
-        # OPEN MODAL DIALOG
         self.profile_menu.exec(
             self.profile_button.mapToGlobal(
                 position
@@ -827,7 +773,6 @@ class DashboardWindow(QWidget):
 
     # BUILD DASHBOARD OVERVIEW
     def create_overview_page(self):
-        # CREATE SCROLL AREA
         self.scroll_area = QScrollArea()
 
         self.scroll_area.setObjectName(
@@ -846,25 +791,20 @@ class DashboardWindow(QWidget):
 
         content = CampusBackground()
 
-        # CREATE VERTICAL LAYOUT
         self.overview_layout = QVBoxLayout(content)
 
-        # SET LAYOUT MARGINS
         self.overview_layout.setContentsMargins(
             64, 18, 64, 22
         )
 
-        # SET LAYOUT SPACING
         self.overview_layout.setSpacing(18)
 
         self.overview_layout.addWidget(
             self.create_welcome_section()
         )
 
-        # CREATE HORIZONTAL LAYOUT
         summary = QHBoxLayout()
 
-        # SET LAYOUT SPACING
         summary.setSpacing(20)
 
         summary.addWidget(
@@ -896,15 +836,12 @@ class DashboardWindow(QWidget):
         panel.setObjectName("welcomeSection")
         panel.setFixedHeight(180)
 
-        # CREATE HORIZONTAL LAYOUT
         outer_layout = QHBoxLayout(panel)
 
-        # SET LAYOUT MARGINS
         outer_layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         outer_layout.setSpacing(0)
 
         overlay = QFrame()
@@ -913,11 +850,8 @@ class DashboardWindow(QWidget):
 
         overlay.setMaximumWidth(780)
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(overlay)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(24, 10, 24, 10)
-        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         university = create_label(
@@ -988,15 +922,12 @@ class DashboardWindow(QWidget):
 
         panel.setObjectName("dashboardCard")
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             24, 18, 24, 20
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
 
@@ -1019,18 +950,14 @@ class DashboardWindow(QWidget):
 
         panel.setFixedHeight(240)
 
-        # CREATE HORIZONTAL LAYOUT
         statistics = QHBoxLayout()
 
-        # SET LAYOUT MARGINS
         statistics.setContentsMargins(
             4, 4, 4, 0
         )
 
-        # SET LAYOUT SPACING
         statistics.setSpacing(20)
 
-        # CREATE VERTICAL LAYOUT
         total_layout = QVBoxLayout()
         total_layout.setSpacing(4)
 
@@ -1063,10 +990,8 @@ class DashboardWindow(QWidget):
             create_separator(True)
         )
 
-        # CREATE VERTICAL LAYOUT
         statuses = QVBoxLayout()
 
-        # SET LAYOUT SPACING
         statuses.setSpacing(5)
 
         self.status_counts = {}
@@ -1074,10 +999,8 @@ class DashboardWindow(QWidget):
         statuses.addStretch()
 
         for status in STATUS_COLORS:
-            # CREATE HORIZONTAL LAYOUT
             row = QHBoxLayout()
 
-            # SET LAYOUT SPACING
             row.setSpacing(10)
 
             dot = create_status_dot(
@@ -1129,15 +1052,12 @@ class DashboardWindow(QWidget):
 
         panel.setFixedHeight(240)
 
-        # CREATE HORIZONTAL LAYOUT
         content = QHBoxLayout()
 
-        # SET LAYOUT MARGINS
         content.setContentsMargins(
             4, 4, 4, 0
         )
 
-        # SET LAYOUT SPACING
         content.setSpacing(20)
 
         calendar = QFrame()
@@ -1145,15 +1065,12 @@ class DashboardWindow(QWidget):
         calendar.setObjectName("calendarPanel")
         calendar.setFixedSize(104, 112)
 
-        # CREATE VERTICAL LAYOUT
         calendar_layout = QVBoxLayout(calendar)
 
-        # SET LAYOUT MARGINS
         calendar_layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         calendar_layout.setSpacing(0)
 
         self.interview_month = create_label(
@@ -1187,9 +1104,7 @@ class DashboardWindow(QWidget):
             create_separator(True)
         )
 
-        # CREATE VERTICAL LAYOUT
         details = QVBoxLayout()
-        # SET LAYOUT SPACING
         details.setSpacing(7)
 
         self.interview_title = create_label(
@@ -1224,17 +1139,12 @@ class DashboardWindow(QWidget):
 
         panel.setObjectName("dashboardCard")
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(24, 18, 24, 16)
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
-        # CREATE HORIZONTAL LAYOUT
         header = QHBoxLayout()
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
         information.setSpacing(5)
 
@@ -1271,17 +1181,14 @@ class DashboardWindow(QWidget):
 
         self.empty_state = QWidget()
 
-        # CREATE VERTICAL LAYOUT
         empty_layout = QVBoxLayout(
             self.empty_state
         )
 
-        # SET LAYOUT MARGINS
         empty_layout.setContentsMargins(
             10, 12, 10, 12
         )
 
-        # SET LAYOUT SPACING
         empty_layout.setSpacing(8)
 
         empty_layout.addWidget(
@@ -1328,11 +1235,8 @@ class DashboardWindow(QWidget):
     def create_company_cell(self, application):
         container = QWidget()
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(container)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(12, 5, 10, 5)
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
         logo = create_company_logo(
@@ -1357,9 +1261,7 @@ class DashboardWindow(QWidget):
     def create_action_cell(self, application):
         container = QWidget()
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(container)
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(6, 5, 6, 5)
 
         button = create_button(
@@ -1370,7 +1272,6 @@ class DashboardWindow(QWidget):
         button.setMaximumWidth(88)
         button.setMinimumHeight(32)
 
-        # CONNECT BUTTON SIGNAL
         button.clicked.connect(
             lambda checked=False, record=application:
                 self.show_application_details(record)
@@ -1391,12 +1292,10 @@ class DashboardWindow(QWidget):
             self
         )
 
-        # OPEN MODAL DIALOG
         dialog.exec()
 
     # UPDATE APPLICATION STATISTICS
     def refresh_overview(self):
-        # HANDLE POSSIBLE ERRORS
         try:
             # LOAD STUDENT APPLICATIONS
             applications = get_student_applications(
@@ -1410,7 +1309,6 @@ class DashboardWindow(QWidget):
             for label in self.status_counts.values():
                 label.setText("–")
 
-            # SET TABLE ROW COUNT
             self.applications_table.setRowCount(0)
             self.applications_table.setFixedHeight(42)
 
@@ -1441,13 +1339,11 @@ class DashboardWindow(QWidget):
 
         self.applications_table.clearContents()
 
-        # SET TABLE ROW COUNT
         self.applications_table.setRowCount(
             len(recent)
         )
 
         for row, application in enumerate(recent):
-            # ADD TABLE CELL WIDGET
             self.applications_table.setCellWidget(
                 row,
                 0,
@@ -1461,7 +1357,6 @@ class DashboardWindow(QWidget):
                 True
             )
 
-            # ADD TABLE CELL WIDGET
             self.applications_table.setCellWidget(
                 row, 1, position
             )
@@ -1474,7 +1369,6 @@ class DashboardWindow(QWidget):
                 Qt.AlignmentFlag.AlignCenter
             )
 
-            # ADD TABLE CELL WIDGET
             self.applications_table.setCellWidget(
                 row, 2, application_date
             )
@@ -1487,7 +1381,6 @@ class DashboardWindow(QWidget):
                 )
             )
 
-            # ADD TABLE CELL WIDGET
             self.applications_table.setCellWidget(
                 row,
                 4,
@@ -1519,7 +1412,6 @@ class DashboardWindow(QWidget):
 
     # UPDATE ACTIVE NAVIGATION
     def set_active_navigation(self, active_button):
-        # PROCESS BUTTONS
         for button in self.navigation_buttons:
             button.setObjectName(
                 "activeNavigation"
@@ -1544,14 +1436,12 @@ class DashboardWindow(QWidget):
             self.overview_button
         )
 
-        # SET WINDOW TITLE
         self.window().setWindowTitle(
             "InternTrack | Overview"
         )
 
         self.refresh_overview()
 
-        # UPDATE VALUE
         self.scroll_area.verticalScrollBar().setValue(0)
 
         set_window_icon(self.window())
@@ -1569,7 +1459,6 @@ class DashboardWindow(QWidget):
             self.internships_button
         )
 
-        # SET WINDOW TITLE
         self.window().setWindowTitle(
             "InternTrack | Internships"
         )
@@ -1589,7 +1478,6 @@ class DashboardWindow(QWidget):
             self.applications_button
         )
 
-        # SET WINDOW TITLE
         self.window().setWindowTitle(
             "InternTrack | Applications"
         )
@@ -1608,7 +1496,6 @@ class DashboardWindow(QWidget):
                 max(28, int(self.width() * 0.044))
             )
 
-            # SET LAYOUT MARGINS
             self.overview_layout.setContentsMargins(
                 margin, 18, margin, 22
             )

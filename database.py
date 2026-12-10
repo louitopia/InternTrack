@@ -26,7 +26,6 @@ def initialize_database():
     # CONNECT TO DATABASE
     connection = get_connection()
 
-    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
@@ -206,7 +205,6 @@ def hash_password(password):
 
 # VERIFY PASSWORD
 def verify_password(password, stored_hash):
-    # HANDLE POSSIBLE ERRORS
     try:
         salt, saved_hash = stored_hash.split("$", 1)
 
@@ -241,7 +239,6 @@ def create_student(
     # CONNECT TO DATABASE
     connection = get_connection()
 
-    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
@@ -320,7 +317,6 @@ def authenticate_student(email, password):
     # CONNECT TO DATABASE
     connection = get_connection()
 
-    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
@@ -362,7 +358,6 @@ def application_exists(student_id, internship_id):
     # CONNECT TO DATABASE
     connection = get_connection()
 
-    # HANDLE POSSIBLE ERRORS
     try:
         cursor = connection.cursor()
 
@@ -400,7 +395,6 @@ def create_application(
 ):
     connection = None
 
-    # HANDLE POSSIBLE ERRORS
     try:
         # CONNECT TO DATABASE
         connection = get_connection()

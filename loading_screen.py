@@ -17,7 +17,6 @@ from ui_theme import (
 
 # LOADING SCREEN CLASS
 class LoadingScreen(QWidget):
-    # INITIALIZE COMPONENT
     def __init__(self):
         super().__init__()
 
@@ -35,15 +34,12 @@ class LoadingScreen(QWidget):
     def build_interface(self):
         center = Qt.AlignmentFlag.AlignCenter
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(0)
 
         accent = QFrame()
@@ -62,15 +58,12 @@ class LoadingScreen(QWidget):
 
         content.setFixedWidth(460)
 
-        # CREATE VERTICAL LAYOUT
         content_layout = QVBoxLayout(content)
 
-        # SET LAYOUT MARGINS
         content_layout.setContentsMargins(
             20, 20, 20, 20
         )
 
-        # SET LAYOUT SPACING
         content_layout.setSpacing(0)
 
         content_layout.setAlignment(center)
@@ -85,7 +78,6 @@ class LoadingScreen(QWidget):
 
         self.logo.setAlignment(center)
 
-        # LOAD IMAGE
         pixmap = QPixmap(str(LOGO_PATH))
 
         if not pixmap.isNull():
@@ -161,7 +153,6 @@ class LoadingScreen(QWidget):
 
         self.progress.setTextVisible(False)
 
-        # SET INPUT RANGE
         self.progress.setRange(0, 0)
 
         content_layout.addWidget(
@@ -225,7 +216,6 @@ class LoadingScreen(QWidget):
     def reset(self):
         self.update_title()
 
-        # SET INPUT RANGE
         self.progress.setRange(0, 0)
 
         self.status.setText(
@@ -238,10 +228,8 @@ class LoadingScreen(QWidget):
 
     # COMPLETE LOADING PROCESS
     def complete(self):
-        # SET INPUT RANGE
         self.progress.setRange(0, 100)
 
-        # UPDATE VALUE
         self.progress.setValue(100)
 
         self.status.setText(

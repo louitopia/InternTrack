@@ -58,7 +58,6 @@ def create_company_logo(company, size=60):
     filename = COMPANY_LOGOS.get(company)
 
     if filename:
-        # LOAD IMAGE
         pixmap = QPixmap(
             str(LOGO_DIR / filename)
         )
@@ -87,7 +86,6 @@ def create_company_logo(company, size=60):
 
 # INTERNSHIP DETAILS DIALOG CLASS
 class InternshipDetailsDialog(QDialog):
-    # INITIALIZE COMPONENT
     def __init__(self, internship, parent=None):
         super().__init__(parent)
 
@@ -95,30 +93,24 @@ class InternshipDetailsDialog(QDialog):
 
         self.setObjectName("internshipDialog")
 
-        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Internship Details"
         )
 
         self.resize(620, 500)
 
-        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(500, 400)
 
         set_window_icon(self)
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             26, 24, 26, 24
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(18)
 
-        # CREATE HORIZONTAL LAYOUT
         header = QHBoxLayout()
 
         header.setSpacing(15)
@@ -127,10 +119,8 @@ class InternshipDetailsDialog(QDialog):
             internship["company"], 76
         )
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
 
-        # SET LAYOUT SPACING
         information.setSpacing(5)
 
         information.addWidget(
@@ -165,7 +155,6 @@ class InternshipDetailsDialog(QDialog):
             create_separator()
         )
 
-        # CREATE SCROLL AREA
         scroll_area = QScrollArea()
 
         scroll_area.setWidgetResizable(True)
@@ -184,12 +173,9 @@ class InternshipDetailsDialog(QDialog):
             "internshipDialogContent"
         )
 
-        # CREATE VERTICAL LAYOUT
         body = QVBoxLayout(content)
 
-        # SET LAYOUT MARGINS
         body.setContentsMargins(0, 0, 8, 0)
-        # SET LAYOUT SPACING
         body.setSpacing(12)
 
         body.addWidget(
@@ -261,7 +247,6 @@ class InternshipDetailsDialog(QDialog):
             create_separator()
         )
 
-        # CREATE HORIZONTAL LAYOUT
         buttons = QHBoxLayout()
 
         buttons.addStretch()
@@ -307,13 +292,11 @@ class InternshipDetailsDialog(QDialog):
 
         # CHECK DIALOG RESULT
         if form.exec() == QDialog.DialogCode.Accepted:
-            # ACCEPT DIALOG
             self.accept()
 
 
 # INTERNSHIP CARD CLASS
 class InternshipCard(QFrame):
-    # INITIALIZE COMPONENT
     def __init__(self, internship, parent=None):
         super().__init__(parent)
 
@@ -323,18 +306,14 @@ class InternshipCard(QFrame):
 
         self.setMinimumHeight(235)
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             18, 17, 18, 16
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
-        # CREATE HORIZONTAL LAYOUT
         company_layout = QHBoxLayout()
 
         company_layout.setSpacing(12)
@@ -343,10 +322,8 @@ class InternshipCard(QFrame):
             internship["company"], 52
         )
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
 
-        # SET LAYOUT SPACING
         information.setSpacing(4)
 
         information.addWidget(
@@ -392,7 +369,6 @@ class InternshipCard(QFrame):
 
         layout.addStretch()
 
-        # CREATE HORIZONTAL LAYOUT
         footer = QHBoxLayout()
 
         category = create_label(
@@ -420,13 +396,11 @@ class InternshipCard(QFrame):
             self
         )
 
-        # OPEN MODAL DIALOG
         dialog.exec()
 
 
 # INTERNSHIPS PAGE CLASS
 class InternshipsPage(QWidget):
-    # INITIALIZE COMPONENT
     def __init__(self):
         super().__init__()
 
@@ -434,15 +408,11 @@ class InternshipsPage(QWidget):
 
         self.internships = internships
 
-        # CREATE VERTICAL LAYOUT
         main_layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(0, 0, 0, 0)
-        # SET LAYOUT SPACING
         main_layout.setSpacing(0)
 
-        # CREATE SCROLL AREA
         self.scroll_area = QScrollArea()
 
         self.scroll_area.setWidgetResizable(True)
@@ -457,15 +427,12 @@ class InternshipsPage(QWidget):
 
         content = CampusBackground()
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(content)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             36, 22, 36, 12
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(20)
 
         layout.addWidget(
@@ -480,7 +447,6 @@ class InternshipsPage(QWidget):
             self.create_search_panel()
         )
 
-        # CREATE HORIZONTAL LAYOUT
         heading = QHBoxLayout()
 
         heading.addWidget(
@@ -505,12 +471,10 @@ class InternshipsPage(QWidget):
 
         self.cards_container = QWidget()
 
-        # CREATE GRID LAYOUT
         self.cards_layout = QGridLayout(
             self.cards_container
         )
 
-        # SET LAYOUT MARGINS
         self.cards_layout.setContentsMargins(
             0, 0, 0, 0
         )
@@ -553,7 +517,6 @@ class InternshipsPage(QWidget):
             "internships.qss"
         )
 
-        # CONNECT TEXT CHANGE SIGNAL
         self.search_input.textChanged.connect(
             self.search_internships
         )
@@ -570,18 +533,14 @@ class InternshipsPage(QWidget):
             "internshipsSearchPanel"
         )
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(panel)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             16, 14, 16, 14
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
-        # CREATE INPUT FIELD
         self.search_input = QLineEdit()
 
         self.search_input.setObjectName(
@@ -618,15 +577,12 @@ class InternshipsPage(QWidget):
             "internshipsEmptyState"
         )
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             30, 35, 30, 35
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
         layout.addWidget(
@@ -722,5 +678,4 @@ class InternshipsPage(QWidget):
 
     # RESET SCROLL POSITION
     def reset_scroll(self):
-        # UPDATE VALUE
         self.scroll_area.verticalScrollBar().setValue(0)

@@ -32,28 +32,21 @@ ASSETS_DIR = BASE_DIR / "assets"
 class LoginWindow(QWidget):
     login_successful = pyqtSignal(dict)
 
-    # INITIALIZE COMPONENT
     def __init__(self):
         super().__init__()
 
-        # SET WINDOW TITLE
         self.setWindowTitle("InternTrack | Login")
         self.resize(1280, 800)
-        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(1100, 650)
 
         self.current_student = None
 
-        # LOAD IMAGE
         self.background = QPixmap(
             str(ASSETS_DIR / "um_logo.webp")
         )
 
-        # CREATE HORIZONTAL LAYOUT
         main_layout = QHBoxLayout(self)
-        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(85, 50, 85, 50)
-        # SET LAYOUT SPACING
         main_layout.setSpacing(18)
 
         branding_panel = QWidget()
@@ -64,11 +57,8 @@ class LoginWindow(QWidget):
             True
         )
 
-        # CREATE VERTICAL LAYOUT
         branding_layout = QVBoxLayout(branding_panel)
-        # SET LAYOUT MARGINS
         branding_layout.setContentsMargins(25, 20, 25, 20)
-        # SET LAYOUT SPACING
         branding_layout.setSpacing(10)
 
         logo = QLabel()
@@ -188,18 +178,14 @@ class LoginWindow(QWidget):
             True
         )
 
-        # CREATE VERTICAL LAYOUT
         login_layout = QVBoxLayout(login_panel)
-        # SET LAYOUT MARGINS
         login_layout.setContentsMargins(35, 25, 35, 20)
 
         form_container = QWidget()
         form_container.setObjectName("formContainer")
         form_container.setFixedWidth(360)
 
-        # CREATE VERTICAL LAYOUT
         form_layout = QVBoxLayout(form_container)
-        # SET LAYOUT SPACING
         form_layout.setSpacing(12)
 
         portal_label = QLabel("CCE STUDENT PORTAL")
@@ -211,7 +197,6 @@ class LoginWindow(QWidget):
         email_label = QLabel("University Email")
         email_label.setObjectName("fieldLabel")
 
-        # CREATE INPUT FIELD
         self.email_input = QLineEdit()
 
         self.email_input.setPlaceholderText(
@@ -221,7 +206,6 @@ class LoginWindow(QWidget):
         password_label = QLabel("Password")
         password_label.setObjectName("fieldLabel")
 
-        # CREATE INPUT FIELD
         self.password_input = QLineEdit()
 
         self.password_input.setPlaceholderText(
@@ -240,7 +224,6 @@ class LoginWindow(QWidget):
             self.toggle_password
         )
 
-        # CREATE BUTTON
         self.login_button = QPushButton("Login")
         self.login_button.setObjectName("primaryButton")
 
@@ -248,14 +231,12 @@ class LoginWindow(QWidget):
             Qt.CursorShape.PointingHandCursor
         )
 
-        # CONNECT BUTTON SIGNAL
         self.login_button.clicked.connect(self.login)
 
         self.password_input.returnPressed.connect(
             self.login
         )
 
-        # CREATE BUTTON
         self.register_button = QPushButton(
             "Create an account"
         )
@@ -266,7 +247,6 @@ class LoginWindow(QWidget):
             Qt.CursorShape.PointingHandCursor
         )
 
-        # CREATE HORIZONTAL LAYOUT
         register_layout = QHBoxLayout()
 
         register_layout.setAlignment(
@@ -325,7 +305,6 @@ class LoginWindow(QWidget):
             )
 
             if path.exists():
-                # LOAD IMAGE
                 pixmap = QPixmap(str(path))
 
                 if not pixmap.isNull():
@@ -392,7 +371,6 @@ class LoginWindow(QWidget):
 
         # CHECK PASSWORD REQUIREMENTS
         if not email or not password.strip():
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Login Failed",
@@ -400,7 +378,6 @@ class LoginWindow(QWidget):
             )
             return
 
-        # HANDLE POSSIBLE ERRORS
         try:
             # VERIFY LOGIN CREDENTIALS
             student = authenticate_student(
@@ -410,7 +387,6 @@ class LoginWindow(QWidget):
 
         # HANDLE EXCEPTION
         except sqlite3.Error:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Database Error",
@@ -419,7 +395,6 @@ class LoginWindow(QWidget):
             return
 
         if student is None:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Login Failed",
@@ -432,7 +407,6 @@ class LoginWindow(QWidget):
         self.password_input.clear()
         self.show_password.setChecked(False)
 
-        # EMIT APPLICATION SIGNAL
         self.login_successful.emit(student)
 
 
@@ -446,7 +420,6 @@ if __name__ == "__main__":
 
     # SHOW RESULT
     def show_result(student):
-        # DISPLAY INFORMATION MESSAGE
         QMessageBox.information(
             window,
             "Login Successful",
@@ -457,5 +430,4 @@ if __name__ == "__main__":
 
     window.show()
 
-    # OPEN MODAL DIALOG
     sys.exit(app.exec())

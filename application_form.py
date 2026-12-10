@@ -37,7 +37,6 @@ from ui_theme import (
 
 # APPLICATION FORM CLASS
 class ApplicationForm(QDialog):
-    # INITIALIZE COMPONENT
     def __init__(
         self,
         internship,
@@ -54,34 +53,28 @@ class ApplicationForm(QDialog):
             "applicationForm"
         )
 
-        # SET WINDOW TITLE
         self.setWindowTitle(
             "InternTrack | Internship Application"
         )
 
         self.resize(870, 760)
 
-        # SET MINIMUM WINDOW SIZE
         self.setMinimumSize(680, 520)
 
         set_window_icon(self)
 
-        # CREATE VERTICAL LAYOUT
         main_layout = QVBoxLayout(self)
 
-        # SET LAYOUT MARGINS
         main_layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         main_layout.setSpacing(0)
 
         main_layout.addWidget(
             self.create_header()
         )
 
-        # CREATE SCROLL AREA
         self.scroll_area = QScrollArea()
 
         self.scroll_area.setObjectName(
@@ -104,15 +97,12 @@ class ApplicationForm(QDialog):
             "applicationContent"
         )
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(content)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             26, 22, 26, 22
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(18)
 
         layout.addWidget(
@@ -192,7 +182,6 @@ class ApplicationForm(QDialog):
         )
 
         if student_id is None:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Student Session Error",
@@ -204,7 +193,6 @@ class ApplicationForm(QDialog):
 
         connection = None
 
-        # HANDLE POSSIBLE ERRORS
         try:
             # CONNECT TO DATABASE
             connection = get_connection()
@@ -229,7 +217,6 @@ class ApplicationForm(QDialog):
             student = cursor.fetchone()
 
             if student is None:
-                # DISPLAY WARNING MESSAGE
                 QMessageBox.warning(
                     self,
                     "Student Not Found",
@@ -244,7 +231,6 @@ class ApplicationForm(QDialog):
 
         # HANDLE EXCEPTION
         except sqlite3.Error:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Database Error",
@@ -309,15 +295,12 @@ class ApplicationForm(QDialog):
 
         header.setFixedHeight(68)
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(header)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             24, 6, 24, 6
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(9)
 
         logo = QLabel()
@@ -328,7 +311,6 @@ class ApplicationForm(QDialog):
             Qt.AlignmentFlag.AlignCenter
         )
 
-        # LOAD IMAGE
         pixmap = QPixmap(str(LOGO_PATH))
 
         if not pixmap.isNull():
@@ -373,24 +355,19 @@ class ApplicationForm(QDialog):
             "selectedInternship"
         )
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(panel)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             18, 18, 18, 18
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(16)
 
         if company_logo is not None:
             layout.addWidget(company_logo)
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
 
-        # SET LAYOUT SPACING
         information.setSpacing(5)
 
         information.addWidget(
@@ -433,15 +410,12 @@ class ApplicationForm(QDialog):
             "applicationSection"
         )
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(panel)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             20, 18, 20, 18
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
 
@@ -470,15 +444,12 @@ class ApplicationForm(QDialog):
     def create_field(self, name, widget):
         container = QWidget()
 
-        # CREATE VERTICAL LAYOUT
         layout = QVBoxLayout(container)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             0, 0, 0, 0
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(6)
 
         label = create_label(
@@ -495,12 +466,10 @@ class ApplicationForm(QDialog):
 
     # CREATE READONLY INPUT
     def create_readonly_input(self, placeholder):
-        # CREATE INPUT FIELD
         field = QLineEdit()
 
         field.setPlaceholderText(placeholder)
 
-        # PREVENT FIELD EDITING
         field.setReadOnly(True)
 
         field.setObjectName(
@@ -546,7 +515,6 @@ class ApplicationForm(QDialog):
             )
         )
 
-        # CREATE INPUT FIELD
         self.contact_input = QLineEdit()
 
         self.contact_input.setPlaceholderText(
@@ -582,7 +550,6 @@ class ApplicationForm(QDialog):
             )
         ]
 
-        # CREATE GRID LAYOUT
         grid = QGridLayout()
 
         grid.setHorizontalSpacing(16)
@@ -611,7 +578,6 @@ class ApplicationForm(QDialog):
             "Record the relevant details of your internship application."
         )
 
-        # CREATE DATE INPUT
         self.application_date_input = QDateEdit()
 
         self.application_date_input.setCalendarPopup(
@@ -630,7 +596,6 @@ class ApplicationForm(QDialog):
             "MMMM dd, yyyy"
         )
 
-        # CREATE DROPDOWN MENU
         self.arrangement_input = QComboBox()
 
         self.arrangement_input.addItems([
@@ -645,7 +610,6 @@ class ApplicationForm(QDialog):
 
         self.arrangement_input.setCurrentIndex(-1)
 
-        # CREATE GRID LAYOUT
         grid = QGridLayout()
 
         grid.setHorizontalSpacing(16)
@@ -671,7 +635,6 @@ class ApplicationForm(QDialog):
 
         layout.addLayout(grid)
 
-        # CREATE TEXT AREA
         self.skills_input = QTextEdit()
 
         self.skills_input.setAcceptRichText(False)
@@ -689,7 +652,6 @@ class ApplicationForm(QDialog):
             )
         )
 
-        # CREATE TEXT AREA
         self.notes_input = QTextEdit()
 
         self.notes_input.setAcceptRichText(False)
@@ -721,18 +683,14 @@ class ApplicationForm(QDialog):
             "documentRow"
         )
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(panel)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             12, 10, 12, 10
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(12)
 
-        # CREATE VERTICAL LAYOUT
         information = QVBoxLayout()
 
         information.setSpacing(4)
@@ -764,7 +722,6 @@ class ApplicationForm(QDialog):
             "outlineButton"
         )
 
-        # DISABLE COMPONENT
         browse_button.setEnabled(False)
 
         browse_button.setToolTip(
@@ -835,15 +792,12 @@ class ApplicationForm(QDialog):
             "applicationFooter"
         )
 
-        # CREATE HORIZONTAL LAYOUT
         layout = QHBoxLayout(footer)
 
-        # SET LAYOUT MARGINS
         layout.setContentsMargins(
             26, 12, 26, 12
         )
 
-        # SET LAYOUT SPACING
         layout.setSpacing(10)
 
         layout.addWidget(
@@ -871,7 +825,6 @@ class ApplicationForm(QDialog):
 
         self.save_button.setMinimumWidth(150)
 
-        # DISABLE COMPONENT
         self.save_button.setEnabled(False)
 
         layout.addWidget(cancel_button)
@@ -885,7 +838,6 @@ class ApplicationForm(QDialog):
     # VALIDATE APPLICATION
     def validate_application(self):
         if self.student is None:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Student Session Error",
@@ -895,7 +847,6 @@ class ApplicationForm(QDialog):
             return False
 
         if self.arrangement_input.currentIndex() == -1:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Incomplete Application",
@@ -926,7 +877,6 @@ class ApplicationForm(QDialog):
                 r"\+?[0-9]{7,15}",
                 normalized
             ):
-                # DISPLAY WARNING MESSAGE
                 QMessageBox.warning(
                     self,
                     "Invalid Contact Number",
@@ -942,7 +892,6 @@ class ApplicationForm(QDialog):
                 return False
 
         if self.application_date_input.date() > QDate.currentDate():
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Invalid Application Date",
@@ -975,12 +924,10 @@ class ApplicationForm(QDialog):
             self.contact_input.text().strip()
         )
 
-        # GET SELECTED OPTION
         arrangement = (
             self.arrangement_input.currentText()
         )
 
-        # GET TEXT AREA INPUT
         technical_skills = (
             self.skills_input.toPlainText().strip()
         )
@@ -1006,7 +953,6 @@ class ApplicationForm(QDialog):
         if confirmation != QMessageBox.StandardButton.Yes:
             return
 
-        # DISABLE COMPONENT
         self.save_button.setEnabled(False)
 
         # SAVE APPLICATION RECORD
@@ -1024,7 +970,6 @@ class ApplicationForm(QDialog):
         )
 
         if success:
-            # DISPLAY INFORMATION MESSAGE
             QMessageBox.information(
                 self,
                 "Application Saved",
@@ -1034,16 +979,13 @@ class ApplicationForm(QDialog):
                 f"Status: Pending"
             )
 
-            # ACCEPT DIALOG
             self.accept()
 
         else:
-            # DISPLAY WARNING MESSAGE
             QMessageBox.warning(
                 self,
                 "Unable to Save Application",
                 message
             )
 
-            # ENABLE COMPONENT
             self.save_button.setEnabled(True)
