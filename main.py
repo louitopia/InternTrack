@@ -1,3 +1,5 @@
+from dialog_theme import install_dialog_theme
+
 from PyQt6.QtCore import QTimer
 from loading_screen import LoadingScreen
 
@@ -32,6 +34,7 @@ class InternTrack(QStackedWidget):
 
         initialize_theme()
         install_animations()
+        install_dialog_theme()
 
         self.resize(1280, 800)
 
