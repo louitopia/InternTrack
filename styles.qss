@@ -332,3 +332,33 @@ QPushButton#linkButton {
     font-weight: 600;
 }
 
+
+/* PASSWORD REQUIREMENTS */
+
+QWidget#passwordRequirements {
+    background-color: #F7F8FA;
+    border: 1px solid #DADDE3;
+    border-radius: 6px;
+}
+
+QLabel#passwordRequirementsTitle {
+    color: #191B20;
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QLabel#passwordRule {
+    color: #676C76;
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+QLabel#passwordRule[valid="true"] {
+    color: #16803C;
+    font-weight: 600;
+}
+

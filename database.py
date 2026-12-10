@@ -1,3 +1,8 @@
+from password_validation import (
+    validate_password,
+    password_error
+)
+
 import sqlite3
 import hashlib
 import secrets
@@ -237,6 +242,11 @@ def create_student(
     password
 ):
     # CONNECT TO DATABASE
+
+    # VALIDATE PASSWORD BEFORE REGISTRATION
+    if not validate_password(password):
+        return False, password_error(password)
+
     connection = get_connection()
 
     try:

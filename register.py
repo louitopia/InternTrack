@@ -1,3 +1,10 @@
+from password_validation import (
+    PASSWORD_RULES,
+    password_checks,
+    validate_password,
+    password_error
+)
+
 from ui_theme import apply_stylesheets
 
 import sys
@@ -378,6 +385,61 @@ class RegisterWindow(QWidget):
         form_layout.addWidget(self.email_input)
         form_layout.addLayout(academic_layout)
         form_layout.addLayout(passwords_layout)
+
+        # PASSWORD REQUIREMENTS CHECKLIST
+        self.password_requirements = QWidget()
+
+        self.password_requirements.setObjectName(
+            "passwordRequirements"
+        )
+
+        requirements_layout = QVBoxLayout(
+            self.password_requirements
+        )
+
+        requirements_layout.setContentsMargins(
+            12, 10, 12, 10
+        )
+
+        requirements_layout.setSpacing(4)
+
+        requirements_title = QLabel(
+            "Password requirements"
+        )
+
+        requirements_title.setObjectName(
+            "passwordRequirementsTitle"
+        )
+
+        requirements_layout.addWidget(
+            requirements_title
+        )
+
+        self.password_rule_labels = []
+
+        for rule in PASSWORD_RULES:
+
+            label = QLabel("○  " + rule)
+
+            label.setObjectName("passwordRule")
+            label.setProperty("valid", False)
+            label.setWordWrap(True)
+
+            requirements_layout.addWidget(label)
+
+            self.password_rule_labels.append(label)
+
+        self.password_input.textChanged.connect(
+            self.update_password_requirements
+        )
+
+        self.update_password_requirements(
+            self.password_input.text()
+        )
+
+        form_layout.addWidget(
+            self.password_requirements
+        )
         form_layout.addWidget(self.show_password)
         form_layout.addSpacing(6)
         form_layout.addWidget(self.create_button)
@@ -469,6 +531,30 @@ class RegisterWindow(QWidget):
             )
 
     # REGISTER STUDENT ACCOUNT
+
+    # UPDATE PASSWORD CHECKLIST
+    def update_password_requirements(self, password):
+
+        results = password_checks(password)
+
+        for label, rule, valid in zip(
+            self.password_rule_labels,
+            PASSWORD_RULES,
+            results
+        ):
+
+            symbol = "✓" if valid else "○"
+
+            label.setText(
+                f"{symbol}  {rule}"
+            )
+
+            label.setProperty("valid", valid)
+
+            label.style().unpolish(label)
+            label.style().polish(label)
+            label.update()
+
     def register(self):
         # GET USER INPUT
         first_name = self.first_name_input.text().strip()
@@ -513,12 +599,17 @@ class RegisterWindow(QWidget):
             return
 
         # CHECK PASSWORD REQUIREMENTS
-        if len(password) < 8:
+        # VALIDATE PASSWORD REQUIREMENTS
+        if not validate_password(password):
+
             QMessageBox.warning(
                 self,
                 "Invalid Password",
-                "Password must contain at least 8 characters."
+                password_error(password)
             )
+
+            self.password_input.setFocus()
+
             return
 
         # CHECK PASSWORD REQUIREMENTS
