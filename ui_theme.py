@@ -50,6 +50,7 @@ def theme_settings():
     return QSettings("InternTrack", "InternTrack")
 
 
+# LOAD STYLESHEET
 def load_stylesheet(filename):
     path = BASE_DIR / filename
 
@@ -69,6 +70,7 @@ def load_stylesheet(filename):
     )
 
 
+# APPLY INTERFACE STYLING
 def apply_stylesheets(widget, *filenames):
     _themed_widgets[widget] = filenames
 
@@ -80,6 +82,7 @@ def apply_stylesheets(widget, *filenames):
     )
 
 
+# APPLY SELECTED THEME
 def set_theme(mode):
     global _theme, _light_palette
 
@@ -163,6 +166,7 @@ def set_theme(mode):
             widget.update()
 
 
+# LOAD SAVED THEME
 def initialize_theme():
     saved_theme = theme_settings().value(
         "appearance",
@@ -172,12 +176,14 @@ def initialize_theme():
     set_theme(saved_theme)
 
 
+# SWITCH BETWEEN LIGHT AND DARK MODE
 def toggle_theme():
     set_theme(
         "light" if is_dark_mode() else "dark"
     )
 
 
+# CREATE STYLED LABEL
 def create_label(
     value,
     object_name="",
@@ -201,6 +207,7 @@ def create_label(
     return label
 
 
+# CREATE STYLED BUTTON
 def create_button(
     text,
     object_name="outlineButton",
@@ -220,6 +227,7 @@ def create_button(
     return button
 
 
+# CREATE INTERFACE SEPARATOR
 def create_separator(vertical=False):
     separator = QFrame()
 
@@ -234,6 +242,7 @@ def create_separator(vertical=False):
     return separator
 
 
+# CREATE STATUS INDICATOR
 def create_status_dot(status, size=10):
     dot = QFrame()
 
@@ -253,6 +262,7 @@ def create_status_dot(status, size=10):
     return dot
 
 
+# DISPLAY APPLICATION STATUS
 def create_status_label(status):
     container = QWidget()
 
@@ -400,6 +410,7 @@ class PageHeading(QFrame):
         layout.addWidget(description_label)
 
 
+# SET WINDOW ICON
 def set_window_icon(window):
     if LOGO_PATH.exists():
         window.setWindowIcon(

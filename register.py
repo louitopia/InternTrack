@@ -443,6 +443,7 @@ class RegisterWindow(QWidget):
 
         painter.end()
 
+    # TOGGLE PASSWORD VISIBILITY
     def toggle_password(self, checked):
         if checked:
             self.password_input.setEchoMode(
@@ -462,6 +463,7 @@ class RegisterWindow(QWidget):
                 QLineEdit.EchoMode.Password
             )
 
+    # REGISTER STUDENT ACCOUNT
     def register(self):
         first_name = self.first_name_input.text().strip()
         last_name = self.last_name_input.text().strip()
@@ -554,6 +556,7 @@ class RegisterWindow(QWidget):
                 message
             )
 
+    # CLEAR REGISTRATION FIELDS
     def clear_fields(self):
         self.first_name_input.clear()
         self.last_name_input.clear()

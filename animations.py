@@ -12,7 +12,6 @@ from PyQt6.QtCore import (
 
 from PyQt6.QtWidgets import (
     QApplication,
-    QWidget,
     QDialog,
     QMessageBox,
     QPushButton,
@@ -43,6 +42,7 @@ def animations_enabled():
     return True
 
 
+# STOP EXISTING ANIMATION
 def stop_animation(widget, name):
     animation = getattr(
         widget,
@@ -65,6 +65,7 @@ def fade_in(widget, duration=PAGE_DURATION):
         _controller.schedule_navigation()
 
 
+# ANIMATE APPLICATION COUNT
 def animate_counter(
     label,
     target,
@@ -122,6 +123,7 @@ def animate_counter(
     animation.start()
 
 
+# ANIMATE DIALOG ENTRANCE
 def animate_dialog(dialog):
     stop_animation(
         dialog,
@@ -163,6 +165,7 @@ def animate_dialog(dialog):
     animation.start()
 
 
+# ANIMATE NAVIGATION INDICATOR
 def update_navigation():
     app = QApplication.instance()
 
@@ -311,6 +314,7 @@ class AnimationController(QObject):
         return False
 
 
+# INITIALIZE UI ANIMATIONS
 def install_animations():
     global _controller
 

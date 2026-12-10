@@ -72,6 +72,7 @@ class InternTrack(QStackedWidget):
 
         self.show_login()
 
+    # DISPLAY LOGIN PAGE
     def show_login(self):
         self.setWindowTitle(
             "InternTrack | Login"
@@ -83,6 +84,7 @@ class InternTrack(QStackedWidget):
 
         fade_in(self.login_page, AUTH_DURATION)
 
+    # DISPLAY REGISTRATION PAGE
     def show_register(self):
         self.setWindowTitle(
             "InternTrack | Registration"
@@ -95,6 +97,7 @@ class InternTrack(QStackedWidget):
         fade_in(self.register_page, AUTH_DURATION)
 
 
+    # DISPLAY LOADING SCREEN
     def show_dashboard(self, student):
         if getattr(self, "_loading", False):
             return
@@ -123,6 +126,7 @@ class InternTrack(QStackedWidget):
             lambda: self.prepare_workspace(student)
         )
 
+    # PREPARE STUDENT WORKSPACE
     def prepare_workspace(self, student):
         self.loading_page.set_status(
             "Initializing student workspace..."
@@ -163,6 +167,7 @@ class InternTrack(QStackedWidget):
         finally:
             self._loading = False
 
+    # OPEN STUDENT DASHBOARD
     def open_dashboard(self, student):
         self.current_student = student
 
@@ -225,6 +230,7 @@ class InternTrack(QStackedWidget):
 
         set_window_icon(self)
 
+    # HANDLE STUDENT LOGOUT
     def logout(self):
         reply = QMessageBox.question(
             self,

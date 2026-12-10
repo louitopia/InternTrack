@@ -33,11 +33,11 @@ from ui_theme import (
     create_button,
     create_separator,
     create_status_label,
-    load_stylesheet,
     set_window_icon
 )
 
 
+# FORMAT APPLICATION DATE
 def format_date(value):
     try:
         return date.fromisoformat(value).strftime(
@@ -48,6 +48,7 @@ def format_date(value):
         return str(value or "")
 
 
+# RETRIEVE STUDENT APPLICATIONS
 def get_student_applications(student_id):
     connection = get_connection()
 
@@ -1041,6 +1042,7 @@ class ApplicationsPage(QWidget):
         self.update_summary()
         self.apply_filters()
 
+    # UPDATE APPLICATION SUMMARY
     def update_summary(self):
         total = len(self.applications)
 
@@ -1068,6 +1070,7 @@ class ApplicationsPage(QWidget):
             or self.status_filter.currentIndex() != 0
         )
 
+    # APPLY SEARCH AND STATUS FILTERS
     def apply_filters(self, _value=None):
         if self.load_failed:
             return
@@ -1111,6 +1114,7 @@ class ApplicationsPage(QWidget):
 
         self.display_applications()
 
+    # RESET APPLICATION FILTERS
     def clear_filters(self):
         self.search_input.blockSignals(True)
         self.status_filter.blockSignals(True)
@@ -1252,6 +1256,7 @@ class ApplicationsPage(QWidget):
 
         dialog.exec()
 
+    # OPEN APPLICATION EDITOR
     def edit_application(self, application):
         dialog = EditApplicationDialog(
             application,
@@ -1295,5 +1300,6 @@ class ApplicationsPage(QWidget):
     def refresh(self):
         self.load_applications()
 
+    # RESET SCROLL POSITION
     def reset_scroll(self):
         self.scroll_area.verticalScrollBar().setValue(0)

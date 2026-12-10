@@ -20,11 +20,11 @@ from ui_theme import (
     create_label,
     create_button,
     create_separator,
-    load_stylesheet,
     set_window_icon
 )
 
 
+# RETRIEVE STUDENT PROFILE
 def get_student_profile(student_id):
     connection = get_connection()
 
@@ -138,6 +138,7 @@ class StudentProfileDialog(QDialog):
 
         self.refresh_profile()
 
+    # RELOAD STUDENT INFORMATION
     def refresh_profile(self):
         old_content = self.scroll_area.takeWidget()
 
@@ -267,6 +268,7 @@ class StudentProfileDialog(QDialog):
 
         return panel
 
+    # BUILD PROFILE SECTION
     def create_section(self, title):
         panel = QFrame()
 
@@ -459,6 +461,7 @@ class StudentProfileDialog(QDialog):
 
         return footer
 
+    # OPEN PROFILE EDITOR
     def open_edit_profile(self):
         dialog = EditProfileDialog(
             self.student,

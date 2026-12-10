@@ -31,7 +31,6 @@ from ui_theme import (
     create_label,
     create_button,
     create_separator,
-    load_stylesheet,
     set_window_icon
 )
 
@@ -151,6 +150,7 @@ class ApplicationForm(QDialog):
             self.student is not None
         )
 
+    # GET CURRENT STUDENT ACCOUNT
     def get_current_student_id(self):
         widget = self.parentWidget()
 
@@ -387,6 +387,7 @@ class ApplicationForm(QDialog):
 
         return panel
 
+    # BUILD APPLICATION FORM SECTION
     def create_section(
         self,
         title,
@@ -880,6 +881,7 @@ class ApplicationForm(QDialog):
 
         return True
 
+    # VALIDATE AND SAVE APPLICATION
     def save_application(self):
         if not self.validate_application():
             return

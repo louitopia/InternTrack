@@ -5,6 +5,7 @@ from datetime import date
 from database import get_connection
 
 
+# UPDATE APPLICATION RECORD
 def update_application(
     application_id,
     student_id,
@@ -108,6 +109,7 @@ def update_application(
             connection.close()
 
 
+# DELETE APPLICATION RECORD
 def delete_application(application_id, student_id):
     connection = None
 

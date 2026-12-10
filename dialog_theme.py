@@ -44,6 +44,7 @@ class DialogIcon(QWidget):
             "information": "#2583D8"
         }
 
+    # DRAW CUSTOM DIALOG ICON
     def paintEvent(self, event):
         painter = QPainter(self)
 
@@ -229,6 +230,7 @@ class InternTrackDialog(QDialog):
 
         self.configure_default_button()
 
+    # BUILD CUSTOM DIALOG
     def build_interface(self, title, message):
 
         center = Qt.AlignmentFlag.AlignCenter
@@ -470,6 +472,7 @@ class InternTrackDialog(QDialog):
 
         layout.addWidget(body)
 
+    # ADJUST DIALOG HEIGHT
     def update_content_height(self):
 
         self.title_label.ensurePolished()
@@ -513,6 +516,7 @@ class InternTrackDialog(QDialog):
             required_height
         )
 
+    # SET DIALOG BUTTON LABELS
     def get_button_text(self, standard):
 
         title = self.title_text.lower()
@@ -555,6 +559,7 @@ class InternTrackDialog(QDialog):
             "OK"
         )
 
+    # SET DEFAULT BUTTON
     def configure_default_button(self):
 
         default = self.default_button
@@ -581,12 +586,14 @@ class InternTrackDialog(QDialog):
                 Qt.FocusReason.OtherFocusReason
             )
 
+    # RETURN SELECTED BUTTON
     def finish_with(self, standard):
 
         self.selected_button = standard
 
         self.done(int(standard.value))
 
+    # HANDLE DIALOG CANCELLATION
     def reject(self):
 
         for standard in (
@@ -603,6 +610,7 @@ class InternTrackDialog(QDialog):
             StandardButton.NoButton
         )
 
+    # APPLY DIALOG THEME
     def apply_theme(self):
 
         dark = is_dark_mode()
@@ -746,6 +754,7 @@ class InternTrackDialog(QDialog):
         """)
 
 
+# IDENTIFY DIALOG TYPE
 def determine_kind(method, title):
 
     title = str(title).lower()
@@ -778,6 +787,7 @@ def determine_kind(method, title):
     return "information"
 
 
+# HANDLE CUSTOM MESSAGE BOXES
 def create_handler(method):
 
     def handler(
@@ -838,6 +848,7 @@ def create_handler(method):
     return handler
 
 
+# INITIALIZE CUSTOM DIALOGS
 def install_dialog_theme():
 
     global _installed

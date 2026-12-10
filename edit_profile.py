@@ -25,7 +25,6 @@ from ui_theme import (
     create_label,
     create_button,
     create_separator,
-    load_stylesheet,
     set_window_icon
 )
 
@@ -407,6 +406,7 @@ class EditProfileDialog(QDialog):
             counter.style().polish(counter)
             counter.update()
 
+    # LOAD PROFILE DETAILS
     def populate_fields(self):
         self.first_name_input.setText(
             self.student["first_name"]
@@ -493,6 +493,7 @@ class EditProfileDialog(QDialog):
 
         return footer
 
+    # COLLECT PROFILE DETAILS
     def get_form_data(self):
         return {
             "first_name":
@@ -517,6 +518,7 @@ class EditProfileDialog(QDialog):
                 self.about_input.toPlainText().strip()
         }
 
+    # VALIDATE AND SAVE PROFILE CHANGES
     def save_changes(self):
         data = self.get_form_data()
 

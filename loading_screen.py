@@ -28,6 +28,7 @@ class LoadingScreen(QWidget):
             "loading_screen.qss"
         )
 
+    # BUILD LOADING SCREEN
     def build_interface(self):
         center = Qt.AlignmentFlag.AlignCenter
 
@@ -194,6 +195,7 @@ class LoadingScreen(QWidget):
 
         layout.addSpacing(28)
 
+    # UPDATE TITLE COLOR
     def update_title(self):
         accent = (
             "#F5C518"
@@ -207,6 +209,7 @@ class LoadingScreen(QWidget):
             "Track</span>"
         )
 
+    # RESET LOADING SCREEN
     def reset(self):
         self.update_title()
 
@@ -216,9 +219,11 @@ class LoadingScreen(QWidget):
             "Preparing your workspace..."
         )
 
+    # UPDATE LOADING MESSAGE
     def set_status(self, message):
         self.status.setText(message)
 
+    # COMPLETE LOADING PROCESS
     def complete(self):
         self.progress.setRange(0, 100)
 

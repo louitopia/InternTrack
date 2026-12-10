@@ -21,6 +21,7 @@ YEAR_LEVELS = [
 ]
 
 
+# VALIDATE AND UPDATE PROFILE
 def update_student_profile(
     student_id,
     first_name,

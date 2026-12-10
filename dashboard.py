@@ -43,7 +43,6 @@ from ui_theme import (
     create_separator,
     create_status_dot,
     create_status_label,
-    load_stylesheet,
     set_window_icon
 )
 
@@ -161,6 +160,7 @@ class RecentApplicationsTable(QTableWidget):
 
         self.adjust_columns()
 
+    # ADJUST TABLE COLUMNS
     def adjust_columns(self):
         width = self.viewport().width()
 
@@ -270,6 +270,7 @@ class DashboardWindow(QWidget):
 
         self.show_overview()
 
+    # BUILD NAVIGATION HEADER
     def create_header(self):
         header = QFrame()
 
@@ -375,6 +376,7 @@ class DashboardWindow(QWidget):
 
         return header
 
+    # DISPLAY APPLICATION BRANDING
     def create_brand(self):
         brand = QWidget()
 
@@ -439,6 +441,7 @@ class DashboardWindow(QWidget):
 
         return brand
 
+    # BUILD PROFILE MENU
     def create_profile_button(self):
         self.profile_button = ProfileButton()
 
@@ -590,6 +593,7 @@ class DashboardWindow(QWidget):
 
         return self.profile_button
 
+    # SWITCH APPLICATION THEME
     def switch_theme(self):
         toggle_theme()
 
@@ -624,6 +628,7 @@ class DashboardWindow(QWidget):
 
         self.update()
 
+    # UPDATE STUDENT INFORMATION
     def refresh_profile_header(self):
         first_name = self.student["first_name"]
 
@@ -651,6 +656,7 @@ class DashboardWindow(QWidget):
             self.student["program"]
         )
 
+    # APPLY PROFILE CHANGES
     def apply_profile_changes(self, updated_student):
         self.student.update(updated_student)
 
@@ -751,6 +757,7 @@ class DashboardWindow(QWidget):
 
         return programs.get(program, program)
 
+    # BUILD DASHBOARD OVERVIEW
     def create_overview_page(self):
         self.scroll_area = QScrollArea()
 
@@ -808,6 +815,7 @@ class DashboardWindow(QWidget):
 
         return self.scroll_area
 
+    # DISPLAY WELCOME SECTION
     def create_welcome_section(self):
         panel = QFrame()
 
@@ -894,6 +902,7 @@ class DashboardWindow(QWidget):
 
         return panel
 
+    # BUILD DASHBOARD SECTION
     def create_section(self, title):
         panel = QFrame()
 
@@ -919,6 +928,7 @@ class DashboardWindow(QWidget):
 
         return panel, layout
 
+    # BUILD APPLICATION SUMMARY
     def create_application_overview(self):
         panel, layout = self.create_section(
             "Application Overview"
@@ -1108,6 +1118,7 @@ class DashboardWindow(QWidget):
 
         return panel
 
+    # DISPLAY RECENT APPLICATIONS
     def create_recent_applications(self):
         panel = QFrame()
 
@@ -1265,6 +1276,7 @@ class DashboardWindow(QWidget):
 
         dialog.exec()
 
+    # UPDATE APPLICATION STATISTICS
     def refresh_overview(self):
         try:
             applications = get_student_applications(
@@ -1378,6 +1390,7 @@ class DashboardWindow(QWidget):
                 f"{total} applications"
             )
 
+    # UPDATE ACTIVE NAVIGATION
     def set_active_navigation(self, active_button):
         for button in self.navigation_buttons:
             button.setObjectName(
@@ -1390,6 +1403,7 @@ class DashboardWindow(QWidget):
             button.style().polish(button)
             button.update()
 
+    # DISPLAY DASHBOARD OVERVIEW
     def show_overview(self):
         self.pages.setCurrentWidget(
             self.overview_page
@@ -1411,6 +1425,7 @@ class DashboardWindow(QWidget):
 
         set_window_icon(self.window())
 
+    # DISPLAY INTERNSHIP LISTINGS
     def show_internships(self):
         self.pages.setCurrentWidget(
             self.internships_page
@@ -1428,6 +1443,7 @@ class DashboardWindow(QWidget):
 
         self.internships_page.reset_scroll()
 
+    # DISPLAY STUDENT APPLICATIONS
     def show_applications(self):
         self.pages.setCurrentWidget(
             self.applications_page

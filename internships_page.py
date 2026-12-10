@@ -24,7 +24,6 @@ from ui_theme import (
     create_label,
     create_button,
     create_separator,
-    load_stylesheet,
     set_window_icon
 )
 
@@ -45,6 +44,7 @@ COMPANY_LOGOS = {
 }
 
 
+# DISPLAY COMPANY LOGO
 def create_company_logo(company, size=60):
     logo = QLabel()
 
@@ -276,6 +276,7 @@ class InternshipDetailsDialog(QDialog):
             "internships.qss"
         )
 
+    # OPEN APPLICATION FORM
     def open_application_form(self):
         logo = create_company_logo(
             self.internship["company"], 72
@@ -605,6 +606,7 @@ class InternshipsPage(QWidget):
 
         return panel
 
+    # DISPLAY AVAILABLE INTERNSHIPS
     def display_internships(self, records):
         while self.cards_layout.count():
             item = self.cards_layout.takeAt(0)
@@ -642,6 +644,7 @@ class InternshipsPage(QWidget):
                 index % 3
             )
 
+    # SEARCH INTERNSHIPS
     def search_internships(self, text):
         keyword = text.strip().casefold()
 
@@ -662,5 +665,6 @@ class InternshipsPage(QWidget):
     def clear_search(self):
         self.search_input.clear()
 
+    # RESET SCROLL POSITION
     def reset_scroll(self):
         self.scroll_area.verticalScrollBar().setValue(0)

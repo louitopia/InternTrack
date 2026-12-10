@@ -344,6 +344,7 @@ class LoginWindow(QWidget):
 
         painter.end()
 
+    # TOGGLE PASSWORD VISIBILITY
     def toggle_password(self, checked):
         if checked:
             self.password_input.setEchoMode(
@@ -355,6 +356,7 @@ class LoginWindow(QWidget):
                 QLineEdit.EchoMode.Password
             )
 
+    # VALIDATE LOGIN CREDENTIALS
     def login(self):
         self.current_student = None
 

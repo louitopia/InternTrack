@@ -25,7 +25,6 @@ from ui_theme import (
     create_label,
     create_button,
     create_separator,
-    load_stylesheet,
     set_window_icon
 )
 
@@ -382,6 +381,7 @@ class EditApplicationDialog(QDialog):
 
         return layout
 
+    # LOAD APPLICATION DETAILS
     def populate_fields(self):
         saved_date = QDate.fromString(
             self.application["application_date"],
@@ -420,6 +420,7 @@ class EditApplicationDialog(QDialog):
             or ""
         )
 
+    # SAVE APPLICATION CHANGES
     def save_changes(self):
         confirmation = QMessageBox.question(
             self,

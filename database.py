@@ -8,6 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "interntrack.db"
 
 
+# CONNECT TO DATABASE
 def get_connection():
     connection = sqlite3.connect(DB_PATH)
 
@@ -18,6 +19,7 @@ def get_connection():
     return connection
 
 
+# CREATE DATABASE TABLES
 def initialize_database():
     connection = get_connection()
 
@@ -170,6 +172,7 @@ def initialize_database():
         connection.close()
 
 
+# HASH PASSWORD
 def hash_password(password):
     salt = secrets.token_hex(16)
 
@@ -183,6 +186,7 @@ def hash_password(password):
     return f"{salt}${password_hash}"
 
 
+# VERIFY PASSWORD
 def verify_password(password, stored_hash):
     try:
         salt, saved_hash = stored_hash.split("$", 1)
@@ -203,6 +207,7 @@ def verify_password(password, stored_hash):
         return False
 
 
+# REGISTER STUDENT ACCOUNT
 def create_student(
     first_name,
     last_name,
@@ -278,6 +283,7 @@ def create_student(
         connection.close()
 
 
+# VALIDATE LOGIN CREDENTIALS
 def authenticate_student(email, password):
     connection = get_connection()
 
@@ -310,6 +316,7 @@ def authenticate_student(email, password):
         connection.close()
 
 
+# CHECK DUPLICATE APPLICATIONS
 def application_exists(student_id, internship_id):
     if internship_id is None:
         return False
@@ -336,6 +343,7 @@ def application_exists(student_id, internship_id):
         connection.close()
 
 
+# SAVE INTERNSHIP APPLICATION
 def create_application(
     student_id,
     internship_id,
